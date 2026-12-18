@@ -29,6 +29,7 @@
 
     const line = svgEl("line", {
       x1: x1, y1: y1, x2: x2, y2: y2,
+      pathLength: 100,
       class: "fx-draw-line",
       "vector-effect": "non-scaling-stroke"
     });
@@ -86,6 +87,7 @@
         if (overlay.type === "triangle" && overlay.points) {
           const poly = svgEl("polygon", {
             points: overlay.points,
+            pathLength: 100,
             class: "fx-geo-shape fx-draw-poly",
             "vector-effect": "non-scaling-stroke"
           });
@@ -104,6 +106,7 @@
         } else if (overlay.type === "circle") {
           const ell = svgEl("ellipse", {
             cx: overlay.cx, cy: overlay.cy, rx: overlay.rx, ry: overlay.ry,
+            pathLength: 100,
             class: "fx-geo-shape fx-draw-circle",
             "vector-effect": "non-scaling-stroke"
           });
@@ -124,6 +127,7 @@
           if (overlay.wavePath) {
             const p = svgEl("path", {
               d: overlay.wavePath,
+              pathLength: 100,
               class: "fx-rhythm-wave",
               "vector-effect": "non-scaling-stroke"
             });
@@ -152,6 +156,7 @@
           (overlay.lines || []).forEach(function (ln, i) {
             const line = svgEl("line", {
               x1: ln[0], y1: ln[1], x2: ln[2], y2: ln[3],
+              pathLength: 100,
               class: "fx-persp-line",
               "vector-effect": "non-scaling-stroke"
             });
