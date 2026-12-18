@@ -1246,6 +1246,443 @@ body.sidebar-closed .sidebar {
   transition: opacity 0.45s ease 0.36s, transform 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.36s;
 }
 
+/* Sahne 03 — Horizontal Slide-Out -> Slide-In Swap (Tek Figür -> Çok Figür) */
+.swap-stage.is-slide-swap {
+  overflow: hidden;
+}
+
+.swap-stage.is-slide-swap .swap-layer-first {
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 0.42s ease 0.28s, transform 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.28s;
+}
+
+.swap-stage.is-slide-swap .swap-layer-second {
+  opacity: 0;
+  transform: translateX(105%);
+  transition: opacity 0.32s ease 0s, transform 0.45s ease 0s;
+}
+
+.swap-stage.is-slide-swap.is-swapped .swap-layer-first {
+  opacity: 0;
+  transform: translateX(-105%);
+  transition: opacity 0.38s ease 0s, transform 0.54s cubic-bezier(0.4, 0, 0.2, 1) 0s;
+}
+
+.swap-stage.is-slide-swap.is-swapped .swap-layer-second {
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 0.46s ease 0.34s, transform 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.34s;
+}
+
+/* Sahne 07 — Subtle Spoken Motion Pulse on Çizgisel / Tonal Cards */
+.gallery-card.is-spoken-pulse .art-media-wrap {
+  animation: spokenArtPulse 1.25s ease-in-out infinite;
+}
+
+@keyframes spokenArtPulse {
+  0%, 100% { transform: scale(1) translateY(0); filter: drop-shadow(0 0 0 rgba(32, 112, 112, 0)); }
+  50% { transform: scale(1.038) translateY(calc(var(--u) * -0.8)); filter: drop-shadow(0 8px 18px rgba(32, 112, 112, 0.38)); }
+}
+
+/* Sahne 05 — Phase 0 Detail Callout Pop-Ups (Duruşlar, Hareketler, Yönler, İlişkiler) */
+.daily-phase-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.daily-detail-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 14;
+}
+
+.daily-detail-pop {
+  position: absolute;
+  top: 46%;
+  width: 28cqw;
+  aspect-ratio: 4 / 3;
+  transform: translate(-50%, -50%) scale(0.68);
+  opacity: 0;
+  border-radius: calc(var(--u) * 3.4);
+  overflow: hidden;
+  border: 2.5px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 0 0 0 rgba(245, 196, 66, 0), 0 18px 42px rgba(0, 40, 44, 0.38);
+  transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.daily-detail-pop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.daily-detail-pop.is-active {
+  animation: detailGlowBreath 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.daily-detail-tag {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--u) * 1.1);
+  transform: translateX(-50%);
+  padding: calc(var(--u) * 0.45) calc(var(--w) * 1.25);
+  border-radius: 999px;
+  background: rgba(0, 57, 61, 0.92);
+  color: #ffffff;
+  font-size: calc(var(--u) * 1.85);
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+}
+
+@keyframes detailGlowBreath {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.74);
+    filter: brightness(1.05);
+    box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.55), 0 12px 26px rgba(0, 40, 44, 0.25);
+  }
+  26% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.07);
+    filter: brightness(1.12);
+    box-shadow: 0 0 28px 8px rgba(251, 191, 36, 0.62), 0 22px 48px rgba(0, 40, 44, 0.42);
+  }
+  72% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.98);
+    filter: brightness(1.03);
+    box-shadow: 0 0 14px 3px rgba(251, 191, 36, 0.35), 0 16px 34px rgba(0, 40, 44, 0.32);
+  }
+  100% {
+    opacity: 0.92;
+    transform: translate(-50%, -50%) scale(0.93);
+    filter: brightness(1);
+    box-shadow: 0 0 4px 0 rgba(251, 191, 36, 0.12), 0 10px 24px rgba(0, 40, 44, 0.24);
+  }
+}
+
+/* ==========================================================================
+   Unified Pedagogical SVG & Spotlight Highlight Layer (.art-fx-layer)
+   ========================================================================== */
+
+.art-fx-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--u) * 3.4);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.art-fx-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.fx-geo-shape {
+  fill: rgba(251, 191, 36, 0.08);
+  stroke: #fbbf24;
+  stroke-width: 3px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.65));
+}
+
+.fx-draw-poly,
+.fx-draw-circle {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  animation: fxDrawStroke 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards, fxSoftGlow 2.8s ease-in-out 1.5s infinite;
+}
+
+.fx-orbit-dash {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.2px;
+  stroke-dasharray: 8 10;
+  opacity: 0.85;
+  animation: fxDashFlow 3.4s linear infinite;
+}
+
+.fx-vertex-dot {
+  fill: #fef08a;
+  stroke: #00393d;
+  stroke-width: 0.6;
+  opacity: 0;
+  animation: fxPopFade 0.5s ease var(--fx-delay, 0.2s) forwards, fxPulseOp 2.2s ease-in-out 1s infinite;
+}
+
+.fx-arrow-grp {
+  opacity: 0;
+  animation: fxPopFade 0.45s ease var(--fx-delay, 0.15s) forwards;
+}
+
+.fx-draw-line {
+  stroke: #fbbf24;
+  stroke-width: 3.2px;
+  stroke-linecap: round;
+  stroke-dasharray: 180;
+  stroke-dashoffset: 180;
+  filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.72));
+  animation: fxDrawStroke 0.95s cubic-bezier(0.22, 1, 0.36, 1) var(--fx-delay, 0.15s) forwards;
+}
+
+.fx-arrow-head {
+  fill: none;
+  stroke: #fbbf24;
+  stroke-width: 3.2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.72));
+}
+
+.fx-gaze-arrow .fx-draw-line,
+.fx-gaze-arrow .fx-arrow-head {
+  stroke: #38bdf8;
+}
+
+.fx-rhythm-wave {
+  fill: none;
+  stroke: #fbbf24;
+  stroke-width: 3px;
+  stroke-linecap: round;
+  stroke-dasharray: 240;
+  stroke-dashoffset: 240;
+  filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.7));
+  animation: fxDrawStroke 1.6s ease 0.15s forwards;
+}
+
+.fx-rhythm-beat {
+  fill: rgba(251, 191, 36, 0.16);
+  stroke: #fef08a;
+  stroke-width: 2.2px;
+  opacity: 0;
+  animation: fxRhythmPulse 2.4s ease-in-out var(--fx-delay, 0s) infinite;
+}
+
+.fx-overlap-ring {
+  fill: transparent;
+  stroke-width: 2.8px;
+  filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.65));
+  opacity: 0;
+  animation: fxPopFade 0.55s ease var(--fx-delay, 0s) forwards, fxPulseOp 2.8s ease-in-out var(--fx-delay, 0s) infinite;
+}
+
+.fx-overlap-ring.is-front {
+  stroke: #fbbf24;
+  fill: rgba(251, 191, 36, 0.1);
+}
+
+.fx-overlap-ring.is-back {
+  stroke: #5eead4;
+  stroke-dasharray: 6 5;
+  fill: rgba(94, 234, 212, 0.08);
+}
+
+.fx-persp-line {
+  stroke: #fbbf24;
+  stroke-width: 2.2px;
+  stroke-dasharray: 160;
+  stroke-dashoffset: 160;
+  filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.7));
+  animation: fxDrawStroke 1.1s ease var(--fx-delay, 0.1s) forwards;
+}
+
+.fx-vp-dot {
+  fill: #ef4444;
+  stroke: #ffffff;
+  stroke-width: 0.7;
+  animation: fxPulseOp 1.8s ease-in-out infinite;
+}
+
+.fx-scale-bar {
+  stroke: #5eead4;
+  stroke-width: 3px;
+  stroke-linecap: round;
+  opacity: 0;
+  filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.75));
+  animation: fxPopFade 0.55s ease var(--fx-delay, 0.5s) forwards;
+}
+
+.fx-plane-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1.5px dashed rgba(255, 255, 255, 0.85);
+  border-bottom: 1.5px dashed rgba(255, 255, 255, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: calc(var(--w) * 1.1);
+  opacity: 0.25;
+  animation: fxPlaneCycle 6s ease-in-out infinite;
+  animation-delay: calc(var(--plane-idx, 0) * 2s);
+}
+
+.fx-plane-0 { background: rgba(251, 191, 36, 0.22); }
+.fx-plane-1 { background: rgba(45, 212, 191, 0.2); }
+.fx-plane-2 { background: rgba(147, 197, 253, 0.22); }
+
+.fx-plane-tag {
+  padding: calc(var(--u) * 0.35) calc(var(--w) * 0.9);
+  border-radius: 999px;
+  background: rgba(0, 57, 61, 0.9);
+  color: #ffffff;
+  font-size: calc(var(--u) * 1.55);
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.fx-light-rays {
+  position: absolute;
+  inset: -20%;
+  background: repeating-linear-gradient(
+    -35deg,
+    rgba(254, 240, 138, 0) 0%,
+    rgba(254, 240, 138, 0.22) 6%,
+    rgba(254, 240, 138, 0) 14%
+  );
+  animation: fxLightSweep 3.8s ease-in-out infinite;
+}
+
+.fx-sheen-bar {
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: -45%;
+  width: 34%;
+  background: linear-gradient(105deg, rgba(255, 255, 255, 0) 0%, rgba(254, 249, 195, 0.36) 50%, rgba(255, 255, 255, 0) 100%);
+  transform: skewX(-18deg);
+  animation: fxSheenMove 4.2s ease-in-out infinite;
+}
+
+.fx-focal-ring {
+  fill: none;
+  stroke: #fbbf24;
+  stroke-width: 3px;
+  filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.8));
+  animation: fxPulseOp 2.2s ease-in-out infinite;
+}
+
+.fx-scan-box {
+  fill: rgba(251, 191, 36, 0.08);
+  stroke: #fbbf24;
+  stroke-width: 2.6px;
+  opacity: 0;
+  animation: fxScanPulse var(--fx-total, 4.4s) ease-in-out var(--fx-delay, 0s) infinite;
+}
+
+/* Timed Spotlight Cues (Sahne 06, Sahne 07 tools, Sahne 11 materials) */
+.art-timed-cue {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.42s ease;
+}
+
+.art-timed-cue.is-active {
+  opacity: 1;
+}
+
+.fx-spot-ring {
+  fill: none;
+  stroke: #fbbf24;
+  stroke-width: 3px;
+  filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.85));
+}
+
+.art-timed-cue.is-active .fx-spot-ring {
+  animation: fxSpotBreath 1.8s ease-in-out var(--fx-delay, 0s) infinite;
+}
+
+.art-timed-cue.is-active .fx-spot-arrow {
+  opacity: 1;
+}
+
+.fx-callout-pill {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: calc(var(--u) * 0.45) calc(var(--w) * 1.15);
+  border-radius: 999px;
+  background: rgba(0, 57, 61, 0.94);
+  border: 1.5px solid #fbbf24;
+  color: #ffffff;
+  font-size: calc(var(--u) * 1.72);
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
+}
+
+.fx-callout-pill.is-soft {
+  background: rgba(30, 107, 102, 0.82);
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+@keyframes fxDrawStroke {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes fxDashFlow {
+  to { stroke-dashoffset: -72; }
+}
+
+@keyframes fxPopFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fxPulseOp {
+  0%, 100% { opacity: 0.96; }
+  50% { opacity: 0.55; }
+}
+
+@keyframes fxSoftGlow {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.65)); }
+  50% { filter: drop-shadow(0 0 9px rgba(251, 191, 36, 0.95)); }
+}
+
+@keyframes fxRhythmPulse {
+  0%, 100% { opacity: 0.25; }
+  45% { opacity: 0.95; }
+}
+
+@keyframes fxPlaneCycle {
+  0%, 100% { opacity: 0.22; }
+  25%, 45% { opacity: 0.95; }
+  65% { opacity: 0.22; }
+}
+
+@keyframes fxLightSweep {
+  0%, 100% { transform: translateX(-8%); opacity: 0.45; }
+  50% { transform: translateX(8%); opacity: 0.85; }
+}
+
+@keyframes fxSheenMove {
+  0% { left: -45%; }
+  45%, 100% { left: 130%; }
+}
+
+@keyframes fxScanPulse {
+  0%, 100% { opacity: 0; }
+  12%, 28% { opacity: 0.92; }
+  40% { opacity: 0; }
+}
+
+@keyframes fxSpotBreath {
+  0%, 100% { stroke-opacity: 1; filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.9)); }
+  50% { stroke-opacity: 0.68; filter: drop-shadow(0 0 12px rgba(254, 240, 138, 1)); }
+}
+
 /* Sahne 05 — SB05_S03: "Ufaklıklar!" Slide-Out + 4 Sequential Reference Photos */
 .obs-stage {
   position: relative;

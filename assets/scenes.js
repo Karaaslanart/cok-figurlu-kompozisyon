@@ -10,8 +10,309 @@
     '<path fill="currentColor" d="M12 2C6.49 2 2 6.03 2 11c0 3.04 2.13 5.5 5 5.5h1.5c.83 0 1.5.67 1.5 1.5 0 .39-.15.74-.39 1.01-.23.26-.38.61-.38.99 0 .83.67 1.5 1.5 1.5H12c5.51 0 10-4.03 10-9S17.51 2 12 2zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 8 6.5 8 8 8.67 8 9.5 7.33 11 6.5 11zm3-4C8.67 7 8 6.33 8 5.5S8.67 4 9.5 4s1.5.67 1.5 1.5S10.33 7 9.5 7zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 4 14.5 4s1.5.67 1.5 1.5S15.33 7 14.5 7zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 8 17.5 8s1.5.67 1.5 1.5S18.33 11 17.5 11z"/>' +
     "</svg>";
 
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  let fxIdSeq = 1;
+
+  function svgEl(tag, attrs) {
+    const el = document.createElementNS(SVG_NS, tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        el.setAttribute(k, String(attrs[k]));
+      });
+    }
+    return el;
+  }
+
+  function appendArrowGroup(svg, x1, y1, x2, y2, cls, delaySec) {
+    const g = svgEl("g", { class: cls || "fx-arrow-grp" });
+    if (delaySec) g.style.setProperty("--fx-delay", delaySec + "s");
+
+    const line = svgEl("line", {
+      x1: x1, y1: y1, x2: x2, y2: y2,
+      class: "fx-draw-line",
+      "vector-effect": "non-scaling-stroke"
+    });
+    g.appendChild(line);
+
+    const ang = Math.atan2(y2 - y1, x2 - x1);
+    const hl = 4.2;
+    const spread = 0.46;
+    const ax1 = x2 - hl * Math.cos(ang - spread);
+    const ay1 = y2 - hl * Math.sin(ang - spread);
+    const ax2 = x2 - hl * Math.cos(ang + spread);
+    const ay2 = y2 - hl * Math.sin(ang + spread);
+    const head = svgEl("polyline", {
+      points: ax1.toFixed(2) + "," + ay1.toFixed(2) + " " + x2 + "," + y2 + " " + ax2.toFixed(2) + "," + ay2.toFixed(2),
+      class: "fx-arrow-head",
+      "vector-effect": "non-scaling-stroke"
+    });
+    g.appendChild(head);
+    svg.appendChild(g);
+  }
+
+  function buildArtFxLayer(overlay, timedHighlights) {
+    const layer = document.createElement("div");
+    layer.className = "art-fx-layer";
+
+    if (overlay) {
+      if (overlay.type === "sheen") {
+        const sheen = document.createElement("div");
+        sheen.className = "fx-sheen-bar";
+        layer.appendChild(sheen);
+      } else if (overlay.type === "light-rays") {
+        const rays = document.createElement("div");
+        rays.className = "fx-light-rays";
+        layer.appendChild(rays);
+      } else if (overlay.type === "planes" && overlay.bands) {
+        overlay.bands.forEach(function (b, idx) {
+          const band = document.createElement("div");
+          band.className = "fx-plane-band fx-plane-" + idx;
+          band.style.top = b.y + "%";
+          band.style.height = b.h + "%";
+          band.style.setProperty("--plane-idx", String(idx));
+          const tag = document.createElement("span");
+          tag.className = "fx-plane-tag";
+          tag.textContent = b.label;
+          band.appendChild(tag);
+          layer.appendChild(band);
+        });
+      } else {
+        const svg = svgEl("svg", {
+          class: "art-fx-svg",
+          viewBox: "0 0 100 100",
+          preserveAspectRatio: "none"
+        });
+
+        if (overlay.type === "triangle" && overlay.points) {
+          const poly = svgEl("polygon", {
+            points: overlay.points,
+            class: "fx-geo-shape fx-draw-poly",
+            "vector-effect": "non-scaling-stroke"
+          });
+          svg.appendChild(poly);
+          overlay.points.trim().split(/\s+/).forEach(function (pt, idx) {
+            const xy = pt.split(",");
+            if (xy.length === 2) {
+              const dot = svgEl("circle", {
+                cx: xy[0], cy: xy[1], r: 1.8,
+                class: "fx-vertex-dot"
+              });
+              dot.style.setProperty("--fx-delay", (0.2 + idx * 0.25) + "s");
+              svg.appendChild(dot);
+            }
+          });
+        } else if (overlay.type === "circle") {
+          const ell = svgEl("ellipse", {
+            cx: overlay.cx, cy: overlay.cy, rx: overlay.rx, ry: overlay.ry,
+            class: "fx-geo-shape fx-draw-circle",
+            "vector-effect": "non-scaling-stroke"
+          });
+          svg.appendChild(ell);
+          const dash = svgEl("ellipse", {
+            cx: overlay.cx, cy: overlay.cy, rx: overlay.rx, ry: overlay.ry,
+            class: "fx-orbit-dash",
+            "vector-effect": "non-scaling-stroke"
+          });
+          svg.appendChild(dash);
+        } else if (overlay.type === "diagonal") {
+          appendArrowGroup(svg, overlay.x1, overlay.y1, overlay.x2, overlay.y2, "fx-arrow-grp fx-diag-arrow", 0.15);
+        } else if (overlay.type === "gaze-arrows" && overlay.arrows) {
+          overlay.arrows.forEach(function (a, i) {
+            appendArrowGroup(svg, a.x1, a.y1, a.x2, a.y2, "fx-arrow-grp fx-gaze-arrow", 0.2 + i * 0.45);
+          });
+        } else if (overlay.type === "rhythm") {
+          if (overlay.wavePath) {
+            const p = svgEl("path", {
+              d: overlay.wavePath,
+              class: "fx-rhythm-wave",
+              "vector-effect": "non-scaling-stroke"
+            });
+            svg.appendChild(p);
+          }
+          (overlay.beats || []).forEach(function (bt, i) {
+            const c = svgEl("circle", {
+              cx: bt.cx, cy: bt.cy, r: bt.r || 5,
+              class: "fx-rhythm-beat",
+              "vector-effect": "non-scaling-stroke"
+            });
+            c.style.setProperty("--fx-delay", (i * 0.28) + "s");
+            svg.appendChild(c);
+          });
+        } else if (overlay.type === "overlap" && overlay.groups) {
+          overlay.groups.forEach(function (grp, i) {
+            const ell = svgEl("ellipse", {
+              cx: grp.cx, cy: grp.cy, rx: grp.rx, ry: grp.ry,
+              class: "fx-overlap-ring " + (grp.layer === "front" ? "is-front" : "is-back"),
+              "vector-effect": "non-scaling-stroke"
+            });
+            ell.style.setProperty("--fx-delay", (i * 0.35) + "s");
+            svg.appendChild(ell);
+          });
+        } else if (overlay.type === "perspective") {
+          (overlay.lines || []).forEach(function (ln, i) {
+            const line = svgEl("line", {
+              x1: ln[0], y1: ln[1], x2: ln[2], y2: ln[3],
+              class: "fx-persp-line",
+              "vector-effect": "non-scaling-stroke"
+            });
+            line.style.setProperty("--fx-delay", (0.15 + i * 0.2) + "s");
+            svg.appendChild(line);
+          });
+          const vp = svgEl("circle", {
+            cx: overlay.vx, cy: overlay.vy, r: 2.2,
+            class: "fx-vp-dot"
+          });
+          svg.appendChild(vp);
+          (overlay.bars || []).forEach(function (bar, bi) {
+            const bl = svgEl("line", {
+              x1: bar.x, y1: bar.y1, x2: bar.x, y2: bar.y2,
+              class: "fx-scale-bar",
+              "vector-effect": "non-scaling-stroke"
+            });
+            bl.style.setProperty("--fx-delay", (0.5 + bi * 0.3) + "s");
+            svg.appendChild(bl);
+          });
+        } else if (overlay.type === "atmosphere" && overlay.from && overlay.to) {
+          appendArrowGroup(svg, overlay.from.x, overlay.from.y, overlay.to.x, overlay.to.y, "fx-arrow-grp fx-atmo-arrow", 0.25);
+          const lbl1 = document.createElement("span");
+          lbl1.className = "fx-callout-pill is-static";
+          lbl1.style.left = overlay.from.x + "%";
+          lbl1.style.top = Math.min(88, overlay.from.y + 8) + "%";
+          lbl1.textContent = overlay.from.label;
+          const lbl2 = document.createElement("span");
+          lbl2.className = "fx-callout-pill is-static is-soft";
+          lbl2.style.left = overlay.to.x + "%";
+          lbl2.style.top = Math.max(12, overlay.to.y - 10) + "%";
+          lbl2.textContent = overlay.to.label;
+          layer.appendChild(lbl1);
+          layer.appendChild(lbl2);
+        } else if (overlay.type === "focal-halo") {
+          const mId = "fx-mask-" + (fxIdSeq++);
+          const defs = svgEl("defs");
+          const mask = svgEl("mask", { id: mId });
+          mask.appendChild(svgEl("rect", { x: 0, y: 0, width: 100, height: 100, fill: "white" }));
+          mask.appendChild(svgEl("ellipse", { cx: overlay.cx, cy: overlay.cy, rx: overlay.rx, ry: overlay.ry, fill: "black" }));
+          defs.appendChild(mask);
+          svg.appendChild(defs);
+          svg.appendChild(svgEl("rect", {
+            x: 0, y: 0, width: 100, height: 100,
+            fill: "rgba(0, 20, 22, 0.34)",
+            mask: "url(#" + mId + ")",
+            class: "fx-focal-dim"
+          }));
+          svg.appendChild(svgEl("ellipse", {
+            cx: overlay.cx, cy: overlay.cy, rx: overlay.rx, ry: overlay.ry,
+            class: "fx-focal-ring",
+            "vector-effect": "non-scaling-stroke"
+          }));
+        } else if (overlay.type === "scan-boxes" && overlay.boxes) {
+          overlay.boxes.forEach(function (bx, i) {
+            const r = svgEl("rect", {
+              x: bx.x, y: bx.y, width: bx.w, height: bx.h, rx: 2.5,
+              class: "fx-scan-box",
+              "vector-effect": "non-scaling-stroke"
+            });
+            r.style.setProperty("--fx-delay", (i * 1.1) + "s");
+            r.style.setProperty("--fx-total", (overlay.boxes.length * 1.1) + "s");
+            svg.appendChild(r);
+          });
+        }
+
+        layer.appendChild(svg);
+      }
+    }
+
+    if (timedHighlights && timedHighlights.length) {
+      timedHighlights.forEach(function (cue) {
+        const cueWrap = document.createElement("div");
+        cueWrap.className = "art-timed-cue";
+        cueWrap.dataset.start = String(cue.start);
+        cueWrap.dataset.end = String(cue.end);
+
+        const svg = svgEl("svg", {
+          class: "art-fx-svg",
+          viewBox: "0 0 100 100",
+          preserveAspectRatio: "none"
+        });
+
+        if (cue.dim) {
+          const mId = "fx-tmask-" + (fxIdSeq++);
+          const defs = svgEl("defs");
+          const mask = svgEl("mask", { id: mId });
+          mask.appendChild(svgEl("rect", { x: 0, y: 0, width: 100, height: 100, fill: "white" }));
+          (cue.shapes || []).forEach(function (sh) {
+            if (sh.kind === "ellipse") {
+              mask.appendChild(svgEl("ellipse", { cx: sh.cx, cy: sh.cy, rx: sh.rx, ry: sh.ry, fill: "black" }));
+            } else if (sh.kind === "rect") {
+              mask.appendChild(svgEl("rect", { x: sh.x, y: sh.y, width: sh.w, height: sh.h, rx: sh.rx || 3, fill: "black" }));
+            }
+          });
+          defs.appendChild(mask);
+          svg.appendChild(defs);
+          svg.appendChild(svgEl("rect", {
+            x: 0, y: 0, width: 100, height: 100,
+            fill: "rgba(0, 22, 24, 0.42)",
+            mask: "url(#" + mId + ")"
+          }));
+        }
+
+        (cue.shapes || []).forEach(function (sh, si) {
+          if (sh.kind === "ellipse") {
+            const el = svgEl("ellipse", {
+              cx: sh.cx, cy: sh.cy, rx: sh.rx, ry: sh.ry,
+              class: "fx-spot-ring",
+              "vector-effect": "non-scaling-stroke"
+            });
+            el.style.setProperty("--fx-delay", (si * 0.14) + "s");
+            svg.appendChild(el);
+          } else if (sh.kind === "rect") {
+            const el = svgEl("rect", {
+              x: sh.x, y: sh.y, width: sh.w, height: sh.h, rx: sh.rx || 3,
+              class: "fx-spot-ring",
+              "vector-effect": "non-scaling-stroke"
+            });
+            el.style.setProperty("--fx-delay", (si * 0.14) + "s");
+            svg.appendChild(el);
+          } else if (sh.kind === "arrow") {
+            appendArrowGroup(svg, sh.x1, sh.y1, sh.x2, sh.y2, "fx-arrow-grp fx-spot-arrow", 0.12 + si * 0.16);
+          }
+        });
+
+        cueWrap.appendChild(svg);
+
+        if (cue.label) {
+          const pill = document.createElement("span");
+          pill.className = "fx-callout-pill";
+          if (cue.labelPos) {
+            pill.style.left = cue.labelPos.x + "%";
+            pill.style.top = cue.labelPos.y + "%";
+          }
+          pill.textContent = cue.label;
+          cueWrap.appendChild(pill);
+        }
+
+        layer.appendChild(cueWrap);
+      });
+    }
+
+    return layer;
+  }
+
+  function syncTimedOverlays(rootEl, sec) {
+    if (!rootEl) return;
+    rootEl.querySelectorAll(".art-timed-cue").forEach(function (el) {
+      const s = parseFloat(el.dataset.start || "0");
+      const e = parseFloat(el.dataset.end || "999");
+      el.classList.toggle("is-active", sec >= s && sec < e);
+    });
+  }
+
   function createArtFrame(opts, ctx) {
     const hasCaption = Boolean(opts.showCaption && opts.caption);
+    const normBadge = (opts.badge || "").trim().toLowerCase();
+    const normCap = (opts.caption || "").trim().toLowerCase();
+    const showBadge = Boolean(opts.badge && !(hasCaption && normBadge === normCap));
+
     const frame = document.createElement("div");
     frame.className =
       "art-frame" +
@@ -43,7 +344,11 @@
 
     mediaWrap.appendChild(img);
 
-    if (opts.badge) {
+    if (opts.overlay || (opts.timedHighlights && opts.timedHighlights.length)) {
+      mediaWrap.appendChild(buildArtFxLayer(opts.overlay, opts.timedHighlights));
+    }
+
+    if (showBadge) {
       const badge = document.createElement("span");
       badge.className = "art-badge";
       badge.textContent = opts.badge;
@@ -212,6 +517,7 @@
     const stages = slide.data.stages || [];
     let activeIdx = -1;
     let seqCardEls = [];
+    let pulseCardEls = [];
     let swapStageEl = null;
     let swapAtTime = 0;
 
@@ -243,14 +549,21 @@
           item.el.classList.toggle("is-entered", sec >= item.revealAt);
         });
       }
+      if (pulseCardEls.length) {
+        pulseCardEls.forEach(function (item) {
+          item.el.classList.toggle("is-spoken-pulse", sec >= item.start && sec < item.end);
+        });
+      }
       if (swapStageEl) {
         swapStageEl.classList.toggle("is-swapped", sec >= swapAtTime);
       }
+      syncTimedOverlays(stageSlot, sec);
     }
 
     function showStage(idx, sec) {
       activeIdx = idx;
       seqCardEls = [];
+      pulseCardEls = [];
       swapStageEl = null;
       swapAtTime = 0;
       const st = stages[idx];
@@ -335,7 +648,7 @@
         syncStageDynamics(sec);
       } else if (st.mode === "swap-groups") {
         const sw = document.createElement("div");
-        sw.className = "swap-stage";
+        sw.className = "swap-stage" + (st.swapStyle === "slide" ? " is-slide-swap" : "");
 
         const layer1 = document.createElement("div");
         layer1.className = "swap-layer swap-layer-first";
@@ -352,9 +665,14 @@
             caption: im.caption,
             showCaption: true,
             credit: im.credit,
+            overlay: im.overlay,
+            timedHighlights: im.timedHighlights,
             contain: true
           }, ctx));
           g1.appendChild(card);
+          if (typeof im.pulseStart === "number") {
+            pulseCardEls.push({ el: card, start: im.pulseStart, end: im.pulseEnd || im.pulseStart + 1.4 });
+          }
         });
         layer1.appendChild(g1);
 
@@ -373,6 +691,8 @@
             caption: im.caption,
             showCaption: true,
             credit: im.credit,
+            overlay: im.overlay,
+            timedHighlights: im.timedHighlights,
             contain: true
           }, ctx));
           g2.appendChild(card);
@@ -400,11 +720,14 @@
             caption: im.caption,
             showCaption: true,
             credit: im.credit,
+            overlay: im.overlay,
+            timedHighlights: im.timedHighlights,
             contain: true
           }, ctx));
           gallery.appendChild(card);
         });
         stageSlot.appendChild(gallery);
+        syncStageDynamics(sec);
       }
     }
 
@@ -560,6 +883,7 @@
     const d = slide.data;
     let activePhase = -1;
     let dailyCardEls = [];
+    let detailCueEls = [];
     let obsHeroWrap = null;
     let obsRowEl = null;
     let obsCardEls = [];
@@ -571,9 +895,13 @@
     function renderPhase0(sec) {
       body.innerHTML = "";
       dailyCardEls = [];
+      detailCueEls = [];
       obsHeroWrap = null;
       obsRowEl = null;
       obsCardEls = [];
+
+      const stage = document.createElement("div");
+      stage.className = "daily-phase-stage";
 
       const grid = document.createElement("div");
       grid.className = "gallery-row cols-4 daily-reveal-grid";
@@ -581,12 +909,31 @@
       (d.dailyScenes || []).forEach(function (sc) {
         const card = document.createElement("div");
         card.className = "gallery-card daily-reveal-card";
-        card.appendChild(createArtFrame({ src: sc.src, badge: sc.label, caption: sc.label, showCaption: true, credit: sc.credit }, ctx));
+        card.appendChild(createArtFrame({ src: sc.src, caption: sc.label, showCaption: true, credit: sc.credit }, ctx));
         grid.appendChild(card);
         dailyCardEls.push({ el: card, revealAt: sc.revealAt });
       });
 
-      body.appendChild(grid);
+      stage.appendChild(grid);
+
+      if (d.dailyDetailCues && d.dailyDetailCues.length) {
+        const detLayer = document.createElement("div");
+        detLayer.className = "daily-detail-layer";
+        d.dailyDetailCues.forEach(function (cue) {
+          const pop = document.createElement("div");
+          pop.className = "daily-detail-pop";
+          pop.style.left = (cue.leftPct || 50) + "%";
+          pop.innerHTML =
+            '<img src="' + cue.src + '" alt="' + cue.label + '" draggable="false" />' +
+            '<span class="daily-detail-tag"></span>';
+          pop.querySelector(".daily-detail-tag").textContent = cue.label;
+          detLayer.appendChild(pop);
+          detailCueEls.push({ el: pop, start: cue.start, end: cue.end });
+        });
+        stage.appendChild(detLayer);
+      }
+
+      body.appendChild(stage);
       syncDailyCards(sec);
     }
 
@@ -594,11 +941,15 @@
       dailyCardEls.forEach(function (item) {
         item.el.classList.toggle("is-revealed", sec >= item.revealAt);
       });
+      detailCueEls.forEach(function (item) {
+        item.el.classList.toggle("is-active", sec >= item.start && sec < item.end);
+      });
     }
 
     function renderPhase1(sec) {
       body.innerHTML = "";
       dailyCardEls = [];
+      detailCueEls = [];
       obsCardEls = [];
 
       const obs = d.observationArt;
@@ -610,7 +961,7 @@
       obsHeroWrap.className = "obs-hero-wrap";
       const heroCard = document.createElement("div");
       heroCard.className = "gallery-card obs-hero-card";
-      heroCard.appendChild(createArtFrame({ src: obs.src, badge: obs.label, caption: obs.label, showCaption: true, credit: obs.credit, contain: true }, ctx));
+      heroCard.appendChild(createArtFrame({ src: obs.src, caption: obs.label, showCaption: true, credit: obs.credit, contain: true }, ctx));
       obsHeroWrap.appendChild(heroCard);
 
       // Layer B: First 4 photos from "eksik olan görseller" entering sequentially side-by-side (vertical oval cards)
@@ -619,7 +970,7 @@
       (d.obsRowImages || []).forEach(function (im) {
         const card = document.createElement("div");
         card.className = "gallery-card obs-seq-card";
-        card.appendChild(createArtFrame({ src: im.src, badge: im.label, caption: im.label, showCaption: true, credit: im.credit }, ctx));
+        card.appendChild(createArtFrame({ src: im.src, caption: im.label, showCaption: true, credit: im.credit }, ctx));
         obsRowEl.appendChild(card);
         obsCardEls.push({ el: card, revealAt: im.revealAt });
       });
@@ -643,6 +994,7 @@
     function renderPhase2() {
       body.innerHTML = "";
       dailyCardEls = [];
+      detailCueEls = [];
       obsHeroWrap = null;
       obsRowEl = null;
       obsCardEls = [];
@@ -656,7 +1008,7 @@
         const card = document.createElement("div");
         card.className = "gallery-card";
         card.style.setProperty("--delay", idx * 140 + "ms");
-        card.appendChild(createArtFrame({ src: item.src, badge: item.label, credit: item.credit, contain: true }, ctx));
+        card.appendChild(createArtFrame({ src: item.src, caption: item.label, showCaption: true, credit: item.credit, contain: true }, ctx));
         imgRow.appendChild(card);
       });
 
@@ -731,7 +1083,7 @@
     const mainSlot = document.createElement("div");
     mainSlot.className = "master-single-stage";
 
-    function selectArt(idx) {
+    function selectArt(idx, sec) {
       activeArtIdx = idx;
       const art = d.artworks[idx];
       mainSlot.innerHTML = "";
@@ -740,12 +1092,15 @@
         caption: art.artist + " — " + art.title,
         showCaption: true,
         credit: art.credit,
+        overlay: art.overlay,
+        timedHighlights: art.timedHighlights,
         contain: true,
         extraClass: "master-art-animate"
       }, ctx);
       f.style.width = "100%";
       f.style.height = "100%";
       mainSlot.appendChild(f);
+      syncTimedOverlays(mainSlot, sec || 0);
     }
 
     body.appendChild(mainSlot);
@@ -756,7 +1111,8 @@
       for (let i = 0; i < d.artworks.length; i++) {
         if (sec >= d.artworks[i].startTime) t = i;
       }
-      if (t !== activeArtIdx) selectArt(t);
+      if (t !== activeArtIdx) selectArt(t, sec);
+      else syncTimedOverlays(mainSlot, sec);
     }
 
     syncTime(0);
@@ -840,6 +1196,8 @@
           caption: art.caption,
           showCaption: true,
           credit: art.credit,
+          overlay: art.overlay,
+          timedHighlights: art.timedHighlights,
           contain: true
         }, ctx));
         gallery.appendChild(card);
@@ -908,7 +1266,7 @@
       z.style.width = piece.target.width + "%";
       z.style.height = piece.target.height + "%";
       z.style.zIndex = String(piece.target.zIndex);
-      z.innerHTML = '<span class="park-zone-tag">' + piece.label + '</span>';
+      z.setAttribute("aria-label", piece.label);
 
       z.addEventListener("click", function () {
         if (!selectedPieceId || placed[piece.id]) return;
@@ -1149,7 +1507,7 @@
       d.pieces.forEach(function (p) {
         const z = zoneEls[p.id];
         z.classList.remove("is-placed");
-        z.innerHTML = '<span class="park-zone-tag">' + p.label + '</span>';
+        z.innerHTML = "";
       });
       setStatus(d.instruction, "");
       renderPalette(true);
@@ -1191,7 +1549,7 @@
     body.appendChild(wrap);
     host.appendChild(body);
 
-    function drawStepContent(st, picked) {
+    function drawStepContent(st, picked, sec) {
       visualPanel.innerHTML = "";
 
       if (st.mode === "choice-grid") {
@@ -1208,12 +1566,13 @@
         });
         visualPanel.appendChild(g);
       } else {
-        const baseSrc = (st.mode === "method-choice" && picked && st.pickedImage) ? st.pickedImage : st.image;
-        const src = (showAlt && st.altImage) ? st.altImage : baseSrc;
+        const src = (st.mode === "method-choice" && picked && st.pickedImage) ? st.pickedImage : st.image;
         const frame = createArtFrame({
           src: src,
           caption: st.title,
           credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir.",
+          overlay: st.overlay,
+          timedHighlights: st.timedHighlights,
           contain: true,
           extraClass: "studio-art-animate"
         }, ctx);
@@ -1228,18 +1587,7 @@
         }
         visualPanel.appendChild(frame);
       }
-
-      if (st.altImage) {
-        const tbtn = document.createElement("button");
-        tbtn.type = "button";
-        tbtn.className = "studio-toggle-btn studio-toggle-solo" + (showAlt ? " is-on" : "");
-        tbtn.textContent = showAlt ? "Analiz Görünümüne Dön" : (st.altLabel || "Alternatif Görünüm");
-        tbtn.addEventListener("click", function () {
-          showAlt = !showAlt;
-          drawStepContent(st, isPickedState);
-        });
-        visualPanel.appendChild(tbtn);
-      }
+      syncTimedOverlays(visualPanel, sec || 0);
     }
 
     function syncTime(sec) {
@@ -1251,10 +1599,11 @@
       const shouldPick = typeof st.pickAt === "number" ? sec >= st.pickAt : false;
 
       if (t !== activeIdx || shouldPick !== isPickedState) {
-        if (t !== activeIdx) showAlt = false;
         activeIdx = t;
         isPickedState = shouldPick;
-        drawStepContent(st, isPickedState);
+        drawStepContent(st, isPickedState, sec);
+      } else {
+        syncTimedOverlays(visualPanel, sec);
       }
     }
 
@@ -1369,7 +1718,7 @@
         contentSlot.appendChild(stage);
       } else if (st.images) {
         const g = document.createElement("div");
-        g.className = "gallery-row cols-2";
+        g.className = "gallery-row cols-" + Math.min(2, Math.max(1, st.images.length));
         st.images.forEach(function (im, ii) {
           const c = document.createElement("div");
           c.className = "gallery-card";
