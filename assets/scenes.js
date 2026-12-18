@@ -30,8 +30,7 @@
     const line = svgEl("line", {
       x1: x1, y1: y1, x2: x2, y2: y2,
       pathLength: 100,
-      class: "fx-draw-line",
-      "vector-effect": "non-scaling-stroke"
+      class: "fx-draw-line"
     });
     g.appendChild(line);
 
@@ -44,8 +43,7 @@
     const ay2 = y2 - hl * Math.sin(ang + spread);
     const head = svgEl("polyline", {
       points: ax1.toFixed(2) + "," + ay1.toFixed(2) + " " + x2 + "," + y2 + " " + ax2.toFixed(2) + "," + ay2.toFixed(2),
-      class: "fx-arrow-head",
-      "vector-effect": "non-scaling-stroke"
+      class: "fx-arrow-head"
     });
     g.appendChild(head);
     svg.appendChild(g);
@@ -88,8 +86,7 @@
           const poly = svgEl("polygon", {
             points: overlay.points,
             pathLength: 100,
-            class: "fx-geo-shape fx-draw-poly",
-            "vector-effect": "non-scaling-stroke"
+            class: "fx-geo-shape fx-draw-poly"
           });
           svg.appendChild(poly);
           overlay.points.trim().split(/\s+/).forEach(function (pt, idx) {
@@ -107,8 +104,7 @@
           const ell = svgEl("ellipse", {
             cx: overlay.cx, cy: overlay.cy, rx: overlay.rx, ry: overlay.ry,
             pathLength: 100,
-            class: "fx-geo-shape fx-draw-circle",
-            "vector-effect": "non-scaling-stroke"
+            class: "fx-geo-shape fx-draw-circle"
           });
           svg.appendChild(ell);
           const dash = svgEl("ellipse", {
@@ -128,8 +124,7 @@
             const p = svgEl("path", {
               d: overlay.wavePath,
               pathLength: 100,
-              class: "fx-rhythm-wave",
-              "vector-effect": "non-scaling-stroke"
+              class: "fx-rhythm-wave"
             });
             svg.appendChild(p);
           }
@@ -157,8 +152,7 @@
             const line = svgEl("line", {
               x1: ln[0], y1: ln[1], x2: ln[2], y2: ln[3],
               pathLength: 100,
-              class: "fx-persp-line",
-              "vector-effect": "non-scaling-stroke"
+              class: "fx-persp-line"
             });
             line.style.setProperty("--fx-delay", (0.15 + i * 0.2) + "s");
             svg.appendChild(line);
