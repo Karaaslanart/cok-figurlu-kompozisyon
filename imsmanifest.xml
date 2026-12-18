@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="YEGITEK26GS120201" version="1.0"
+  xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+  xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd
+                      http://www.imsglobal.org/xsd/imsmd_rootv1p2p1 imsmd_rootv1p2p1.xsd
+                      http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+  </metadata>
+  <organizations default="ORG_YEGITEK26GS120201">
+    <organization identifier="ORG_YEGITEK26GS120201">
+      <title>Çok Figürlü Kompozisyon Çizimi</title>
+      <item identifier="ITEM_01" identifierref="RES_01" isvisible="true">
+        <title>Çok Figürlü Kompozisyon Çizimi</title>
+      </item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="RES_01" type="webcontent" adlcp:scormtype="sco" href="story.html">
+      <file href="assets/audio/scene_01.wav" />
+      <file href="assets/audio/scene_02.wav" />
+      <file href="assets/audio/scene_03.wav" />
+      <file href="assets/audio/scene_04.wav" />
+      <file href="assets/audio/scene_05.wav" />
+      <file href="assets/audio/scene_06.wav" />
+      <file href="assets/audio/scene_07.wav" />
+      <file href="assets/audio/scene_08.wav" />
+      <file href="assets/audio/scene_09.wav" />
+      <file href="assets/audio/scene_10.wav" />
+      <file href="assets/audio/scene_11.wav" />
+      <file href="assets/audio/scene_12.wav" />
+      <file href="assets/audio/scene_13.wav" />
+      <file href="assets/audio/scene_14.wav" />
+      <file href="assets/audio/scene_15.wav" />
+      <file href="assets/images/pd_04_millet_basak.jpg" />
+      <file href="assets/images/pd_04_renoir_moulin.jpg" />
+      <file href="assets/images/pd_05_jacque_ufakliklar.jpg" />
+      <file href="assets/images/pd_06_boilly_atolye.jpg" />
+      <file href="assets/images/pd_06_boilly_turk_bahcesi.jpg" />
+      <file href="assets/images/pd_06_bruegel_koy_dugunu.jpg" />
+      <file href="assets/images/pd_06_homer_kirbac.jpg" />
+      <file href="assets/images/pd_06_kauffmann_aeneis.jpg" />
+      <file href="assets/images/pd_07_degas_cassatt_arka.jpg" />
+      <file href="assets/images/pd_07_degas_cassatt_on.jpg" />
+      <file href="assets/images/pd_07_michelangelo_uc_figur.jpg" />
+      <file href="assets/images/pd_07_millet_odun.jpg" />
+      <file href="assets/images/pd_07_rembrandt_yoksullar.jpg" />
+      <file href="assets/images/pd_07_sandby_sangin.jpg" />
+      <file href="assets/images/pd_07_vangogh_yipranmis.jpg" />
+      <file href="assets/images/pd_08_bazille_aile_bulusmasi.jpg" />
+      <file href="assets/images/pd_08_bruegel_avcilar_karda.jpg" />
+      <file href="assets/images/pd_08_cristall_piramidal.jpg" />
+      <file href="assets/images/pd_08_daumier_vagon.jpg" />
+      <file href="assets/images/pd_08_degas_bale_ritim.jpg" />
+      <file href="assets/images/pd_08_greuze_kizgin_kadin.jpg" />
+      <file href="assets/images/pd_08_raffaello_atina_okulu.jpg" />
+      <file href="assets/images/pd_08_rembrandt_gece_devriyesi.jpg" />
+      <file href="assets/images/pd_08_remington_diyagonal.jpg" />
+      <file href="assets/images/pd_08_sandby_james_gandon.jpg" />
+      <file href="assets/images/pd_08_thoma_dairesel.jpg" />
+      <file href="assets/images/pd_09_breton_basakcilar.jpg" />
+      <file href="assets/images/pd_09_caillebotte_paris.jpg" />
+      <file href="assets/images/pd_09_degas_ortusme.jpg" />
+      <file href="assets/images/pd_09_lewis_ayasofya.jpg" />
+      <file href="assets/images/pd_09_namik_ismail_harman.jpg" />
+      <file href="assets/images/pd_09_seurat_grande_jatte.jpg" />
+      <file href="assets/images/s02_hero.jpg" />
+      <file href="assets/images/s03_02_panel_1.jpg" />
+      <file href="assets/images/s03_02_panel_2.jpg" />
+      <file href="assets/images/s03_02_panel_3.jpg" />
+      <file href="assets/images/s03_02_tek_figur.jpg" />
+      <file href="assets/images/s03_03_gozlem.jpg" />
+      <file href="assets/images/s03_04_a.jpg" />
+      <file href="assets/images/s03_04_b.jpg" />
+      <file href="assets/images/s03_04_c.jpg" />
+      <file href="assets/images/s03_04_sahne.jpg" />
+      <file href="assets/images/s03_05_gezintide_kadinlar.jpg" />
+      <file href="assets/images/s03_05_madam_x.jpg" />
+      <file href="assets/images/s03_05_railway.jpg" />
+      <file href="assets/images/s03_05_vangogh_ekici.jpg" />
+      <file href="assets/images/s05_eksik_1_pazar.jpg" />
+      <file href="assets/images/s05_eksik_2_konser.jpg" />
+      <file href="assets/images/s05_eksik_3_durak.jpg" />
+      <file href="assets/images/s05_eksik_4_kafe.jpg" />
+      <file href="assets/images/s05_eksik_5_zeybek.jpg" />
+      <file href="assets/images/s05_eksik_6_karpuz.jpg" />
+      <file href="assets/images/s07_araclar.jpg" />
+      <file href="assets/images/s10_bg_complete.jpg" />
+      <file href="assets/images/s10_bg_empty.jpg" />
+      <file href="assets/images/s10_fig_boy_walk.png" />
+      <file href="assets/images/s10_fig_elderly.png" />
+      <file href="assets/images/s10_fig_father_child.png" />
+      <file href="assets/images/s10_fig_girl_books.png" />
+      <file href="assets/images/s10_fig_girls_sit.png" />
+      <file href="assets/images/s10_item_bench.png" />
+      <file href="assets/images/s10_item_gazebo.png" />
+      <file href="assets/images/s10_item_lamp.png" />
+      <file href="assets/images/s11_03_durak.jpg" />
+      <file href="assets/images/s11_03_okul.jpg" />
+      <file href="assets/images/s11_03_park.jpg" />
+      <file href="assets/images/s11_03_pazar.jpg" />
+      <file href="assets/images/s11_04_yontem_tonal.jpg" />
+      <file href="assets/images/s11_04_yontem_yanyana.jpg" />
+      <file href="assets/images/s11_05_malzemeler.jpg" />
+      <file href="assets/images/s11_06_gozlem.jpg" />
+      <file href="assets/images/s11_06_pazar_yakin.jpg" />
+      <file href="assets/images/s11_07_eskizler.jpg" />
+      <file href="assets/images/s11_09_ortusme.jpg" />
+      <file href="assets/images/s11_09_ortusme_isaretli.jpg" />
+      <file href="assets/images/s11_10_perspektif_isaretli.jpg" />
+      <file href="assets/images/s11_11_kontur.jpg" />
+      <file href="assets/images/s11_12_isik.jpg" />
+      <file href="assets/images/s11_12_isik_isaretli.jpg" />
+      <file href="assets/images/s11_13_odak.jpg" />
+      <file href="assets/images/s11_13_odak_isaretli.jpg" />
+      <file href="assets/images/s11_14_tonal.jpg" />
+      <file href="assets/images/s11_15_tamamlanmis.jpg" />
+      <file href="assets/images/s12_04_asamalar.jpg" />
+      <file href="assets/images/s12_05_cizgisel_park.jpg" />
+      <file href="assets/images/s12_05_tonal_park.jpg" />
+      <file href="assets/images/s12_06_taslak.jpg" />
+      <file href="assets/images/s12_07_sergileme.jpg" />
+      <file href="assets/player.css" />
+      <file href="assets/player.js" />
+      <file href="assets/scenes.js" />
+      <file href="assets/scorm-api.js" />
+      <file href="assets/ui/12_degerlendirme_12_1.png" />
+      <file href="assets/ui/12_degerlendirme_12_2.png" />
+      <file href="assets/ui/12_degerlendirme_12_3.png" />
+      <file href="assets/ui/12_secenek_DOGRU_100.png" />
+      <file href="assets/ui/12_secenek_DOGRU_50.png" />
+      <file href="assets/ui/12_secenek_DOGRU_70.png" />
+      <file href="assets/ui/12_secenek_renk_12.png" />
+      <file href="assets/ui/BANNER-SANDARTLAMA-12.png" />
+      <file href="assets/ui/buton12_baslamak_icin.png" />
+      <file href="assets/ui/buton12_devam_et.png" />
+      <file href="assets/ui/buton12_etkinligi_bitir.png" />
+      <file href="assets/ui/buton12_geri.png" />
+      <file href="assets/ui/buton12_ileri.png" />
+      <file href="assets/ui/buton12_kontrol_et.png" />
+      <file href="assets/ui/buton12_yeniden_dene.png" />
+      <file href="assets/video/intro.mp4" />
+      <file href="course-config.js" />
+      <file href="story.html" />
+    </resource>
+  </resources>
+</manifest>
