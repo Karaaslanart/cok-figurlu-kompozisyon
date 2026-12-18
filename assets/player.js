@@ -84,6 +84,7 @@
     lightboxCaption: document.getElementById("lightbox-caption"),
     audioUnlockPill: document.getElementById("audio-unlock-pill"),
     startOverlay: document.getElementById("start-overlay"),
+    startOverlayHeading: document.getElementById("start-overlay-heading"),
     startOverlayBtn: document.getElementById("start-overlay-btn")
   };
 
@@ -1072,6 +1073,7 @@
   function boot() {
     document.title = config.courseTitle;
     dom.courseTitle.textContent = config.courseTitle;
+    if (dom.startOverlayHeading) dom.startOverlayHeading.textContent = config.courseTitle;
 
     let savedProgress = null;
     if (window.ScormBridge) {
@@ -1103,12 +1105,19 @@
       state.audioUnlocked = true;
       startPlayback();
     });
+    function launchFromOverlay() {
+      hideStartOverlay();
+      state.audioUnlocked = true;
+      startPlayback();
+    }
     if (dom.startOverlayBtn) {
-      dom.startOverlayBtn.addEventListener("click", function () {
-        hideStartOverlay();
-        state.audioUnlocked = true;
-        startPlayback();
+      dom.startOverlayBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        launchFromOverlay();
       });
+    }
+    if (dom.startOverlay) {
+      dom.startOverlay.addEventListener("click", launchFromOverlay);
     }
 
     document.addEventListener("click", function (e) {
@@ -1146,18 +1155,25 @@
     }
     const wasCompleted = Boolean((savedProgress && savedProgress.isCompleted) || (parsed && parsed.done === 1));
 
+    const isMobileUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile/i.test(navigator.userAgent || "");
+    const forceStartOverlay = isMobileUA || /[?&]previewStart=1\b/.test(window.location.search);
+
     if (config.restartWhenCompleted && wasCompleted) {
       applyPrefs(parsed);
       state.visited.clear();
       state.completedActivities.clear();
-      goToSlide(0, { autoPlay: true });
+      goToSlide(0, { autoPlay: !forceStartOverlay });
     } else if (parsed && (parsed.i > 0 || (parsed.v && parsed.v.length > 1))) {
       applyPrefs(parsed);
       (parsed.v || []).forEach(function (id) { state.visited.add(id); });
       (parsed.act || []).forEach(function (id) { state.completedActivities.add(id); });
-      goToSlide(parsed.i || 0, { autoPlay: true });
+      goToSlide(parsed.i || 0, { autoPlay: !forceStartOverlay });
     } else {
-      goToSlide(0, { autoPlay: true });
+      goToSlide(0, { autoPlay: !forceStartOverlay });
+    }
+
+    if (forceStartOverlay) {
+      showStartOverlay();
     }
 
     function onUnload() {

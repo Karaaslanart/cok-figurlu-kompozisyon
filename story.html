@@ -102,19 +102,6 @@
           <div id="caption-overlay" class="caption-overlay" hidden aria-live="polite">
             <span id="caption-text" class="caption-text"></span>
           </div>
-
-          <!-- Articulate Storyline Launch Overlay (shown only when browser blocks initial autoplay) -->
-          <div id="start-overlay" class="start-overlay" hidden role="dialog" aria-label="İçeriği Sesli Başlat">
-            <button id="start-overlay-btn" class="start-overlay-btn" type="button" aria-label="İçeriği Sesli Başlat">
-              <span class="start-overlay-ring" aria-hidden="true">
-                <svg width="38" height="44" viewBox="0 0 38 44" aria-hidden="true">
-                  <polygon fill="currentColor" points="4,2 36,22 4,42"></polygon>
-                </svg>
-              </span>
-              <span class="start-overlay-title">Çok Figürlü Kompozisyon Çizimi</span>
-              <span class="start-overlay-sub">Sesli anlatımla başlamak için tıklayınız</span>
-            </button>
-          </div>
         </div>
       </main>
 
@@ -283,6 +270,19 @@
     <button id="audio-unlock-pill" class="audio-unlock-pill" type="button" hidden>
       🔊 Sesi başlatmak için tıklayınız
     </button>
+
+    <!-- Articulate Storyline Unified Launch Overlay (Full-Viewport Black + Course Title + 125px Play Circle) -->
+    <div id="start-overlay" class="start-overlay" hidden role="dialog" aria-modal="true" aria-label="Çok Figürlü Kompozisyon Çizimi">
+      <div class="start-overlay-course-title">
+        <h1 id="start-overlay-heading" class="start-overlay-heading">Çok Figürlü Kompozisyon Çizimi</h1>
+      </div>
+      <button id="start-overlay-btn" class="start-overlay-btn" type="button" aria-label="İçeriği Başlat">
+        <svg class="start-overlay-play-svg" width="125" height="125" viewBox="0 0 125 125" fill="none" aria-hidden="true">
+          <circle class="start-overlay-circle" opacity="0.8" cx="62.5" cy="62.5" r="61.5" fill="black" stroke="white" stroke-width="2"></circle>
+          <path class="start-overlay-tri" fill="white" d="M51.8745 83.6249C52.6245 83.9999 53.3745 84.1249 54.1245 84.1249C54.9995 84.1249 55.9995 83.8749 56.7495 83.2499L81.9995 65.9999C83.2495 65.1249 83.9995 63.6249 83.9995 62.1249C83.9995 60.6249 83.2495 59.1249 81.8745 58.2499L56.6245 41.4999C55.1245 40.4999 53.3745 40.4999 51.7495 41.2499C50.2495 42.1249 49.2495 43.6249 49.2495 45.3749V79.3749C49.3745 81.2499 50.2495 82.8749 51.8745 83.6249Z"></path>
+        </svg>
+      </button>
+    </div>
   </div>
 
   <audio id="narration-audio" preload="auto"></audio>
