@@ -79,7 +79,7 @@ button {
   background: var(--cs-bg-sidebar);
   display: flex;
   flex-direction: column;
-  z-index: 20;
+  z-index: 60;
   transition: margin-left 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
   overflow: hidden;
   will-change: margin-left;
@@ -330,7 +330,7 @@ body.sidebar-closed .sidebar {
   inset: 0;
   background: rgba(0, 0, 0, 0.55);
   border: none;
-  z-index: 25;
+  z-index: 55;
   cursor: pointer;
 }
 
@@ -348,12 +348,13 @@ body.sidebar-closed .sidebar {
 }
 
 .top-bar {
+  position: relative;
   flex: 0 0 var(--cs-bar-height);
   height: var(--cs-bar-height);
   display: flex;
   align-items: center;
   padding-right: 20px;
-  z-index: 10;
+  z-index: 20;
 }
 
 .hamburger-btn { width: 50px; height: var(--cs-bar-height); margin-left: 4px; flex: 0 0 50px; }
@@ -377,6 +378,7 @@ body.sidebar-closed .sidebar {
   padding: 0 10px;
   background: var(--cs-bg-canvas);
   position: relative;
+  z-index: 1;
   overflow: hidden;
 }
 
@@ -437,13 +439,14 @@ body.sidebar-closed .sidebar {
 
 /* Bottom Bar */
 .bottom-bar {
+  position: relative;
   flex: 0 0 var(--cs-bar-height);
   height: var(--cs-bar-height);
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 12px 0 10px;
-  z-index: 15;
+  z-index: 45;
 }
 
 .playback-controls { flex: 1 1 auto; display: flex; align-items: center; min-width: 0; }
@@ -497,7 +500,9 @@ body.sidebar-closed .sidebar {
   transition: opacity 0.12s ease;
   z-index: 50;
 }
-.bottom-bar .cs-btn[data-tooltip]:hover::after { opacity: 1; visibility: visible; }
+@media (hover: hover) and (pointer: fine) {
+  .bottom-bar .cs-btn[data-tooltip]:hover::after { opacity: 1; visibility: visible; }
+}
 .bottom-bar .cs-btn.is-open[data-tooltip]::after { opacity: 0; visibility: hidden; }
 .bottom-bar .fullscreen-btn[data-tooltip]::after { left: auto; right: 0; transform: none; }
 .bottom-bar .play-pause-btn[data-tooltip]::after { left: 0; transform: none; }
@@ -550,39 +555,70 @@ body.sidebar-closed .sidebar {
   opacity: 0;
   transition: opacity 0.1s ease;
 }
-.seekbar:hover .seek-hover-tooltip,
+@media (hover: hover) and (pointer: fine) {
+  .seekbar:hover .seek-hover-tooltip { opacity: 1; }
+}
 .seekbar.is-dragging .seek-hover-tooltip { opacity: 1; }
 
 /* Volume & Speed Popovers */
 .popover-anchor { position: relative; display: inline-flex; align-items: center; justify-content: center; }
 .volume-popover {
-  position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%);
-  width: 30px; height: 75px; background: #fafafa; border-radius: 3px;
-  filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.35));
+  position: absolute; bottom: calc(100% + 12px); left: 50%; transform: translateX(-50%);
+  width: 34px; height: 92px; background: #fafafa; border-radius: 4px;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.28));
   display: flex; align-items: center; justify-content: center; z-index: 40;
 }
-.volume-slider-area { position: relative; width: 24px; height: 60px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-.volume-track { position: relative; width: 3px; height: 56px; background: var(--cs-seek-track); border-radius: 1.5px; }
-.volume-progress { position: absolute; left: 0; bottom: 0; width: 100%; height: 80%; background: var(--cs-brand-dark); border-radius: 1.5px; }
-.volume-dot { position: absolute; left: 50%; bottom: 80%; width: 10px; height: 10px; margin-left: -5px; margin-bottom: -5px; border-radius: 50%; background: var(--cs-brand-dark); pointer-events: none; }
-.volume-range-input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; writing-mode: vertical-lr; direction: rtl; }
+.volume-popover::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  background: #fafafa;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.volume-slider-area {
+  position: relative;
+  width: 100%;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: none;
+  z-index: 2;
+}
+.volume-track { position: relative; width: 4px; height: 64px; background: var(--cs-seek-track); border-radius: 2px; pointer-events: none; }
+.volume-progress { position: absolute; left: 0; bottom: 0; width: 100%; height: 80%; background: var(--cs-brand-dark); border-radius: 2px; }
+.volume-dot { position: absolute; left: 50%; bottom: 80%; width: 12px; height: 12px; margin-left: -6px; margin-bottom: -6px; border-radius: 50%; background: var(--cs-brand-dark); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28); pointer-events: none; }
+.volume-range-input { position: absolute; inset: 0; opacity: 0; pointer-events: none; margin: 0; writing-mode: vertical-lr; direction: rtl; }
+
+@media (hover: none), (pointer: coarse) {
+  .volume-popover { width: 46px; height: 124px; border-radius: 8px; }
+  .volume-slider-area { height: 102px; }
+  .volume-track { width: 5px; height: 90px; border-radius: 3px; }
+  .volume-dot { width: 16px; height: 16px; margin-left: -8px; margin-bottom: -8px; }
+}
 
 .speed-popover {
-  position: absolute; bottom: calc(100% + 12px); left: 50%; transform: translateX(-50%);
-  width: 150px; background: #fafafa; border-radius: 3px; padding: 5px 2px;
-  filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.35)); z-index: 40; color: var(--cs-text-item); font-size: 13.5px;
+  position: absolute; bottom: calc(100% + 12px); left: auto; right: -10px; transform: none;
+  width: 150px; background: #fafafa; border-radius: 4px; padding: 5px 2px;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.28)); z-index: 40; color: var(--cs-text-item); font-size: 13.5px;
 }
 .speed-popover-header { padding: 6px 12px 7px 14px; font-weight: 700; color: #1f2937; border-bottom: 1px solid rgba(0,0,0,0.06); margin-bottom: 2px; }
 .speed-options { list-style: none; margin: 0; padding: 0; }
 .speed-option-btn {
-  width: 100%; height: 26px; padding: 0 12px 0 32px; position: relative; background: transparent;
+  width: 100%; height: 28px; padding: 0 12px 0 32px; position: relative; background: transparent;
   border: none; text-align: left; font-size: 13.5px; color: var(--cs-text-item); cursor: pointer;
   display: flex; align-items: center; border-radius: 2px;
 }
 .speed-option-btn:hover { background: rgba(0,0,0,0.06); }
 .speed-check { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 14px; height: 14px; fill: var(--cs-brand-dark); opacity: 0; }
 .speed-option-btn.is-selected .speed-check { opacity: 1; }
-.speed-popover-arrow { position: absolute; left: 50%; bottom: -6px; width: 12px; height: 12px; margin-left: -6px; background: #fafafa; transform: rotate(45deg); }
+.speed-popover-arrow { position: absolute; left: auto; right: 19px; bottom: -6px; width: 12px; height: 12px; margin-left: 0; background: #fafafa; transform: rotate(45deg); }
 
 /* ==========================================================================
    12. Sınıf Master Banner, Page Splash Badge & Stage Nav Buttons

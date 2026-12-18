@@ -64,6 +64,8 @@
     volumeWrapper: document.getElementById("volume-wrapper"),
     volumeBtn: document.getElementById("volume"),
     volumePopover: document.getElementById("volume-popover"),
+    volumeSliderArea: document.getElementById("volume-slider-area"),
+    volumeTrack: document.getElementById("volume-track"),
     volumeProgress: document.getElementById("volume-progress"),
     volumeDot: document.getElementById("volume-dot"),
     volumeRange: document.getElementById("volume-range"),
@@ -117,6 +119,37 @@
   let hasAutoAdvanced = false;
   let volumeHoverTimer = null;
   let audioCtx = null;
+  let mediaGainNode = null;
+  let audioSourceAttached = false;
+  const nativeVolumeReadOnly = (function () {
+    try {
+      const probe = document.createElement("audio");
+      probe.volume = 0.5;
+      return Math.abs(probe.volume - 0.5) > 0.05;
+    } catch (_) {
+      return false;
+    }
+  })();
+
+  function ensureMediaGain() {
+    if (!nativeVolumeReadOnly || audioSourceAttached) return;
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    try {
+      if (!audioCtx) audioCtx = new Ctx();
+      const src = audioCtx.createMediaElementSource(audioEl);
+      mediaGainNode = audioCtx.createGain();
+      src.connect(mediaGainNode);
+      mediaGainNode.connect(audioCtx.destination);
+      audioSourceAttached = true;
+    } catch (_) {}
+  }
+
+  function resumeAudioCtxIfNeeded() {
+    if (audioCtx && audioCtx.state === "suspended") {
+      try { audioCtx.resume(); } catch (_) {}
+    }
+  }
 
   /* ========================================================================
      Helpers & SFX
@@ -722,9 +755,14 @@
     updatePlayPauseUI();
 
     if (hasSlideMedia() && activeMediaEl) {
+      ensureMediaGain();
+      resumeAudioCtxIfNeeded();
       activeMediaEl.playbackRate = state.playbackRate;
       activeMediaEl.muted = state.muted;
       activeMediaEl.volume = state.muted ? 0 : state.volume / 10;
+      if (mediaGainNode) {
+        mediaGainNode.gain.value = state.muted ? 0 : state.volume / 10;
+      }
       if (Math.abs((activeMediaEl.currentTime || 0) - state.elapsed) > 0.25) {
         try {
           if (activeMediaEl.readyState >= 1) activeMediaEl.currentTime = state.elapsed;
@@ -876,6 +914,14 @@
     dom.seek.addEventListener("pointercancel", endSeek);
   }
 
+  function setVolumePopover(open) {
+    state.volumePopoverOpen = open;
+    dom.volumePopover.hidden = !open;
+    dom.volumeBtn.classList.toggle("is-open", open);
+    dom.volumeBtn.setAttribute("aria-expanded", String(open));
+    if (open) setSpeedPopover(false);
+  }
+
   function updateVolumeUI() {
     const eff = state.muted ? 0 : state.volume;
     const pct = (eff / 10) * 100;
@@ -884,6 +930,9 @@
     dom.volumeDot.style.bottom = pct + "%";
     audioEl.muted = eff === 0;
     audioEl.volume = eff / 10;
+    if (mediaGainNode) {
+      mediaGainNode.gain.value = eff / 10;
+    }
     if (activeMediaEl && activeMediaEl !== audioEl) {
       activeMediaEl.muted = eff === 0;
       activeMediaEl.volume = eff / 10;
@@ -899,22 +948,65 @@
   }
 
   function initVolumeEvents() {
+    let lastPointerType = "mouse";
+    let isDraggingVolume = false;
+
+    function isTouchLike() {
+      if (lastPointerType === "touch" || lastPointerType === "pen") return true;
+      return Boolean(window.matchMedia && window.matchMedia("(hover: none)").matches);
+    }
+
+    function applyVolumeFromClientY(clientY) {
+      const rect = (dom.volumeTrack || dom.volumeSliderArea).getBoundingClientRect();
+      if (!rect || rect.height <= 0) return;
+      const ratio = Math.max(0, Math.min(1, (rect.bottom - clientY) / rect.height));
+      const v = Math.round(ratio * 10);
+      state.volume = v;
+      state.muted = v === 0;
+      if (v > 0) state.lastNonZeroVolume = v;
+      ensureMediaGain();
+      resumeAudioCtxIfNeeded();
+      updateVolumeUI();
+    }
+
     dom.volumeWrapper.addEventListener("mouseenter", function () {
+      if (isTouchLike()) return;
       clearTimeout(volumeHoverTimer);
-      state.volumePopoverOpen = true;
-      dom.volumePopover.hidden = false;
-      dom.volumeBtn.classList.add("is-open");
-      setSpeedPopover(false);
+      setVolumePopover(true);
     });
     dom.volumeWrapper.addEventListener("mouseleave", function () {
+      if (isTouchLike() || isDraggingVolume) return;
       volumeHoverTimer = setTimeout(function () {
-        state.volumePopoverOpen = false;
-        dom.volumePopover.hidden = true;
-        dom.volumeBtn.classList.remove("is-open");
+        setVolumePopover(false);
       }, 180);
     });
+
+    dom.volumeBtn.addEventListener("pointerdown", function (e) {
+      lastPointerType = e.pointerType || "mouse";
+    });
+
     dom.volumeBtn.addEventListener("click", function (e) {
       e.stopPropagation();
+      ensureMediaGain();
+      resumeAudioCtxIfNeeded();
+      if (isTouchLike()) {
+        if (!state.volumePopoverOpen) {
+          setVolumePopover(true);
+          return;
+        }
+        // Second tap on volume icon while slider is open toggles mute/unmute
+        if (state.muted || state.volume === 0) {
+          state.muted = false;
+          state.volume = state.lastNonZeroVolume > 0 ? state.lastNonZeroVolume : 8;
+        } else {
+          state.lastNonZeroVolume = state.volume;
+          state.muted = true;
+        }
+        updateVolumeUI();
+        syncToScorm();
+        return;
+      }
+
       if (state.muted || state.volume === 0) {
         state.muted = false;
         state.volume = state.lastNonZeroVolume > 0 ? state.lastNonZeroVolume : 8;
@@ -925,6 +1017,31 @@
       updateVolumeUI();
       syncToScorm();
     });
+
+    if (dom.volumeSliderArea) {
+      dom.volumeSliderArea.addEventListener("pointerdown", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        lastPointerType = e.pointerType || lastPointerType;
+        isDraggingVolume = true;
+        try { dom.volumeSliderArea.setPointerCapture(e.pointerId); } catch (_) {}
+        applyVolumeFromClientY(e.clientY);
+      });
+      dom.volumeSliderArea.addEventListener("pointermove", function (e) {
+        if (!isDraggingVolume) return;
+        e.preventDefault();
+        applyVolumeFromClientY(e.clientY);
+      });
+      function endVolumeDrag(e) {
+        if (!isDraggingVolume) return;
+        isDraggingVolume = false;
+        try { dom.volumeSliderArea.releasePointerCapture(e.pointerId); } catch (_) {}
+        syncToScorm();
+      }
+      dom.volumeSliderArea.addEventListener("pointerup", endVolumeDrag);
+      dom.volumeSliderArea.addEventListener("pointercancel", endVolumeDrag);
+    }
+
     dom.volumeRange.addEventListener("input", function () {
       const v = Number(dom.volumeRange.value);
       state.volume = v;
@@ -1096,7 +1213,11 @@
     dom.reset.addEventListener("click", replaySlide);
     dom.captionsBtn.addEventListener("click", toggleCaptions);
     dom.fullscreenBtn.addEventListener("click", toggleFullscreen);
-    dom.speedBtn.addEventListener("click", function (e) { e.stopPropagation(); setSpeedPopover(!state.speedPopoverOpen); });
+    dom.speedBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (!state.speedPopoverOpen) setVolumePopover(false);
+      setSpeedPopover(!state.speedPopoverOpen);
+    });
     dom.lightboxClose.addEventListener("click", closeLightbox);
     dom.lightboxModal.addEventListener("click", function (e) { if (e.target === dom.lightboxModal) closeLightbox(); });
     dom.audioUnlockPill.addEventListener("click", function () {
@@ -1122,6 +1243,7 @@
 
     document.addEventListener("click", function (e) {
       if (state.speedPopoverOpen && !dom.speedWrapper.contains(e.target)) setSpeedPopover(false);
+      if (state.volumePopoverOpen && !dom.volumeWrapper.contains(e.target)) setVolumePopover(false);
     });
     document.addEventListener("fullscreenchange", updateFullscreenUI);
     window.addEventListener("resize", syncResponsiveMode);
@@ -1132,6 +1254,7 @@
       if (e.key === "Escape") {
         closeLightbox();
         setSpeedPopover(false);
+        setVolumePopover(false);
         return;
       }
       if (e.ctrlKey && e.altKey) {
