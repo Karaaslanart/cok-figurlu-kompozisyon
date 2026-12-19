@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>Çok Figürlü Kompozisyon Çizimi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="assets/player.css" />
 </head>
 <body class="cs-player sidebar-open">
+  <a href="#slide-container" class="skip-link">İçeriğe atla</a>
+  <div id="a11y-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
   <div id="frame" class="player-frame">
     <button
       id="sidebar-backdrop"
@@ -94,7 +96,7 @@
       </header>
 
       <!-- 16:9 SLIDE STAGE -->
-      <main id="slide-container" class="slide-container" aria-live="polite">
+      <main id="slide-container" class="slide-container" tabindex="-1" aria-label="Eğitim Sahnesi">
         <div id="slide-window" class="slide-window">
           <div id="slide-stage" class="slide-stage"></div>
 
@@ -173,7 +175,11 @@
                   max="10"
                   step="1"
                   value="8"
-                  aria-label="volume"
+                  aria-label="Ses düzeyi"
+                  aria-valuemin="0"
+                  aria-valuemax="10"
+                  aria-valuenow="8"
+                  aria-valuetext="%80"
                   orient="vertical"
                 />
               </div>
@@ -183,6 +189,9 @@
               class="cs-btn control-btn"
               type="button"
               aria-label="Sesi Kapat (Ctrl+Alt+M)"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+              aria-controls="volume-popover"
               data-tooltip="Sesi Kapat (Ctrl+Alt+M)"
             >
               <svg id="icon-vol-high" class="cs-icon" width="16" height="14" viewBox="0 0 16 14" aria-hidden="true">
@@ -229,6 +238,7 @@
               aria-label="Tekrar oynatma hızı"
               aria-haspopup="menu"
               aria-expanded="false"
+              aria-controls="speed-popover"
               data-tooltip="Tekrar oynatma hızı"
             >
               <svg class="cs-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">

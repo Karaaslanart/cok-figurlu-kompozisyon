@@ -87,7 +87,8 @@
     audioUnlockPill: document.getElementById("audio-unlock-pill"),
     startOverlay: document.getElementById("start-overlay"),
     startOverlayHeading: document.getElementById("start-overlay-heading"),
-    startOverlayBtn: document.getElementById("start-overlay-btn")
+    startOverlayBtn: document.getElementById("start-overlay-btn"),
+    announcer: document.getElementById("a11y-announcer")
   };
 
   const state = {
@@ -121,6 +122,17 @@
   let audioCtx = null;
   let mediaGainNode = null;
   let audioSourceAttached = false;
+  let lastFocusBeforeModal = null;
+  let announceTimer = null;
+
+  function announce(msg) {
+    if (!dom.announcer || !msg) return;
+    dom.announcer.textContent = "";
+    if (announceTimer) clearTimeout(announceTimer);
+    announceTimer = setTimeout(function () {
+      dom.announcer.textContent = String(msg);
+    }, 35);
+  }
   const nativeVolumeReadOnly = (function () {
     try {
       const probe = document.createElement("audio");
@@ -345,6 +357,7 @@
     btn.addEventListener("click", function () {
       if (isSlideLocked(slide)) {
         playSfx("wrong");
+        announce(slide.menuTitle + " sahnesi henüz kilitli. Önceki sahneleri tamamlamanız gerekir.");
         return;
       }
       goToSlide(idx, { autoPlay: true });
@@ -368,6 +381,10 @@
       row.classList.toggle("is-locked", locked);
       row.setAttribute("aria-selected", String(selected));
       row.setAttribute("aria-disabled", String(locked));
+      if (selected) row.setAttribute("aria-current", "page");
+      else row.removeAttribute("aria-current");
+      const statusText = locked ? "Kilitli" : (viewed ? "Tamamlandı" : "Tamamlanmadı");
+      row.setAttribute("aria-label", slide.pageNumber + ". " + slide.menuTitle + " — " + statusText);
       const lk = row.querySelector(".outline-lock-icon");
       if (lk) lk.hidden = !locked;
     });
@@ -519,7 +536,8 @@
         getPlaybackRate: function () { return state.playbackRate; },
         playSfx: playSfx,
         spawnParticles: spawnParticles,
-        openLightbox: openLightbox
+        openLightbox: openLightbox,
+        announce: announce
       });
     }
 
@@ -529,9 +547,9 @@
       prevBtn.type = "button";
       prevBtn.id = "stage-prev-btn";
       prevBtn.className = "stage-nav-btn stage-nav-prev";
-      prevBtn.setAttribute("aria-label", "Geri");
+      prevBtn.setAttribute("aria-label", "Önceki sahne");
       prevBtn.title = "Geri";
-      prevBtn.innerHTML = '<img src="assets/ui/buton12_geri.png" alt="Geri" draggable="false" />';
+      prevBtn.innerHTML = '<img src="assets/ui/buton12_geri.png" alt="" aria-hidden="true" draggable="false" />';
       prevBtn.addEventListener("click", previousSlide);
       dom.slideStage.appendChild(prevBtn);
     }
@@ -541,9 +559,9 @@
       nextBtn.type = "button";
       nextBtn.id = "stage-next-btn";
       nextBtn.className = "stage-nav-btn stage-nav-next";
-      nextBtn.setAttribute("aria-label", "İleri");
+      nextBtn.setAttribute("aria-label", "Sonraki sahne");
       nextBtn.title = "İleri";
-      nextBtn.innerHTML = '<img src="assets/ui/buton12_ileri.png" alt="İleri" draggable="false" />';
+      nextBtn.innerHTML = '<img src="assets/ui/buton12_ileri.png" alt="" aria-hidden="true" draggable="false" />';
       nextBtn.addEventListener("click", advanceSlide);
       dom.slideStage.appendChild(nextBtn);
       syncNextBtnLock(false);
@@ -559,6 +577,7 @@
         nb.classList.add("is-locked-shake");
       }
       playSfx("wrong");
+      announce("Devam etmek için önce bu sahnedeki etkinliği tamamlamanız gerekir.");
       return;
     }
     if (state.currentIndex < config.slides.length - 1) {
@@ -608,6 +627,7 @@
     if (opts.autoPlay !== false && config.autoPlay) startPlayback();
     else pausePlayback();
 
+    announce("Sahne " + target.pageNumber + " / " + config.slides.length + ": " + target.menuTitle);
     syncToScorm();
   }
 
@@ -616,11 +636,24 @@
      ======================================================================== */
 
   function showStartOverlay() {
-    if (dom.startOverlay) dom.startOverlay.hidden = false;
+    if (dom.startOverlay) {
+      dom.startOverlay.hidden = false;
+      if (dom.sidebar) dom.sidebar.setAttribute("aria-hidden", "true");
+      const primary = document.getElementById("primary-area");
+      if (primary) primary.setAttribute("aria-hidden", "true");
+      if (dom.startOverlayBtn) {
+        setTimeout(function () { try { dom.startOverlayBtn.focus(); } catch (_) {} }, 50);
+      }
+    }
   }
 
   function hideStartOverlay() {
-    if (dom.startOverlay) dom.startOverlay.hidden = true;
+    if (dom.startOverlay) {
+      dom.startOverlay.hidden = true;
+      if (dom.sidebar) dom.sidebar.removeAttribute("aria-hidden");
+      const primary = document.getElementById("primary-area");
+      if (primary) primary.removeAttribute("aria-hidden");
+    }
   }
 
   function hasSlideMedia() {
@@ -922,6 +955,22 @@
     }
     dom.seek.addEventListener("pointerup", endSeek);
     dom.seek.addEventListener("pointercancel", endSeek);
+    dom.seek.addEventListener("keydown", function (e) {
+      const dur = getSlideDuration();
+      let next = null;
+      if (e.key === "ArrowRight" || e.key === "ArrowUp") next = Math.min(dur, state.elapsed + 5);
+      else if (e.key === "ArrowLeft" || e.key === "ArrowDown") next = Math.max(0, state.elapsed - 5);
+      else if (e.key === "PageUp") next = Math.min(dur, state.elapsed + 10);
+      else if (e.key === "PageDown") next = Math.max(0, state.elapsed - 10);
+      else if (e.key === "Home") next = 0;
+      else if (e.key === "End") next = dur;
+      if (next !== null) {
+        e.preventDefault();
+        e.stopPropagation();
+        seekToSeconds(next);
+        announce("Zaman: " + formatTime(next) + " / " + formatTime(dur));
+      }
+    });
   }
 
   function setVolumePopover(open) {
@@ -936,6 +985,8 @@
     const eff = state.muted ? 0 : state.volume;
     const pct = (eff / 10) * 100;
     dom.volumeRange.value = String(eff);
+    dom.volumeRange.setAttribute("aria-valuenow", String(eff));
+    dom.volumeRange.setAttribute("aria-valuetext", eff === 0 ? "Sessiz" : "%" + (eff * 10));
     dom.volumeProgress.style.height = pct + "%";
     dom.volumeDot.style.bottom = pct + "%";
     audioEl.muted = eff === 0;
@@ -1094,9 +1145,12 @@
     dom.speedOptions.innerHTML = "";
     SPEED_OPTIONS.forEach(function (opt) {
       const li = document.createElement("li");
+      li.setAttribute("role", "none");
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "speed-option-btn";
+      btn.setAttribute("role", "menuitemradio");
+      btn.setAttribute("aria-checked", String(opt.value === state.playbackRate));
       btn.dataset.speed = String(opt.value);
       btn.innerHTML = SPEED_CHECK_SVG + "<span>" + opt.label + "</span>";
       btn.addEventListener("click", function () {
@@ -1108,6 +1162,8 @@
         }
         updateSpeedUI();
         setSpeedPopover(false);
+        announce("Oynatma hızı: " + opt.label);
+        try { dom.speedBtn.focus(); } catch (_) {}
         syncToScorm();
       });
       li.appendChild(btn);
@@ -1118,7 +1174,9 @@
 
   function updateSpeedUI() {
     dom.speedOptions.querySelectorAll(".speed-option-btn").forEach(function (b) {
-      b.classList.toggle("is-selected", Number(b.dataset.speed) === state.playbackRate);
+      const selected = Number(b.dataset.speed) === state.playbackRate;
+      b.classList.toggle("is-selected", selected);
+      b.setAttribute("aria-checked", String(selected));
     });
   }
 
@@ -1127,6 +1185,10 @@
     dom.speedPopover.hidden = !open;
     dom.speedBtn.classList.toggle("is-open", open);
     dom.speedBtn.setAttribute("aria-expanded", String(open));
+    if (open) {
+      const sel = dom.speedOptions.querySelector(".speed-option-btn.is-selected") || dom.speedOptions.querySelector(".speed-option-btn");
+      if (sel) setTimeout(function () { try { sel.focus(); } catch (_) {} }, 20);
+    }
   }
 
   function updateFullscreenUI() {
@@ -1149,15 +1211,24 @@
     }
   }
 
-  function openLightbox(src, caption) {
+  function openLightbox(src, caption, altText) {
+    lastFocusBeforeModal = document.activeElement;
     dom.lightboxImg.src = src;
-    dom.lightboxImg.alt = caption || "";
+    dom.lightboxImg.alt = altText || caption || "Büyütülmüş görsel";
     dom.lightboxCaption.textContent = caption || "";
     dom.lightboxModal.hidden = false;
+    if (dom.lightboxClose) {
+      setTimeout(function () { try { dom.lightboxClose.focus(); } catch (_) {} }, 20);
+    }
   }
 
   function closeLightbox() {
+    if (dom.lightboxModal.hidden) return;
     dom.lightboxModal.hidden = true;
+    if (lastFocusBeforeModal && typeof lastFocusBeforeModal.focus === "function") {
+      try { lastFocusBeforeModal.focus(); } catch (_) {}
+    }
+    lastFocusBeforeModal = null;
   }
 
   /* ========================================================================
@@ -1268,9 +1339,13 @@
 
     window.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {
+        const hadSpeed = state.speedPopoverOpen;
+        const hadVol = state.volumePopoverOpen;
         closeLightbox();
         setSpeedPopover(false);
         setVolumePopover(false);
+        if (hadSpeed) try { dom.speedBtn.focus(); } catch (_) {}
+        else if (hadVol) try { dom.volumeBtn.focus(); } catch (_) {}
         return;
       }
       if (e.ctrlKey && e.altKey) {
@@ -1282,7 +1357,7 @@
         else if (k === "f") { e.preventDefault(); toggleFullscreen(); }
         return;
       }
-      if (document.activeElement && (document.activeElement.tagName === "INPUT" || document.activeElement === dom.seek)) return;
+      if (document.activeElement && (document.activeElement.tagName === "INPUT" || document.activeElement === dom.seek || document.activeElement.getAttribute("role") === "slider" || document.activeElement.getAttribute("role") === "tab" || document.activeElement.getAttribute("role") === "radio")) return;
       if (e.key === "ArrowRight") { e.preventDefault(); advanceSlide(); }
       else if (e.key === "ArrowLeft") { e.preventDefault(); previousSlide(); }
     });

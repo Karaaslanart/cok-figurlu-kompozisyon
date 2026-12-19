@@ -2915,6 +2915,7 @@ body.sidebar-closed .sidebar {
 
 .congrats-p1-title,
 .congrats-p1-sub {
+  margin: 0;
   position: absolute;
   left: 0;
   right: 0;
@@ -3190,4 +3191,72 @@ body.sidebar-closed .sidebar {
   :root { --cs-sidebar-width: 245px; }
   .primary-area { flex: 0 0 100vw; width: 100vw; }
   body.sidebar-open .sidebar-backdrop { display: block; left: var(--cs-sidebar-width); }
+}
+
+/* ==========================================================================
+   Accessibility (Screen-Reader Live Regions, Skip Link & Keyboard Focus)
+   ========================================================================== */
+
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 12px;
+  z-index: 9999;
+  padding: 10px 18px;
+  border-radius: 8px;
+  background: #00393d;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  top: 12px;
+  outline: 3px solid #fbbf24;
+  outline-offset: 2px;
+}
+
+.cs-btn:focus-visible,
+.seekbar:focus-visible,
+.outline-item-btn:focus-visible,
+.outline-scene-btn:focus-visible,
+.outline-group-btn:focus-visible,
+.sidebar-tab:focus-visible,
+.stage-nav-btn:focus-visible,
+.info-marker-btn:focus-visible,
+.quiz-opt-btn:focus-visible,
+.reflect-card:focus-visible,
+.chapter-pill:focus-visible,
+.tabs-side-btn:focus-visible,
+.park-piece-card:focus-visible,
+.park-drop-zone:focus-visible,
+.compare-handle:focus-visible,
+.eval-radio-btn:focus-visible,
+.dash-pill:focus-visible,
+.img-action-btn:focus-visible,
+.lightbox-close:focus-visible {
+  outline: 3px solid #0f766e !important;
+  outline-offset: 2px !important;
+}
+
+.park-drop-zone:focus-visible {
+  background: rgba(30, 107, 102, 0.22);
+  border-color: #00393d;
+  box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.7);
 }

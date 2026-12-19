@@ -317,6 +317,13 @@
     });
   }
 
+  function getAltText(src, explicitAlt, fallbackCaption) {
+    if (explicitAlt && String(explicitAlt).trim()) return String(explicitAlt).trim();
+    const map = global.COURSE_CONFIG && global.COURSE_CONFIG.imageAlts;
+    if (src && map && map[src]) return map[src];
+    return fallbackCaption ? String(fallbackCaption).trim() : "";
+  }
+
   function createArtFrame(opts, ctx) {
     const hasCaption = Boolean(opts.showCaption && opts.caption);
     const normBadge = (opts.badge || "").trim().toLowerCase();
@@ -337,7 +344,7 @@
     const img = document.createElement("img");
     img.className = "art-main-img";
     img.src = opts.src;
-    img.alt = opts.alt || opts.caption || "";
+    img.alt = getAltText(opts.src, opts.alt, opts.caption || opts.badge);
     img.draggable = false;
     if (opts.objectPosition) {
       img.style.objectPosition = opts.objectPosition;
@@ -374,6 +381,7 @@
 
       const label = document.createElement("div");
       label.className = "info-marker-label";
+      label.setAttribute("aria-hidden", "true");
       label.textContent = opts.credit;
 
       const infoBtn = document.createElement("button");
@@ -381,9 +389,13 @@
       infoBtn.className = "info-marker-btn";
       infoBtn.textContent = "i";
       infoBtn.setAttribute("aria-label", "Görsel künye ve kaynak bilgisi");
+      infoBtn.setAttribute("aria-expanded", "false");
       infoBtn.addEventListener("click", function (e) {
         e.stopPropagation();
-        markerWrap.classList.toggle("is-open");
+        const open = markerWrap.classList.toggle("is-open");
+        infoBtn.setAttribute("aria-expanded", String(open));
+        label.setAttribute("aria-hidden", String(!open));
+        if (open && ctx && ctx.announce) ctx.announce("Kaynak bilgisi: " + opts.credit);
       });
 
       markerWrap.appendChild(label);
@@ -393,7 +405,7 @@
 
     if (opts.zoomable !== false && ctx && ctx.openLightbox) {
       mediaWrap.addEventListener("click", function () {
-        ctx.openLightbox(opts.src, opts.credit || opts.caption || "");
+        ctx.openLightbox(opts.src, opts.credit || opts.caption || "", img.alt);
       });
     }
 
@@ -415,7 +427,7 @@
     btn.className = "img-action-btn";
     btn.setAttribute("aria-label", alt);
     btn.title = alt;
-    btn.innerHTML = '<img src="' + imgSrc + '" alt="' + alt + '" draggable="false" />';
+    btn.innerHTML = '<img src="' + imgSrc + '" alt="" aria-hidden="true" draggable="false" />';
     if (onClick) btn.addEventListener("click", onClick);
     return btn;
   }
@@ -440,8 +452,14 @@
     video.preload = "auto";
     video.disablePictureInPicture = true;
     video.controls = false;
+    video.setAttribute("aria-label", "12. Sınıf Görsel Sanatlar, Çok Figürlü Kompozisyon Çizimi giriş videosu");
+
+    const srDesc = document.createElement("p");
+    srDesc.className = "sr-only";
+    srDesc.textContent = "12. Sınıf Görsel Sanatlar dersi Çok Figürlü Kompozisyon Çizimi giriş jenerik videosu oynatılıyor. Video tamamlandığında Öğrenecekleriniz sahnesine otomatik geçiş yapılır.";
 
     wrap.appendChild(video);
+    wrap.appendChild(srDesc);
     host.appendChild(wrap);
 
     if (ctx && ctx.registerMediaElement) {
@@ -794,24 +812,32 @@
 
       const prompt = document.createElement("p");
       prompt.className = "quiz-prompt";
+      prompt.tabIndex = -1;
       prompt.textContent = q.prompt;
 
       const optList = document.createElement("div");
       optList.className = "quiz-options";
+      optList.setAttribute("role", "radiogroup");
+      optList.setAttribute("aria-label", "Soru " + (qIdx + 1) + " seçenekleri");
 
       const optBtns = q.options.map(function (opt) {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "quiz-opt-btn";
+        btn.setAttribute("role", "radio");
+        btn.setAttribute("aria-checked", "false");
         btn.dataset.optId = opt.id;
-        btn.innerHTML = '<span class="quiz-opt-letter">' + opt.id + '</span><span></span>';
+        btn.innerHTML = '<span class="quiz-opt-letter" aria-hidden="true">' + opt.id + '</span><span></span>';
         btn.querySelector("span:last-child").textContent = opt.text;
+        btn.setAttribute("aria-label", opt.id + " seçeneği: " + opt.text);
         btn.addEventListener("click", function () {
           if (solvedCurrent) return;
           selectedOpt = opt.id;
           optBtns.forEach(function (b) {
+            const isSel = b.dataset.optId === opt.id;
             b.classList.remove("is-wrong");
-            b.classList.toggle("is-selected", b.dataset.optId === opt.id);
+            b.classList.toggle("is-selected", isSel);
+            b.setAttribute("aria-checked", String(isSel));
           });
           checkBtn.disabled = false;
         });
@@ -828,6 +854,8 @@
 
       const feedback = document.createElement("div");
       feedback.className = "quiz-feedback";
+      feedback.setAttribute("role", "status");
+      feedback.setAttribute("aria-live", "polite");
       feedback.hidden = true;
 
       const btnSlot = document.createElement("div");
@@ -842,28 +870,36 @@
           feedback.hidden = false;
           feedback.className = "quiz-feedback is-ok";
           feedback.textContent = q.feedbackCorrect;
+          if (ctx.announce) ctx.announce(q.feedbackCorrect);
           ctx.playSfx("correct");
           const r = chosenBtn.getBoundingClientRect();
           ctx.spawnParticles(r.left + r.width / 2, r.top + r.height / 2, "#1e6b66", 12);
 
           btnSlot.innerHTML = "";
           if (qIdx < questions.length - 1) {
-            btnSlot.appendChild(createImgButton("assets/ui/buton12_devam_et.png", "Sonraki Soru", function () {
+            const nextQBtn = createImgButton("assets/ui/buton12_devam_et.png", "Sonraki Soru", function () {
               qIdx++;
               drawQuestion();
-            }));
+              const np = body.querySelector(".quiz-prompt");
+              if (np) try { np.focus(); } catch (_) {}
+            });
+            btnSlot.appendChild(nextQBtn);
+            try { nextQBtn.focus(); } catch (_) {}
           } else {
             ctx.markSlideComplete(slide.id);
             ctx.playSfx("complete");
-            btnSlot.appendChild(createImgButton("assets/ui/buton12_devam_et.png", "Devam Et", function () {
+            const contBtn = createImgButton("assets/ui/buton12_devam_et.png", "Devam Et", function () {
               ctx.advanceSlide();
-            }));
+            });
+            btnSlot.appendChild(contBtn);
+            try { contBtn.focus(); } catch (_) {}
           }
         } else {
           chosenBtn.classList.add("is-wrong");
           feedback.hidden = false;
           feedback.className = "quiz-feedback is-err";
           feedback.textContent = q.feedbackWrong;
+          if (ctx.announce) ctx.announce(q.feedbackWrong);
           ctx.playSfx("wrong");
         }
       });
@@ -939,9 +975,11 @@
           const pop = document.createElement("div");
           pop.className = "daily-detail-pop";
           pop.style.left = (cue.leftPct || 50) + "%";
+          const cueAlt = getAltText(cue.src, cue.alt, cue.label);
           pop.innerHTML =
-            '<img src="' + cue.src + '" alt="' + cue.label + '" draggable="false" />' +
+            '<img src="' + cue.src + '" alt="" draggable="false" />' +
             '<span class="daily-detail-tag"></span>';
+          pop.querySelector("img").alt = cueAlt;
           pop.querySelector(".daily-detail-tag").textContent = cue.label;
           detLayer.appendChild(pop);
           detailCueEls.push({ el: pop, start: cue.start, end: cue.end });
@@ -1040,16 +1078,19 @@
         const card = document.createElement("button");
         card.type = "button";
         card.className = "reflect-card review-q-card";
+        card.setAttribute("aria-expanded", "false");
         card.style.setProperty("--delay", 100 + qi * 90 + "ms");
         card.innerHTML =
-          '<div class="reflect-q"><span></span><span>+</span></div>' +
+          '<div class="reflect-q"><span></span><span aria-hidden="true">+</span></div>' +
           '<div class="reflect-tip" hidden></div>';
         card.querySelector(".reflect-q span:first-child").textContent = item.q;
         card.querySelector(".reflect-tip").textContent = item.tip;
         card.addEventListener("click", function () {
           const open = card.classList.toggle("is-open");
+          card.setAttribute("aria-expanded", String(open));
           card.querySelector(".reflect-tip").hidden = !open;
           card.querySelector(".reflect-q span:last-child").textContent = open ? "−" : "+";
+          if (open && ctx.announce) ctx.announce(item.tip);
         });
         qRow.appendChild(card);
       });
@@ -1159,16 +1200,22 @@
 
     const tabBar = document.createElement("div");
     tabBar.className = isLeftSidebar ? "tabs-sidebar-col" : "chapter-tabs";
+    tabBar.setAttribute("role", "tablist");
+    tabBar.setAttribute("aria-label", slide.bannerTitle || "Konu başlıkları");
+    if (isLeftSidebar) tabBar.setAttribute("aria-orientation", "vertical");
 
     const desc = document.createElement("p");
     desc.className = "chapter-desc";
 
     const gallery = document.createElement("div");
+    gallery.setAttribute("role", "tabpanel");
 
     const tabBtns = tabs.map(function (t, idx) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = isLeftSidebar ? "tabs-side-btn" : "chapter-pill";
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", "false");
       if (isLeftSidebar) {
         btn.innerHTML = '<span class="tabs-side-label"></span><span class="tabs-side-arrow" aria-hidden="true">›</span>';
         btn.querySelector(".tabs-side-label").textContent = t.title;
@@ -1179,6 +1226,18 @@
         const targetSec = typeof t.startTime === "number" ? t.startTime + 0.05 : 0;
         selectTab(idx, targetSec);
         if (ctx.seekTo && typeof t.startTime === "number") ctx.seekTo(targetSec);
+      });
+      btn.addEventListener("keydown", function (e) {
+        let nextIdx = null;
+        if (e.key === "ArrowDown" || e.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
+        else if (e.key === "ArrowUp" || e.key === "ArrowLeft") nextIdx = (idx - 1 + tabs.length) % tabs.length;
+        else if (e.key === "Home") nextIdx = 0;
+        else if (e.key === "End") nextIdx = tabs.length - 1;
+        if (nextIdx !== null) {
+          e.preventDefault();
+          tabBtns[nextIdx].focus();
+          tabBtns[nextIdx].click();
+        }
       });
       tabBar.appendChild(btn);
       return btn;
@@ -1204,7 +1263,11 @@
     function selectTab(idx, sec) {
       activeIdx = idx;
       const t = tabs[idx];
-      tabBtns.forEach(function (b, i) { b.classList.toggle("is-active", i === idx); });
+      tabBtns.forEach(function (b, i) {
+        b.classList.toggle("is-active", i === idx);
+        b.setAttribute("aria-selected", String(i === idx));
+      });
+      gallery.setAttribute("aria-label", t.title + " örnek görselleri");
       desc.textContent = t.desc || "";
       desc.hidden = !t.desc;
       gallery.className = "gallery-row cols-" + Math.min(4, t.artworks.length);
@@ -1264,24 +1327,36 @@
 
     const stageBox = document.createElement("div");
     stageBox.className = "park-stage-box";
+    stageBox.setAttribute("role", "region");
+    stageBox.setAttribute("aria-label", "Park kompozisyonu yerleştirme alanı");
     stageBox.innerHTML =
-      '<img class="park-bg-img" src="' + d.emptyBg + '" alt="Boş park meydanı" />' +
-      '<img class="park-complete-img" src="' + d.completeBg + '" alt="Tamamlanmış çok figürlü park kompozisyonu" />';
+      '<img class="park-bg-img" src="' + d.emptyBg + '" alt="" />' +
+      '<img class="park-complete-img" src="' + d.completeBg + '" alt="" aria-hidden="true" />';
+    stageBox.querySelector(".park-bg-img").alt = getAltText(d.emptyBg, null, "Boş park meydanı");
+    stageBox.querySelector(".park-complete-img").alt = getAltText(d.completeBg, null, "Tamamlanmış çok figürlü park kompozisyonu");
 
     // (i) credit marker on canvas
     const markerWrap = document.createElement("div");
     markerWrap.className = "info-marker-wrap";
     markerWrap.style.zIndex = "18";
     markerWrap.innerHTML =
-      '<div class="info-marker-label">' + d.credit + '</div>' +
-      '<button type="button" class="info-marker-btn" aria-label="Görsel bilgisi">i</button>';
-    markerWrap.querySelector("button").addEventListener("click", function (e) {
+      '<div class="info-marker-label" aria-hidden="true">' + d.credit + '</div>' +
+      '<button type="button" class="info-marker-btn" aria-label="Görsel künye ve kaynak bilgisi" aria-expanded="false">i</button>';
+    const parkInfoBtn = markerWrap.querySelector("button");
+    const parkInfoLbl = markerWrap.querySelector(".info-marker-label");
+    parkInfoBtn.addEventListener("click", function (e) {
       e.stopPropagation();
-      markerWrap.classList.toggle("is-open");
+      const open = markerWrap.classList.toggle("is-open");
+      parkInfoBtn.setAttribute("aria-expanded", String(open));
+      parkInfoLbl.setAttribute("aria-hidden", String(!open));
+      if (open && ctx.announce) ctx.announce("Kaynak bilgisi: " + d.credit);
     });
     stageBox.appendChild(markerWrap);
 
     const zoneEls = {};
+    function getZoneBaseLabel(piece) {
+      return piece.zoneLabel || (piece.category + " hedef alanı");
+    }
     d.pieces.forEach(function (piece) {
       const z = document.createElement("div");
       z.className = "park-drop-zone";
@@ -1291,12 +1366,26 @@
       z.style.width = piece.target.width + "%";
       z.style.height = piece.target.height + "%";
       z.style.zIndex = String(piece.target.zIndex);
-      z.setAttribute("aria-label", piece.label);
+      z.setAttribute("role", "button");
+      z.setAttribute("tabindex", "0");
+      z.setAttribute("aria-label", getZoneBaseLabel(piece) + " — Boş");
 
-      z.addEventListener("click", function () {
-        if (!selectedPieceId || placed[piece.id]) return;
+      function activateZone() {
+        if (placed[piece.id]) return;
+        if (!selectedPieceId) {
+          setStatus("Önce sağdaki listeden yerleştirmek istediğiniz parçayı seçiniz.", "");
+          return;
+        }
         const r = z.getBoundingClientRect();
-        attemptPlace(selectedPieceId, piece.id, r.left + r.width / 2, r.top + r.height / 2);
+        attemptPlace(selectedPieceId, piece.id, r.left + r.width / 2, r.top + r.height / 2, true);
+      }
+
+      z.addEventListener("click", activateZone);
+      z.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          activateZone();
+        }
       });
 
       stageBox.appendChild(z);
@@ -1305,6 +1394,8 @@
 
     const statusBar = document.createElement("div");
     statusBar.className = "park-status-bar";
+    statusBar.setAttribute("role", "status");
+    statusBar.setAttribute("aria-live", "polite");
     statusBar.textContent = d.instruction;
 
     canvasCol.appendChild(stageBox);
@@ -1338,6 +1429,7 @@
     function setStatus(msg, cls) {
       statusBar.className = "park-status-bar" + (cls ? " " + cls : "");
       statusBar.textContent = msg;
+      if (ctx.announce && msg) ctx.announce(msg);
     }
 
     function placedCount() {
@@ -1368,7 +1460,7 @@
       });
     }
 
-    function attemptPlace(draggedId, targetZoneId, dropX, dropY) {
+    function attemptPlace(draggedId, targetZoneId, dropX, dropY, viaKeyboard) {
       const piece = d.pieces.find(function (p) { return p.id === draggedId; });
       if (!piece || placed[draggedId]) return;
 
@@ -1384,21 +1476,35 @@
         selectedPieceId = null;
         const z = zoneEls[draggedId];
         z.classList.add("is-placed");
-        z.innerHTML = '<img class="park-placed-sprite" src="' + piece.src + '" alt="' + piece.label + '" />';
+        z.setAttribute("aria-label", getZoneBaseLabel(piece) + " — Yerleştirildi: " + piece.label);
+        z.setAttribute("tabindex", "-1");
+        z.innerHTML = '<img class="park-placed-sprite" src="' + piece.src + '" alt="" />' ;
+        z.querySelector("img").alt = getAltText(piece.src, null, piece.label);
         ctx.spawnParticles(dropX, dropY, "#1e6b66", 14);
 
         const doneAll = placedCount() >= d.pieces.length;
         if (doneAll) {
           stageBox.classList.add("is-completed");
+          const compImg = stageBox.querySelector(".park-complete-img");
+          if (compImg) compImg.removeAttribute("aria-hidden");
           ctx.playSfx("complete");
           ctx.spawnParticles(dropX, dropY, "#16a34a", 24);
-          setStatus("Tebrikler! Tüm mekân elemanları ve figürler dengeli bir bütün oluşturdu.", "is-ok");
+          setStatus("Tebrikler! Tüm mekân elemanları ve figürler dengeli bir bütün oluşturdu. İleri düğmesi etkinleşti.", "is-ok");
           ctx.markSlideComplete(slide.id);
         } else {
           ctx.playSfx("correct");
-          setStatus("Harika! " + piece.label + " (" + piece.category + ") doğru plana yerleşti.", "is-ok");
+          setStatus("Harika! " + piece.label + " (" + piece.category + ") doğru plana yerleşti. Kalan parça: " + (d.pieces.length - placedCount()) + ".", "is-ok");
         }
         renderPalette(false);
+        if (viaKeyboard) {
+          if (doneAll) {
+            const nb = document.getElementById("stage-next-btn");
+            if (nb) setTimeout(function () { try { nb.focus(); } catch (_) {} }, 60);
+          } else {
+            const nextCard = gridSlot.querySelector(".park-piece-card");
+            if (nextCard) setTimeout(function () { try { nextCard.focus(); } catch (_) {} }, 40);
+          }
+        }
       } else {
         ctx.playSfx("wrong");
         setStatus("Yanlış plan! " + piece.hint, "is-err");
@@ -1415,7 +1521,29 @@
       setTimeout(function () { el.classList.remove("is-wrong"); }, 450);
     }
 
+    function toggleSelectPiece(piece) {
+      selectedPieceId = selectedPieceId === piece.id ? null : piece.id;
+      gridSlot.querySelectorAll(".park-piece-card").forEach(function (c) {
+        const isSel = c.dataset.pieceId === selectedPieceId;
+        c.classList.toggle("is-selected", isSel);
+        c.setAttribute("aria-pressed", String(isSel));
+      });
+      if (selectedPieceId) {
+        setStatus(piece.label + " seçildi — yerleştirmek istediğiniz hedef alana tıklayın veya Tab tuşuyla hedef alana gidip Enter tuşuna basın.", "");
+      } else {
+        setStatus(piece.label + " seçimi kaldırıldı.", "");
+      }
+    }
+
     function attachDrag(card, piece) {
+      let skipNextClick = false;
+      card.addEventListener("click", function () {
+        if (skipNextClick) {
+          skipNextClick = false;
+          return;
+        }
+        toggleSelectPiece(piece);
+      });
       card.addEventListener("pointerdown", function (e) {
         if (e.button !== 0 && e.pointerType === "mouse") return;
         e.preventDefault();
@@ -1432,7 +1560,7 @@
           card.classList.add("is-dragging");
           ghost = document.createElement("div");
           ghost.className = "park-drag-ghost";
-          ghost.innerHTML = '<img src="' + piece.src + '" alt="" />';
+          ghost.innerHTML = '<img src="' + piece.src + '" alt="" aria-hidden="true" />';
           ghost.style.left = ev.clientX + "px";
           ghost.style.top = ev.clientY + "px";
           ghost.style.transform = "translate(-50%, -50%) scale(1.12)";
@@ -1472,17 +1600,13 @@
           const wasDrag = dragging;
           const dropTarget = wasDrag ? findHoveredTarget(ev.clientX, ev.clientY) : null;
           cleanup();
+          skipNextClick = true;
+          setTimeout(function () { skipNextClick = false; }, 120);
           if (!wasDrag) {
-            selectedPieceId = selectedPieceId === piece.id ? null : piece.id;
-            gridSlot.querySelectorAll(".park-piece-card").forEach(function (c) {
-              c.classList.toggle("is-selected", c.dataset.pieceId === selectedPieceId);
-            });
-            if (selectedPieceId) {
-              setStatus(piece.label + " seçildi — yerleştirmek istediğiniz hedef alana tıklayın.", "");
-            }
+            toggleSelectPiece(piece);
             return;
           }
-          if (dropTarget) attemptPlace(piece.id, dropTarget, ev.clientX, ev.clientY);
+          if (dropTarget) attemptPlace(piece.id, dropTarget, ev.clientX, ev.clientY, false);
         }
 
         activeCleanup = cleanup;
@@ -1501,7 +1625,7 @@
         const box = document.createElement("div");
         box.className = "park-done-box";
         box.innerHTML =
-          '<img class="done-check" src="assets/ui/12_secenek_DOGRU_100.png" alt="Tamamlandı" />' +
+          '<img class="done-check" src="assets/ui/12_secenek_DOGRU_100.png" alt="" aria-hidden="true" />' +
           "<p>Kompozisyon tamamlandı! İleri butonuna tıklayarak devam edebilirsiniz.</p>";
         gridSlot.appendChild(box);
         return;
@@ -1514,10 +1638,12 @@
         card.type = "button";
         card.className = "park-piece-card";
         card.dataset.pieceId = p.id;
+        card.setAttribute("aria-pressed", String(selectedPieceId === p.id));
+        card.setAttribute("aria-label", p.label + " — " + p.category + " (" + getAltText(p.src, null, p.label) + ")");
         if (animate) card.style.setProperty("--delay", 120 + i * 65 + "ms");
         else { card.style.animation = "none"; card.style.opacity = "1"; }
         card.innerHTML =
-          '<img class="park-piece-thumb" src="' + p.src + '" alt="' + p.label + '" />' +
+          '<img class="park-piece-thumb" src="' + p.src + '" alt="" aria-hidden="true" />' +
           '<span class="park-piece-name">' + p.label + '</span>';
         attachDrag(card, p);
         grid.appendChild(card);
@@ -1529,9 +1655,13 @@
       Object.keys(placed).forEach(function (k) { delete placed[k]; });
       selectedPieceId = null;
       stageBox.classList.remove("is-completed");
+      const compImg = stageBox.querySelector(".park-complete-img");
+      if (compImg) compImg.setAttribute("aria-hidden", "true");
       d.pieces.forEach(function (p) {
         const z = zoneEls[p.id];
         z.classList.remove("is-placed");
+        z.setAttribute("tabindex", "0");
+        z.setAttribute("aria-label", getZoneBaseLabel(p) + " — Boş");
         z.innerHTML = "";
       });
       setStatus(d.instruction, "");
@@ -1584,9 +1714,10 @@
           const card = document.createElement("div");
           card.className = "studio-choice-card" + (picked && ch.selected ? " is-picked" : "");
           card.innerHTML =
-            '<img class="bg" src="' + ch.src + '" alt="' + ch.label + '" />' +
+            '<img class="bg" src="' + ch.src + '" alt="" />' +
             '<span class="studio-choice-label">' + ch.label + '</span>' +
-            (picked && ch.selected ? '<img class="studio-picked-tick" src="assets/ui/12_secenek_DOGRU_100.png" alt="Seçildi" />' : "");
+            (picked && ch.selected ? '<img class="studio-picked-tick" src="assets/ui/12_secenek_DOGRU_100.png" alt="Seçilen konu" />' : "");
+          card.querySelector("img.bg").alt = getAltText(ch.src, ch.alt, ch.label);
           g.appendChild(card);
         });
         visualPanel.appendChild(g);
@@ -1714,23 +1845,42 @@
         const box = document.createElement("div");
         box.className = "compare-slider-box";
         box.innerHTML =
-          '<img class="compare-img-base" src="' + st.rightImage + '" alt="' + st.rightLabel + '" />' +
-          '<div class="compare-clip"><img class="compare-img-top" src="' + st.leftImage + '" alt="' + st.leftLabel + '" /></div>' +
+          '<img class="compare-img-base" src="' + st.rightImage + '" alt="" />' +
+          '<div class="compare-clip"><img class="compare-img-top" src="' + st.leftImage + '" alt="" /></div>' +
           '<span class="compare-tag left">' + st.leftLabel + '</span>' +
           '<span class="compare-tag right">' + st.rightLabel + '</span>' +
-          '<div class="compare-handle"><span class="compare-knob">↔</span></div>';
+          '<div class="compare-handle" role="slider" tabindex="0" aria-label="Çizgisel ve tonal anlatım karşılaştırma sürgüsü" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50" aria-valuetext="%50 çizgisel, %50 tonal"><span class="compare-knob" aria-hidden="true">↔</span></div>';
+        box.querySelector(".compare-img-base").alt = getAltText(st.rightImage, null, st.rightLabel);
+        box.querySelector(".compare-img-top").alt = getAltText(st.leftImage, null, st.leftLabel);
         const clip = box.querySelector(".compare-clip");
         const handle = box.querySelector(".compare-handle");
+        let curPct = 50;
 
         function setPct(p) {
-          const clamped = Math.max(5, Math.min(95, p));
+          const clamped = Math.round(Math.max(5, Math.min(95, p)));
+          curPct = clamped;
           clip.style.clipPath = "inset(0 " + (100 - clamped) + "% 0 0)";
           handle.style.left = clamped + "%";
+          handle.setAttribute("aria-valuenow", String(clamped));
+          handle.setAttribute("aria-valuetext", "%" + clamped + " " + st.leftLabel + ", %" + (100 - clamped) + " " + st.rightLabel);
         }
         function updateFromX(clientX) {
           const r = box.getBoundingClientRect();
           setPct(((clientX - r.left) / r.width) * 100);
         }
+        handle.addEventListener("keydown", function (e) {
+          let next = null;
+          if (e.key === "ArrowLeft" || e.key === "ArrowDown") next = curPct - 10;
+          else if (e.key === "ArrowRight" || e.key === "ArrowUp") next = curPct + 10;
+          else if (e.key === "Home") next = 5;
+          else if (e.key === "End") next = 95;
+          if (next !== null) {
+            e.preventDefault();
+            e.stopPropagation();
+            setPct(next);
+            if (ctx.announce) ctx.announce(handle.getAttribute("aria-valuetext"));
+          }
+        });
         box.addEventListener("pointerdown", function (e) {
           e.preventDefault();
           updateFromX(e.clientX);
@@ -1820,20 +1970,31 @@
 
       const radios = document.createElement("div");
       radios.className = "eval-radios";
+      radios.setAttribute("role", "radiogroup");
+      radios.setAttribute("aria-label", stmt);
 
       const rowBtns = d.columns.map(function (colName, cIdx) {
         const rb = document.createElement("button");
         rb.type = "button";
         rb.className = "eval-radio-btn";
+        rb.setAttribute("role", "radio");
+        rb.setAttribute("aria-checked", "false");
         rb.setAttribute("aria-label", stmt + " — " + colName);
-        rb.innerHTML = '<img src="assets/ui/12_secenek_DOGRU_100.png" alt="Seçili" />';
+        rb.innerHTML = '<img src="assets/ui/12_secenek_DOGRU_100.png" alt="" aria-hidden="true" />';
         rb.addEventListener("click", function () {
           answers[rIdx] = cIdx;
-          rowBtns.forEach(function (b, bi) { b.classList.toggle("is-checked", bi === cIdx); });
+          rowBtns.forEach(function (b, bi) {
+            const checked = bi === cIdx;
+            b.classList.toggle("is-checked", checked);
+            b.setAttribute("aria-checked", String(checked));
+          });
           ctx.playSfx("correct");
           if (Object.keys(answers).length >= d.statements.length) {
             ctx.markSlideComplete(slide.id);
             continueBtn.disabled = false;
+            if (ctx.announce) ctx.announce("Tüm öz değerlendirme maddeleri işaretlendi. Devam Et düğmesi etkinleşti.");
+          } else if (ctx.announce) {
+            ctx.announce(colName + " seçildi.");
           }
         });
         radios.appendChild(rb);
@@ -1889,9 +2050,10 @@
       pill.type = "button";
       pill.className = "dash-pill";
       pill.title = done ? s.menuTitle + " (Tamamlandı)" : s.menuTitle + " (Tamamlamak için tıklayın)";
+      pill.setAttribute("aria-label", s.pageNumber + ". " + s.menuTitle + " — " + (done ? "Tamamlandı" : "Tamamlanmadı, tamamlamak için tıklayın"));
       pill.innerHTML =
         '<span class="dash-pill-label"></span>' +
-        '<span class="dash-status-dot ' + (done ? "is-done" : "is-todo") + '">' + (done ? "✓" : "✕") + '</span>';
+        '<span class="dash-status-dot ' + (done ? "is-done" : "is-todo") + '" aria-hidden="true">' + (done ? "✓" : "✕") + '</span>';
       pill.querySelector(".dash-pill-label").textContent = s.pageNumber + ". " + s.menuTitle;
       pill.addEventListener("click", function () {
         ctx.goToSlideById(s.id);
@@ -1940,15 +2102,17 @@
     // Part 1: Articulate Reference Tebrikler Screen (#DFF2FC)
     const part1 = document.createElement("div");
     part1.className = "congrats-part1";
+    part1.setAttribute("role", "region");
+    part1.setAttribute("aria-label", "Tebrikler, etkinliği tamamladınız");
     part1.innerHTML =
-      '<div class="congrats-p1-title"></div>' +
+      '<h2 class="congrats-p1-title"></h2>' +
       '<div class="congrats-p1-check" aria-hidden="true">' +
         '<svg viewBox="0 0 450 450" class="congrats-p1-check-svg">' +
           '<circle cx="225" cy="225" r="203" fill="none" stroke="#042869" stroke-width="26" />' +
           '<path d="M116 232 L192 308 L340 156" fill="none" stroke="#042869" stroke-width="28" stroke-linecap="square" stroke-linejoin="miter" />' +
         '</svg>' +
       '</div>' +
-      '<div class="congrats-p1-sub"></div>';
+      '<p class="congrats-p1-sub"></p>';
 
     const titleEl = part1.querySelector(".congrats-p1-title");
     const checkEl = part1.querySelector(".congrats-p1-check");
@@ -1970,6 +2134,7 @@
     video.preload = "auto";
     video.disablePictureInPicture = true;
     video.controls = false;
+    video.setAttribute("aria-label", "EBA logosu bitiş animasyonu");
     part2.appendChild(video);
 
     wrap.appendChild(part1);
@@ -2047,6 +2212,7 @@
           activePart = 2;
           part1.hidden = true;
           part2.hidden = false;
+          if (ctx.announce) ctx.announce("EBA logosu bitiş animasyonu oynatılıyor.");
           if (voice) {
             try { voice.pause(); } catch (_) {}
           }
