@@ -244,14 +244,14 @@ window.COURSE_CONFIG = {
         dailyScenes: [
           { revealAt: 2.4, src: "assets/images/s11_03_park.jpg", label: "Park", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." },
           { revealAt: 4.0, src: "assets/images/s11_03_okul.jpg", label: "Okul Bahçesi", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." },
-          { revealAt: 5.2, src: "assets/images/s11_03_pazar.jpg", label: "Pazar Yeri", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." },
+          { revealAt: 5.2, src: "assets/images/s11_03_pazar.jpg", label: "Pazar Yeri", objectPosition: "15% 50%", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." },
           { revealAt: 7.0, src: "assets/images/s11_03_durak.jpg", label: "Toplu Taşıma Durağı", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." }
         ],
         dailyDetailCues: [
-          { start: 14.6, end: 15.75, src: "assets/images/s05_det_durus.jpg", label: "Duruşlar", leftPct: 76 },
-          { start: 15.75, end: 16.85, src: "assets/images/s05_det_hareket.jpg", label: "Hareketler", leftPct: 37 },
-          { start: 16.85, end: 17.9, src: "assets/images/s05_det_yon.jpg", label: "Yönler", leftPct: 18 },
-          { start: 17.9, end: 20.0, src: "assets/images/s05_det_iliski.jpg", label: "Figür İlişkileri", leftPct: 62 }
+          { start: 13.15, end: 14.7, src: "assets/images/s05_det_durus.png", label: "Duruşlar", leftPct: 86.5 },
+          { start: 14.7, end: 15.8, src: "assets/images/s05_det_hareket.png", label: "Hareketler", leftPct: 37.5 },
+          { start: 15.8, end: 16.85, src: "assets/images/s05_det_yon.png", label: "Yönler", leftPct: 14 },
+          { start: 16.85, end: 19.2, src: "assets/images/s05_det_iliski.png", label: "Figür İlişkileri", leftPct: 62.5 }
         ],
         observationArt: {
           src: "assets/images/pd_05_jacque_ufakliklar.jpg",
@@ -535,7 +535,7 @@ window.COURSE_CONFIG = {
             id: "s07_kursun",
             startTime: 60.0,
             images: [
-              { src: "assets/images/s07_arac_kursun.jpg", caption: "Dereceli Kurşun Kalemler (2B – 6B)", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." },
+              { src: "assets/images/s07_arac_kursun.png", caption: "Dereceli Kurşun Kalemler (2B – 6B)", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." },
               { src: "assets/images/pd_07_vangogh_yipranmis.jpg", badge: "Karakalem Örneği", caption: "Vincent van Gogh — Yıpranmış (1882)", credit: "Vincent van Gogh, Yıpranmış, 1882, Van Gogh Müzesi, Hollanda (Wikimedia Commons — Kamu Malı)" }
             ]
           },
@@ -543,7 +543,7 @@ window.COURSE_CONFIG = {
             id: "s07_fuzen",
             startTime: 67.8,
             images: [
-              { src: "assets/images/s07_arac_fuzen.jpg", caption: "Füzen (Kömür Kalem)", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." },
+              { src: "assets/images/s07_arac_fuzen.png", caption: "Füzen (Kömür Kalem)", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." },
               { src: "assets/images/pd_07_millet_odun.jpg", badge: "Füzen Örneği", caption: "Jean-François Millet — Odun Taşıyan Kadınlar (y. 1858)", credit: "Jean-François Millet, Odun Taşıyan Kadınlar, y. 1858, Metropolitan Sanat Müzesi, ABD (Met Open Access — CC0)" }
             ]
           },
@@ -551,7 +551,7 @@ window.COURSE_CONFIG = {
             id: "s07_sangin",
             startTime: 73.8,
             images: [
-              { src: "assets/images/s07_arac_sangin.jpg", caption: "Sangin (Kiremit Rengi)", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." },
+              { src: "assets/images/s07_arac_sangin.png", caption: "Sangin (Kiremit Rengi)", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." },
               { src: "assets/images/pd_07_sandby_sangin.jpg", badge: "Sangin Örneği", caption: "Paul Sandby — Biri Kırbaç Tutan İki Adam (y. 1754)", credit: "Paul Sandby, Biri Kırbaç Tutan İki Adam, y. 1754, Yale Britanya Sanatı Merkezi, ABD (Kamu Malı)" }
             ]
           }
@@ -783,6 +783,7 @@ window.COURSE_CONFIG = {
                 credit: "John Frederick Lewis, Saray Kapısından Ayasofya ve Sultan Ahmet Camileri, 1838, Kraliyet Sanat Akademisi (Wikimedia Commons — Kamu Malı)",
                 overlay: {
                   type: "atmosphere",
+                  revealAt: 44.7,
                   from: { x: 56, y: 76, label: "Koyu ve Net (Yakın)" },
                   to: { x: 36, y: 55, label: "Açık ve Silik (Uzak)" }
                 }
@@ -872,7 +873,7 @@ window.COURSE_CONFIG = {
             label: "Sokak Lambası",
             category: "Mekân • Sağ Ön Plan",
             src: "assets/images/s10_item_lamp.png",
-            target: { left: 84, top: 2, width: 15, height: 71, zIndex: 6 },
+            target: { left: 89.7, top: 2, width: 8.2, height: 70, zIndex: 6 },
             hint: "Sokak lambası sağ ön planda durağın yanında dikey vurgu oluşturmalıdır."
           },
           {
@@ -1066,57 +1067,35 @@ window.COURSE_CONFIG = {
             startTime: 67.5,
             stageLabel: "Gruplama ve Örtüşme",
             title: "Figür Grupları ve Örtüşme",
-            image: "assets/images/s11_09_ortusme_isaretli.jpg",
-            overlay: {
-              type: "overlap",
-              groups: [
-                { cx: 28, cy: 56, rx: 16, ry: 28, layer: "front" },
-                { cx: 56, cy: 48, rx: 11, ry: 20, layer: "back" },
-                { cx: 81, cy: 60, rx: 14, ry: 28, layer: "front" }
-              ]
-            }
+            image: "assets/images/s11_09_ortusme_isaretli.jpg"
           },
           {
             id: "st_perspektif",
             startTime: 72.8,
             stageLabel: "Perspektif ve Derinlik",
             title: "Kaçış Çizgileri ve Boyut Küçültme",
-            image: "assets/images/s11_10_perspektif_isaretli.jpg",
-            overlay: {
-              type: "perspective",
-              vx: 56,
-              vy: 42,
-              lines: [
-                [4, 8, 56, 42],
-                [96, 10, 56, 42],
-                [8, 96, 56, 42],
-                [94, 96, 56, 42]
-              ]
-            }
+            image: "assets/images/s11_10_perspektif_isaretli.jpg"
           },
           {
             id: "st_kontur",
             startTime: 80.8,
             stageLabel: "Kontur ve Detay",
             title: "Temel Biçimler ve Kontur Netleştirme",
-            image: "assets/images/s11_11_kontur.jpg",
-            overlay: { type: "sheen" }
+            image: "assets/images/s11_11_kontur.jpg"
           },
           {
             id: "st_isik",
             startTime: 90.0,
             stageLabel: "Işık ve Gölge",
             title: "Işık Yönünün Belirlenmesi",
-            image: "assets/images/s11_12_isik_isaretli.jpg",
-            overlay: { type: "light-rays" }
+            image: "assets/images/s11_12_isik_isaretli.jpg"
           },
           {
             id: "st_odak",
             startTime: 99.0,
             stageLabel: "Odak Noktası",
             title: "Ana Figür Grubunu Vurgulama",
-            image: "assets/images/s11_13_odak_isaretli.jpg",
-            overlay: { type: "focal-halo", cx: 30, cy: 56, rx: 20, ry: 32 }
+            image: "assets/images/s11_13_odak_isaretli.jpg"
           },
           {
             id: "st_tonal",
@@ -1252,7 +1231,7 @@ window.COURSE_CONFIG = {
       }
     },
 
-    /* ===================== SAHNE 15: TEBRİKLER ===================== */
+    /* ===================== SAHNE 15: TEBRİKLER (2-KISIMLI OUTRO) ===================== */
     {
       id: "s15",
       pageNumber: 15,
@@ -1260,14 +1239,19 @@ window.COURSE_CONFIG = {
       bannerTitle: "Tebrikler",
       group: null,
       hideBanner: true,
+      hideNav: true,
       lockedUntilAllDone: true,
+      virtualTimeline: true,
       type: "congrats",
-      audio: "assets/audio/scene_15.wav",
-      duration: 3.28,
+      duration: 10.57,
       captions: [
-        { start: 0, end: 3.28, text: "Tebrikler! Etkinliği tamamladınız." }
+        { start: 0.35, end: 3.9, text: "Tebrikler! Etkinliği tamamladınız." }
       ],
       data: {
+        part1Duration: 5.0,
+        audioStart: 0.35,
+        audioSrc: "assets/audio/scene_15.wav",
+        videoSrc: "assets/video/outro_eba.mp4",
         headline: "Tebrikler!",
         subline: "Etkinliği tamamladınız."
       }

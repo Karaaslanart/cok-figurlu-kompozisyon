@@ -53,6 +53,11 @@
     const layer = document.createElement("div");
     layer.className = "art-fx-layer";
 
+    if (overlay && typeof overlay.revealAt === "number") {
+      layer.dataset.revealAt = String(overlay.revealAt);
+      layer.classList.add("is-awaiting-reveal");
+    }
+
     if (overlay) {
       if (overlay.type === "sheen") {
         const sheen = document.createElement("div");
@@ -96,7 +101,7 @@
                 cx: xy[0], cy: xy[1], r: 1.8,
                 class: "fx-vertex-dot"
               });
-              dot.style.setProperty("--fx-delay", (0.2 + idx * 0.25) + "s");
+              dot.style.setProperty("--fx-delay", (0.35 + idx * 0.5) + "s");
               svg.appendChild(dot);
             }
           });
@@ -114,10 +119,10 @@
           });
           svg.appendChild(dash);
         } else if (overlay.type === "diagonal") {
-          appendArrowGroup(svg, overlay.x1, overlay.y1, overlay.x2, overlay.y2, "fx-arrow-grp fx-diag-arrow", 0.15);
+          appendArrowGroup(svg, overlay.x1, overlay.y1, overlay.x2, overlay.y2, "fx-arrow-grp fx-diag-arrow", 0.25);
         } else if (overlay.type === "gaze-arrows" && overlay.arrows) {
           overlay.arrows.forEach(function (a, i) {
-            appendArrowGroup(svg, a.x1, a.y1, a.x2, a.y2, "fx-arrow-grp fx-gaze-arrow", 0.2 + i * 0.45);
+            appendArrowGroup(svg, a.x1, a.y1, a.x2, a.y2, "fx-arrow-grp fx-gaze-arrow", 0.35 + i * 0.85);
           });
         } else if (overlay.type === "rhythm") {
           if (overlay.wavePath) {
@@ -134,7 +139,7 @@
               class: "fx-rhythm-beat",
               "vector-effect": "non-scaling-stroke"
             });
-            c.style.setProperty("--fx-delay", (i * 0.28) + "s");
+            c.style.setProperty("--fx-delay", (i * 0.58) + "s");
             svg.appendChild(c);
           });
         } else if (overlay.type === "overlap" && overlay.groups) {
@@ -144,7 +149,7 @@
               class: "fx-overlap-ring " + (grp.layer === "front" ? "is-front" : "is-back"),
               "vector-effect": "non-scaling-stroke"
             });
-            ell.style.setProperty("--fx-delay", (i * 0.35) + "s");
+            ell.style.setProperty("--fx-delay", (i * 0.72) + "s");
             svg.appendChild(ell);
           });
         } else if (overlay.type === "perspective") {
@@ -154,7 +159,7 @@
               pathLength: 100,
               class: "fx-persp-line"
             });
-            line.style.setProperty("--fx-delay", (0.15 + i * 0.2) + "s");
+            line.style.setProperty("--fx-delay", (0.25 + i * 0.42) + "s");
             svg.appendChild(line);
           });
           const vp = svgEl("circle", {
@@ -168,7 +173,7 @@
               class: "fx-scale-bar",
               "vector-effect": "non-scaling-stroke"
             });
-            bl.style.setProperty("--fx-delay", (0.5 + bi * 0.3) + "s");
+            bl.style.setProperty("--fx-delay", (0.9 + bi * 0.65) + "s");
             svg.appendChild(bl);
           });
         } else if (overlay.type === "atmosphere" && overlay.from && overlay.to) {
@@ -304,6 +309,12 @@
       const e = parseFloat(el.dataset.end || "999");
       el.classList.toggle("is-active", sec >= s && sec < e);
     });
+    rootEl.querySelectorAll(".art-fx-layer[data-reveal-at]").forEach(function (el) {
+      const r = parseFloat(el.dataset.revealAt || "0");
+      const shown = sec >= r;
+      el.classList.toggle("is-awaiting-reveal", !shown);
+      el.classList.toggle("is-revealed", shown);
+    });
   }
 
   function createArtFrame(opts, ctx) {
@@ -328,6 +339,9 @@
     img.src = opts.src;
     img.alt = opts.alt || opts.caption || "";
     img.draggable = false;
+    if (opts.objectPosition) {
+      img.style.objectPosition = opts.objectPosition;
+    }
 
     if (opts.contain) {
       const syncAspect = function () {
@@ -881,6 +895,7 @@
   function renderReflection(slide, host, ctx) {
     const d = slide.data;
     let activePhase = -1;
+    let dailyStageEl = null;
     let dailyCardEls = [];
     let detailCueEls = [];
     let obsHeroWrap = null;
@@ -893,6 +908,7 @@
 
     function renderPhase0(sec) {
       body.innerHTML = "";
+      dailyStageEl = null;
       dailyCardEls = [];
       detailCueEls = [];
       obsHeroWrap = null;
@@ -901,6 +917,7 @@
 
       const stage = document.createElement("div");
       stage.className = "daily-phase-stage";
+      dailyStageEl = stage;
 
       const grid = document.createElement("div");
       grid.className = "gallery-row cols-4 daily-reveal-grid";
@@ -908,7 +925,7 @@
       (d.dailyScenes || []).forEach(function (sc) {
         const card = document.createElement("div");
         card.className = "gallery-card daily-reveal-card";
-        card.appendChild(createArtFrame({ src: sc.src, caption: sc.label, showCaption: true, credit: sc.credit }, ctx));
+        card.appendChild(createArtFrame({ src: sc.src, caption: sc.label, showCaption: true, credit: sc.credit, objectPosition: sc.objectPosition }, ctx));
         grid.appendChild(card);
         dailyCardEls.push({ el: card, revealAt: sc.revealAt });
       });
@@ -940,9 +957,15 @@
       dailyCardEls.forEach(function (item) {
         item.el.classList.toggle("is-revealed", sec >= item.revealAt);
       });
+      let anyDetailActive = false;
       detailCueEls.forEach(function (item) {
-        item.el.classList.toggle("is-active", sec >= item.start && sec < item.end);
+        const active = sec >= item.start && sec < item.end;
+        item.el.classList.toggle("is-active", active);
+        if (active) anyDetailActive = true;
       });
+      if (dailyStageEl) {
+        dailyStageEl.classList.toggle("has-active-detail", anyDetailActive);
+      }
     }
 
     function renderPhase1(sec) {
@@ -1153,8 +1176,9 @@
         btn.textContent = t.title;
       }
       btn.addEventListener("click", function () {
-        selectTab(idx);
-        if (ctx.seekTo && typeof t.startTime === "number") ctx.seekTo(t.startTime + 0.05);
+        const targetSec = typeof t.startTime === "number" ? t.startTime + 0.05 : 0;
+        selectTab(idx, targetSec);
+        if (ctx.seekTo && typeof t.startTime === "number") ctx.seekTo(targetSec);
       });
       tabBar.appendChild(btn);
       return btn;
@@ -1177,7 +1201,7 @@
     }
     host.appendChild(body);
 
-    function selectTab(idx) {
+    function selectTab(idx, sec) {
       activeIdx = idx;
       const t = tabs[idx];
       tabBtns.forEach(function (b, i) { b.classList.toggle("is-active", i === idx); });
@@ -1201,9 +1225,10 @@
         }, ctx));
         gallery.appendChild(card);
       });
+      syncTimedOverlays(gallery, typeof sec === "number" ? sec : (t.startTime || 0));
     }
 
-    selectTab(0);
+    selectTab(0, 0);
 
     return {
       onTimeUpdate: function (sec) {
@@ -1211,7 +1236,8 @@
         for (let i = 0; i < tabs.length; i++) {
           if (sec >= tabs[i].startTime) target = i;
         }
-        if (target !== activeIdx) selectTab(target);
+        if (target !== activeIdx) selectTab(target, sec);
+        else syncTimedOverlays(gallery, sec);
       }
     };
   }
@@ -1896,36 +1922,190 @@
   }
 
   /* ========================================================================
-     15. TEBRİKLER (Sahne 15)
+     15. TEBRİKLER (Sahne 15 — 2-Part Articulate Reference + EBA Video Outro)
+     Part 1 (0.0s–5.0s): Solid #DFF2FC sky-blue canvas, deep navy (#000555)
+       "Tebrikler!" & "Etkinliği tamamladınız." upward fly-ins + #042869
+       hollow checkmark ring + scene_15.wav voiceover.
+     Part 2 (5.0s–10.57s): Instant hard cut to full-bleed #FFFFFF EBA logo
+       outro video (outro_eba.mp4) with synchronized Play/Pause/Seek/Volume.
      ======================================================================== */
   function renderCongrats(slide, host, ctx) {
-    const d = slide.data;
+    const d = slide.data || {};
+    const part1End = typeof d.part1Duration === "number" ? d.part1Duration : 5.0;
+    const audioStart = typeof d.audioStart === "number" ? d.audioStart : 0.35;
+
     const wrap = document.createElement("div");
-    wrap.className = "congrats-scene";
+    wrap.className = "congrats-outro-stage";
 
-    const card = document.createElement("div");
-    card.className = "congrats-card";
-    card.innerHTML =
-      '<img class="congrats-check" src="assets/ui/12_secenek_DOGRU_100.png" alt="Tamamlandı" />' +
-      '<h1 class="congrats-title">' + d.headline + '</h1>' +
-      '<p class="congrats-sub">' + d.subline + '</p>' +
-      (d.detail ? '<p class="congrats-detail">' + d.detail + '</p>' : '');
+    // Part 1: Articulate Reference Tebrikler Screen (#DFF2FC)
+    const part1 = document.createElement("div");
+    part1.className = "congrats-part1";
+    part1.innerHTML =
+      '<div class="congrats-p1-title"></div>' +
+      '<div class="congrats-p1-check" aria-hidden="true">' +
+        '<svg viewBox="0 0 450 450" class="congrats-p1-check-svg">' +
+          '<circle cx="225" cy="225" r="203" fill="none" stroke="#042869" stroke-width="26" />' +
+          '<path d="M116 232 L192 308 L340 156" fill="none" stroke="#042869" stroke-width="28" stroke-linecap="square" stroke-linejoin="miter" />' +
+        '</svg>' +
+      '</div>' +
+      '<div class="congrats-p1-sub"></div>';
 
-    const restartBtn = createImgButton("assets/ui/buton12_yeniden_dene.png", "Yeniden Başlat", function () {
-      ctx.restartCourse();
-    });
-    card.appendChild(restartBtn);
-    wrap.appendChild(card);
+    const titleEl = part1.querySelector(".congrats-p1-title");
+    const checkEl = part1.querySelector(".congrats-p1-check");
+    const subEl = part1.querySelector(".congrats-p1-sub");
+    titleEl.textContent = d.headline || "Tebrikler!";
+    subEl.textContent = d.subline || "Etkinliği tamamladınız.";
+
+    // Part 2: EBA Outro Video on Solid White (#FFFFFF)
+    const part2 = document.createElement("div");
+    part2.className = "congrats-part2";
+    part2.hidden = true;
+
+    const video = document.createElement("video");
+    video.className = "congrats-eba-video";
+    video.src = d.videoSrc || "assets/video/outro_eba.mp4";
+    video.playsInline = true;
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "");
+    video.preload = "auto";
+    video.disablePictureInPicture = true;
+    video.controls = false;
+    part2.appendChild(video);
+
+    wrap.appendChild(part1);
+    wrap.appendChild(part2);
     host.appendChild(wrap);
 
-    ctx.playSfx("complete");
-    setTimeout(function () {
-      const r = card.getBoundingClientRect();
-      ctx.spawnParticles(r.left + r.width * 0.25, r.top + r.height * 0.25, "#1e6b66", 16);
-      ctx.spawnParticles(r.left + r.width * 0.75, r.top + r.height * 0.25, "#c8102e", 16);
-    }, 180);
+    // Part 1 narration audio (scene_15.wav)
+    const voice = d.audioSrc ? new Audio(d.audioSrc) : null;
+    if (voice) {
+      voice.preload = "auto";
+    }
 
-    return {};
+    let lastSec = 0;
+    let activePart = 1;
+    let destroyed = false;
+
+    function applyMediaSettings(vol, muted, rate) {
+      const v = typeof vol === "number" ? Math.max(0, Math.min(1, vol)) : (ctx.getVolume ? ctx.getVolume() : 0.8);
+      const m = typeof muted === "boolean" ? muted : (ctx.isMuted ? ctx.isMuted() : false);
+      const r = typeof rate === "number" ? rate : (ctx.getPlaybackRate ? ctx.getPlaybackRate() : 1);
+      if (voice) {
+        voice.volume = m ? 0 : v;
+        voice.muted = m;
+        voice.playbackRate = r;
+      }
+      video.volume = m ? 0 : v;
+      video.muted = m;
+      video.playbackRate = r;
+    }
+
+    applyMediaSettings();
+
+    function syncAt(sec, forceSeek) {
+      if (destroyed) return;
+      lastSec = sec;
+      const playing = ctx.isPlaying ? ctx.isPlaying() : false;
+
+      if (sec < part1End) {
+        if (activePart !== 1) {
+          activePart = 1;
+          part1.hidden = false;
+          part2.hidden = true;
+          try { video.pause(); } catch (_) {}
+        }
+
+        titleEl.classList.toggle("is-in", sec >= 0.25);
+        subEl.classList.toggle("is-in", sec >= 0.75);
+        checkEl.classList.toggle("is-in", sec >= 1.5);
+
+        if (voice) {
+          const voiceDur = Number.isFinite(voice.duration) && voice.duration > 0.2 ? voice.duration : 3.35;
+          const voiceOffset = sec - audioStart;
+          if (voiceOffset >= 0 && voiceOffset < voiceDur - 0.04) {
+            if (forceSeek || Math.abs((voice.currentTime || 0) - voiceOffset) > 0.35) {
+              try {
+                if (voice.readyState >= 1) voice.currentTime = Math.max(0, voiceOffset);
+              } catch (_) {}
+            }
+            if (playing && voice.paused) {
+              voice.play().catch(function () {});
+            } else if (!playing && !voice.paused) {
+              try { voice.pause(); } catch (_) {}
+            }
+          } else {
+            if (!voice.paused) {
+              try { voice.pause(); } catch (_) {}
+            }
+            if (voiceOffset < 0 && voice.readyState >= 1 && voice.currentTime > 0.05) {
+              try { voice.currentTime = 0; } catch (_) {}
+            }
+          }
+        }
+      } else {
+        if (activePart !== 2) {
+          activePart = 2;
+          part1.hidden = true;
+          part2.hidden = false;
+          if (voice) {
+            try { voice.pause(); } catch (_) {}
+          }
+        }
+
+        const vDur = Number.isFinite(video.duration) && video.duration > 0.2 ? video.duration : 5.568;
+        const vOffset = Math.max(0, Math.min(vDur - 0.02, sec - part1End));
+        if (forceSeek || !playing || Math.abs((video.currentTime || 0) - vOffset) > 0.35) {
+          try {
+            if (video.readyState >= 1) video.currentTime = vOffset;
+          } catch (_) {}
+        }
+        if (playing && sec < part1End + vDur - 0.04) {
+          if (video.paused) {
+            video.play().catch(function () {});
+          }
+        } else if (!video.paused) {
+          try { video.pause(); } catch (_) {}
+        }
+      }
+    }
+
+    video.addEventListener("loadedmetadata", function () {
+      if (!destroyed && activePart === 2) syncAt(lastSec, true);
+    });
+    if (voice) {
+      voice.addEventListener("loadedmetadata", function () {
+        if (!destroyed && activePart === 1) syncAt(lastSec, true);
+      });
+    }
+
+    syncAt(0, true);
+
+    return {
+      onTimeUpdate: function (sec) {
+        syncAt(sec, false);
+      },
+      onPlayStateChange: function () {
+        syncAt(lastSec, true);
+      },
+      onVolumeChange: function (vol, muted, rate) {
+        applyMediaSettings(vol, muted, rate);
+      },
+      destroy: function () {
+        destroyed = true;
+        try {
+          video.pause();
+          video.removeAttribute("src");
+          video.load();
+        } catch (_) {}
+        if (voice) {
+          try {
+            voice.pause();
+            voice.removeAttribute("src");
+            voice.load();
+          } catch (_) {}
+        }
+      }
+    };
   }
 
   global.SceneRenderers = {

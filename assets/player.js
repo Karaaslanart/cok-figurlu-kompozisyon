@@ -513,6 +513,10 @@
           activeMediaEl = mediaEl;
           bindMediaEvents(mediaEl);
         },
+        isPlaying: function () { return state.isPlaying; },
+        getVolume: function () { return state.muted ? 0 : state.volume / 10; },
+        isMuted: function () { return state.muted || state.volume <= 0; },
+        getPlaybackRate: function () { return state.playbackRate; },
         playSfx: playSfx,
         spawnParticles: spawnParticles,
         openLightbox: openLightbox
@@ -572,7 +576,7 @@
     const opts = options || {};
     const clamped = Math.max(0, Math.min(config.slides.length - 1, index));
     const target = config.slides[clamped];
-    if (isSlideLocked(target)) return;
+    if (isSlideLocked(target) && !opts.bypassLock) return;
 
     state.currentIndex = clamped;
 
@@ -795,6 +799,9 @@
 
     if (state.rafId) window.cancelAnimationFrame(state.rafId);
     state.rafId = window.requestAnimationFrame(tick);
+    if (activeSceneController && activeSceneController.onPlayStateChange) {
+      activeSceneController.onPlayStateChange(true, state.elapsed);
+    }
   }
 
   function pausePlayback() {
@@ -807,6 +814,9 @@
       state.rafId = null;
     }
     updatePlayPauseUI();
+    if (activeSceneController && activeSceneController.onPlayStateChange) {
+      activeSceneController.onPlayStateChange(false, state.elapsed);
+    }
   }
 
   function togglePlayPause() {
@@ -936,6 +946,9 @@
     if (activeMediaEl && activeMediaEl !== audioEl) {
       activeMediaEl.muted = eff === 0;
       activeMediaEl.volume = eff / 10;
+    }
+    if (activeSceneController && activeSceneController.onVolumeChange) {
+      activeSceneController.onVolumeChange(eff / 10, eff === 0, state.playbackRate);
     }
 
     setSvgVisible(dom.iconVolMute, eff === 0);
@@ -1090,6 +1103,9 @@
         state.playbackRate = opt.value;
         audioEl.playbackRate = opt.value;
         if (activeMediaEl && activeMediaEl !== audioEl) activeMediaEl.playbackRate = opt.value;
+        if (activeSceneController && activeSceneController.onVolumeChange) {
+          activeSceneController.onVolumeChange(state.muted ? 0 : state.volume / 10, state.muted || state.volume <= 0, state.playbackRate);
+        }
         updateSpeedUI();
         setSpeedPopover(false);
         syncToScorm();
@@ -1281,7 +1297,15 @@
     const isMobileUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile/i.test(navigator.userAgent || "");
     const forceStartOverlay = isMobileUA || /[?&]previewStart=1\b/.test(window.location.search);
 
-    if (config.restartWhenCompleted && wasCompleted) {
+    const slideParamMatch = window.location.search.match(/[?&]slide=([a-zA-Z0-9_-]+)/);
+    const requestedSlideIdx = slideParamMatch
+      ? config.slides.findIndex(function (s) { return s.id === slideParamMatch[1]; })
+      : -1;
+
+    if (requestedSlideIdx >= 0) {
+      applyPrefs(parsed);
+      goToSlide(requestedSlideIdx, { autoPlay: !forceStartOverlay, bypassLock: true });
+    } else if (config.restartWhenCompleted && wasCompleted) {
       applyPrefs(parsed);
       state.visited.clear();
       state.completedActivities.clear();
