@@ -41,6 +41,7 @@ window.COURSE_CONFIG = {
     "assets/images/s03_05_vangogh_ekici.jpg": "Vincent van Gogh’un 1881 tarihli Darı Ekici eseri: Geniş bir tarlada öne eğilerek tohum saçan tek bir köylü figürü, hareketli fırça dokusuyla tek figürlü kompozisyonu örnekler.",
     "assets/images/s03_05_madam_x.jpg": "Halil Paşa’nın 1889 tarihli Madam X portresi: Sade bir arka plan önünde zarif duruşuyla izleyiciye bakan tek kadın figürü, tek figürde oran ve ifade örneği sunar.",
     "assets/images/s03_05_gezintide_kadinlar.jpg": "Osman Hamdi Bey’in 1887 tarihli Gezintide Kadınlar tablosu: Açık bir alanda bir arada yürüyen ve sohbet eden geleneksel giysili kadın figürleri, çok figürlü bir sahnede hikâye ve mekân bütünlüğü kurar.",
+    "assets/images/s03_05_patates_yiyenler.jpg": "Vincent van Gogh’un 1885 tarihli Patates Yiyenler litografisi: Loş bir lamba ışığı altında aynı masa etrafında toplanıp patates paylaşan beş köylü figürü, çok figürlü bir sahnede dramatik bir hikâye ve güçlü bir aile etkileşimi kurar.",
     "assets/images/s03_05_railway.jpg": "Édouard Manet’nin 1873 tarihli Demiryolu tablosu: Demir parmaklık önünde oturan bir kadın ile arkasındaki tren buharına bakan küçük bir kız çocuğu, farklı yönlere bakan iki figür arasında dramatik bir ilişki oluşturur.",
     "assets/images/s03_04_c.jpg": "Gözlem çizimlerinden yola çıkarak çok sayıda figürü aynı yüzeyde düzenli bir grup ve derinlik içinde birleştiren siyah-beyaz karakalem kompozisyon çalışması.",
     "assets/images/pd_04_renoir_moulin.jpg": "Pierre-Auguste Renoir’ın 1876 tarihli Moulin de la Galette’te Dans tablosu: Ön planda büyük ve ayrıntılı resmedilmiş sohbet eden figürler, orta ve arka planda dans eden ve giderek küçülüp ayrıntısı azalan kalabalık gruplarla derinlik oluşturur.",
@@ -53,6 +54,11 @@ window.COURSE_CONFIG = {
     "assets/images/s05_det_hareket.png": "Hareketler vurgusu: Okul bahçesinde bir topun etrafında koşan, eğilen ve kollarını uzatan dört öğrencinin dinamik hareket hâlini gösteren figür kesiti.",
     "assets/images/s05_det_yon.png": "Yönler vurgusu: Parkta solda öne eğilip oyuncak arabayı süren çocuk ile sağda ona doğru koşan diğer çocuğun farklı yönelimlerini gösteren figür kesiti.",
     "assets/images/s05_det_iliski.png": "Figür ilişkileri vurgusu: Pazar tezgâhında alışveriş poşeti uzatan satıcı, poşeti alan anne ve satıcıyı işaret eden küçük çocuğun karşılıklı iletişimini gösteren figür kesiti.",
+    "assets/images/s05_photo_park.jpg": "Çocuk parkında renkli kaydırak ve oyun alanında koşan, tırmanan ve farklı yönlere hareket eden çocukların bulunduğu kalabalık günlük yaşam fotoğrafı.",
+    "assets/images/s05_photo_okul.jpg": "Güneşli okul bahçesinde bir arada top oynayan, yürüyen ve sohbet eden öğrencilerin hareket hâlindeki renkli fotoğrafı.",
+    "assets/images/s05_photo_pazar.jpg": "Kapalı köy pazar yerinde sebze-meyve tezgâhları arasında alışveriş yapan ve sohbet eden kalabalık insanların renkli fotoğrafı.",
+    "assets/images/s05_photo_durak.jpg": "Şehir caddesindeki toplu taşıma durağında bankta oturan, ayakta bekleyen ve telefonuna bakan yolcuların farklı duruşlarını gösteren renkli fotoğraf.",
+    "assets/images/s05_photo_ufakliklar_ref.jpg": "Kırsal bir bahçede tavuklara yem atan iki küçük kız çocuğunu gösteren renkli gözlem fotoğrafı.",
     "assets/images/pd_05_jacque_ufakliklar.jpg": "Charles Émile Jacque’ın 1864 tarihli Ufaklıklar! baskısı: Kırsal bir avluda tavuklar ve çocukların günlük yaşam içindeki doğal duruş ve gruplaşmalarını yansıtan gravür.",
     "assets/images/s05_eksik_1_pazar.jpg": "Pazar yerinde sebze-meyve tezgâhları önünde alışveriş yapan satıcı ve müşterilerin oluşturduğu kalabalık günlük yaşam fotoğrafı.",
     "assets/images/s05_eksik_2_konser.jpg": "Bir konser alanında sahneye dönük kalabalık izleyicilerin ritmik yerleşimini ve hareketli kollarını gösteren konser fotoğrafı.",
@@ -62,11 +68,12 @@ window.COURSE_CONFIG = {
     "assets/images/s05_eksik_6_karpuz.jpg": "Karpuz tezgâhı başında çalışan figürlerin canlı kırmızı ve yeşil renk kontrastlarıyla çevreden ayrılıp ilk bakışta öne çıktığı fotoğraf.",
     "assets/images/pd_06_bruegel_koy_dugunu.jpg": "Pieter Bruegel the Elder’ın 1567 tarihli Köy Düğünü tablosu: Uzun ziyafet masası etrafında sağ önde yemek taşıyan iki figür, masada yan yana oturan davetliler ve ortada gelin figürü çapraz derinlik ve anlamlı bir bütünlük kurar.",
     "assets/images/pd_06_homer_kirbac.jpg": "Winslow Homer’ın 1872 tarihli Kırbaç Şaklatma tablosu: Kır okulunun önünde el ele tutuşup koşarak zincir oluşturan dokuz çocuk figürü, eğimli gövde duruşları ve sağdan sola yönelen dinamik akışla güçlü bir hareket birliği yaratır.",
-    "assets/images/pd_06_boilly_atolye.jpg": "Louis-Léopold Boilly’nin 1820 tarihli Atölyede Üç Genç Sanatçı tablosu: Bir resim atölyesinde şövale başındaki genç sanatçı ile onu dikkatle izleyen iki arkadaşı, ortak bakış yönü ve kapalı üçgen gruplamayla bütünlük kurar.",
+    "assets/images/pd_06_calli_zeybekler.jpg": "İbrahim Çallı’nın 1923 tarihli Zeybekler Kurtuluş Savaşında tablosu: Dağlık bir Anadolu köyü önünde sol tarafta cepheye uğurlayan üç kadın ve onlara dönük oturan silahlı zeybek, merkezde beyaz atın yükünü bağlayan zeybek ve sağ tarafta vedalaşma anını izleyen ayaktaki iki zeybek, figürlerin birbirleriyle ve mekânla kurduğu güçlü ilişkiyi gösterir.",
     "assets/images/pd_06_boilly_turk_bahcesi.jpg": "Louis-Léopold Boilly’nin 1812 tarihli Türk Bahçesine Giriş tablosu: Bahçe kapısı önünde sol, orta ve sağda kümelenen çok sayıda ziyaretçi figürü, bakış ve jestlerle kalabalık bir sosyal sahneyi dengeli biçimde düzenler.",
     "assets/images/pd_06_kauffmann_aeneis.jpg": "Angelica Kauffmann’ın 1788 tarihli Augustus ve Octavia’ya Aeneis Destanı’nı Okurken tablosu: Solda destanı okuyan şair, merkezde bayılan Octavia ve ona sarılıp destek olan figürler, sahne dramını güçlü jest ve bakışlarla merkeze toplar.",
     "assets/images/pd_07_degas_cassatt_on.jpg": "Edgar Degas’nın 1879 tarihli Mary Cassatt İçin Etüt çizimi: Ayakta duran kadın figürünün dış hatları ve giysi kıvrımları hızlı, akıcı ve belirgin kontur çizgileriyle ifade edilerek çizgisel anlatımı örnekler.",
     "assets/images/pd_07_rembrandt_yoksullar.jpg": "Rembrandt’ın 1648 tarihli Kapıda Sadaka Alan Yoksullar gravürü: Zengin açık-koyu tarama ve derin gölge geçişleriyle kapı önündeki figürlere hacim ve atmosfer kazandırarak tonal anlatımı örnekler.",
+    "assets/images/pd_07_allers_sut_arabasi.jpg": "Christian Wilhelm Allers’ın 1889 tarihli Berlin’de C. Bolle Mandırası’nın Süt Arabası çizimi: Ön plandaki çocuklar ve süt arabası etrafındaki figürlerde zengin açık-koyu ton geçişleri, arka plandaki binalarda ise yumuşak açık tonlarla tonal anlatım ve derinlik oluşturur.",
     "assets/images/s07_araclar.jpg": "Beyaz zemin üzerinde sol tarafta 2B’den 6B’ye dereceli kurşun kalemler ve ton şeritleri, ortada siyah füzen çubuğu ve tozu, sağda kiremit rengi sangin çubuğu ve izinin birlikte gösterildiği çizim araçları görseli.",
     "assets/images/pd_07_michelangelo_uc_figur.jpg": "Michelangelo Buonarroti’nin 1496–1503 tarihli Elleri Birleştirilmiş Üç Dökümlü Figür çizimi: Diz çökmüş ve ayakta duran üç figürün giysi kıvrımları ve oranları net, disiplinli paralel tarama ve güçlü kontur çizgileriyle çizilmiştir.",
     "assets/images/pd_07_degas_cassatt_arka.jpg": "Edgar Degas’nın 1879 tarihli Mary Cassatt İçin Etüt arka yüz çizimi: Figürün sırt duruşu ve şapka biçimi kalın-ince çizgi değişkenliğiyle yalın ve ifadeli biçimde aktarılmıştır.",
@@ -88,6 +95,8 @@ window.COURSE_CONFIG = {
     "assets/images/pd_08_degas_bale_ritim.jpg": "Edgar Degas’nın 1874 tarihli Sahnede Bale Provası tablosu: Sahne boyunca benzer duruşlarla tekrarlanan bale dansçıları ve tütü etekleri, soldan sağa dalgalanan görsel bir ritim oluşturur.",
     "assets/images/pd_08_daumier_vagon.jpg": "Honoré Daumier’nin 1864 tarihli Üçüncü Mevki Vagon resmi: Ön sırada yan yana oturan yolcular ile arkada düzenli aralıklarla dizilen şapkalı baş siluetleri güçlü bir tekrar ve ritim duygusu yaratır.",
     "assets/images/pd_08_bazille_aile_bulusmasi.jpg": "Frédéric Bazille’in 1867 tarihli Aile Buluşması tablosu: Terasta bir araya gelen aile üyeleri uyumlu renk paleti, gölge-ışık düzeni ve gruplamayla kompozisyonda görsel birlik oluşturur.",
+    "assets/images/pd_08_dikmen_portakal.jpg": "Halil Dikmen’in 1959 tarihli Portakal Toplayanlar tablosu: Portakal ağaçları altında toplayan, sepet taşıyan ve birbirine meyve uzatan çok sayıda figürün kol yönelimleri, bakışları ve jestleri sahne boyunca canlı bir hareket akışı oluşturur.",
+    "assets/images/pd_08_dikmen_muzisyenler.jpg": "Halil Dikmen’in yaklaşık 1940–1950 tarihli Müzisyenler tablosu: Ağaç altında çalgı çalan müzisyenler ile iki yanında onları dinleyen figürler, uyumlu renk paleti, ışık-gölge düzeni ve yarı dairesel gruplamayla güçlü bir görsel birlik kurar.",
     "assets/images/pd_09_seurat_grande_jatte.jpg": "Georges Seurat’nın 1884–1886 tarihli La Grande Jatte Adasında Bir Pazar Öğleden Sonrası tablosu: Nehir kıyısında ön plandaki şemsiyeli çiftin arkasındaki figürleri kısmen kapatmasıyla örtüşme ve derinlik algısı oluşur.",
     "assets/images/pd_09_degas_ortusme.jpg": "Edgar Degas’nın 1874 tarihli Sahnede Bale Provası tablosu: Ön plandaki dansçıların arka sıradaki dansçıları kısmen örtmesiyle kalabalık sahnede hangi figürün önde, hangisinin arkada olduğu net biçimde anlaşılır.",
     "assets/images/pd_09_caillebotte_paris.jpg": "Gustave Caillebotte’un 1877 tarihli Paris Sokağı Yağmurlu Gün tablosu: Ön planda büyük şemsiyeli çift, orta ve arka planda giderek küçülen yayalar ve kaçış noktasına yönelen bina çizgileri çizgisel perspektifi örnekler.",
@@ -107,6 +116,11 @@ window.COURSE_CONFIG = {
     "assets/images/s11_04_yontem_tonal.jpg": "Işık-gölge değerleri ve açık-koyu geçişleriyle hacimlendirilmiş tonal karakalem çalışma örneği.",
     "assets/images/s11_05_malzemeler.jpg": "Çalışma masası üzerinde solda hamur ve beyaz silgi, ortada boş resim kâğıdı, sağda 2B–4B dereceli kurşun kalemler ve füzen çubuğunun yer aldığı çizim malzemeleri görseli.",
     "assets/images/s11_06_pazar_yakin.jpg": "Pazar yerinde sebze-meyve tezgâhı başında poşet uzatan pazarcı ile alışveriş yapan anne ve çocuğun yakın plan gözlem çizimi.",
+    "assets/images/s11_pazar_1.jpg": "Kalabalık semt pazarında solda domates tartan satıcı, ortada elma seçen yaşlı kadın ve küçük kız, sağda omuzunda çocuk taşıyan baba gibi farklı duruşlardaki figürlerin yer aldığı pazar fotoğrafı.",
+    "assets/images/s11_pazar_2.jpg": "Sabah pazar kurulumunda solda elma kasası kaldıran satıcı, ortada tenteyi düzelten pazarcı ve sağda limonları dizen satıcının hareketlerini gösteren pazar fotoğrafı.",
+    "assets/images/s11_pazar_3.jpg": "Pazar tezgâhının arkasından bakıldığında önde sebze-meyve seçen üç müşterinin eğilmiş duruşlarını ve satıcıyla iletişimini gösteren pazar fotoğrafı.",
+    "assets/images/s11_pazar_4.jpg": "Yakın plan pazar sahnesinde satıcının domates poşetini anneye uzatması ve küçük çocuğun elmalara uzanmasıyla figürler arası etkileşimi gösteren fotoğraf.",
+    "assets/images/s11_08_taslak_hafif.jpg": "Seçilen pazar yeri eskizinin resim kâğıdına çok hafif kurşun kalem çizgileriyle aktarılmış ilk taslağı; ön, orta ve arka plandaki figür ve tezgâh yerleşimlerini gösterir.",
     "assets/images/s11_06_gozlem.jpg": "Pazar yerindeki satıcı, yürüyen müşteriler ve çocuk figürlerinin farklı duruş, hareket ve etkileşimlerini yan yana gösteren üçlü gözlem etüdü.",
     "assets/images/s11_07_eskizler.jpg": "Aynı pazar yeri konusunun dört farklı kadraj ve figür yerleşimiyle denendiği dörtlü küçük eskiz çalışması.",
     "assets/images/s11_09_ortusme.jpg": "Pazar yeri kompozisyonunun resim kâğıdına hafif çizgilerle aktarılmış, ön-orta-arka plan yapısını gösteren ilk taslak çizimi.",
@@ -117,10 +131,58 @@ window.COURSE_CONFIG = {
     "assets/images/s11_13_odak_isaretli.jpg": "Pazar yeri çizimi üzerinde ön plandaki pazarcı, anne ve çocuktan oluşan ana figür grubunun odak noktası olarak işaretlendiği çalışma.",
     "assets/images/s11_14_tonal.jpg": "Ön plandaki figürlerin koyu ton ve yüksek kontrastla, arka plandaki figürlerin ise daha açık ve yumuşak tonlarla hacimlendirildiği tonal çizim aşaması.",
     "assets/images/s11_15_tamamlanmis.jpg": "Işık-gölge, derinlik, örtüşme ve odak vurgusuyla bütünlüğü sağlanmış tamamlanmış çok figürlü pazar yeri karakalem kompozisyonu.",
+    "assets/images/s12_02_ogrenci_pano.jpg": "Resim atölyesinde panoya asılı çok figürlü pazar yeri çizim aşamalarını dikkatle inceleyen öğrenci.",
+    "assets/images/s12_03_hazirlik.jpg": "Çalışma masasında resim kâğıdı, dereceli kurşun kalemler ve silgisini hazırlayarak çok figürlü kompozisyon eskizine başlayan öğrenci.",
+    "assets/images/s12_03_park.jpg": "Çocuk parkında kaydıraklarda oynayan, koşan ve gruplar hâlinde vakit geçiren çocukların yer aldığı günlük yaşam gözlem fotoğrafı.",
+    "assets/images/s12_03_okul_bahcesi.jpg": "Okul bahçesinde top oynayan, bankta oturan ve gruplar hâlinde sohbet eden öğrencilerin yer aldığı günlük yaşam gözlem fotoğrafı.",
+    "assets/images/s12_03_durak.jpg": "Şehir caddesindeki otobüs durağında oturan ve ayakta bekleyen yolcular ile yaklaşan otobüsü gösteren günlük yaşam gözlem fotoğrafı.",
     "assets/images/s12_05_cizgisel_park.jpg": "Park sahnesinin temiz dış hatlar ve çizgi değerleriyle işlendiği çizgisel anlatım örneği.",
     "assets/images/s12_05_tonal_park.jpg": "Aynı park sahnesinin zengin ışık-gölge geçişleri ve açık-koyu değerlerle hacimlendirildiği tonal anlatım örneği.",
     "assets/images/s12_06_taslak.jpg": "Park sahnesinde oran, perspektif ve tonlamanın aşamalı olarak geliştirildiği taslak çalışması.",
     "assets/images/s12_07_sergileme.jpg": "Sınıf veya atölye panosunda öğrencilerin tamamladığı çok figürlü kompozisyon çizimlerinin yan yana sergilenerek paylaşıldığı görsel."
+  },
+
+  /* Tüm telifsiz / müze eserlerinin orijinal kaynak bağlantıları (Cok_Figurlu_Kompozisyon_görselleri Word dosyasından) */
+  imageSources: {
+    "assets/images/s03_05_vangogh_ekici.jpg": "https://commons.wikimedia.org/wiki/Category:Sower_(after_Millet,_1881)#/media/File:Vangoghmuseum-d0443V1962-800.jpg",
+    "assets/images/s03_05_patates_yiyenler.jpg": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh,_Potato_Eaters,_1885,_NGA_39824.jpg",
+    "assets/images/s03_05_madam_x.jpg": "https://commons.wikimedia.org/wiki/Category:Halil_Pa%C5%9Fa#/media/File:Madam_X_(painting).jpg",
+    "assets/images/s03_05_gezintide_kadinlar.jpg": "https://tr.wikipedia.org/wiki/Dosya:Osman_Hamdi_Bey_002.jpg",
+    "assets/images/pd_04_renoir_moulin.jpg": "https://commons.wikimedia.org/wiki/File:Auguste_Renoir_-_Dance_at_Le_Moulin_de_la_Galette_-_Google_Art_Project.jpg",
+    "assets/images/pd_04_millet_basak.jpg": "https://www.metmuseum.org/art/collection/search/370558",
+    "assets/images/s05_photo_park.jpg": "https://commons.wikimedia.org/wiki/File:%C3%87ocuk_park%C4%B1.JPG",
+    "assets/images/s12_03_park.jpg": "https://commons.wikimedia.org/wiki/File:%C3%87ocuk_park%C4%B1.JPG",
+    "assets/images/s05_photo_pazar.jpg": "https://commons.wikimedia.org/wiki/File:%C4%B0%C4%9Fdir_k%C3%B6y%C3%BC_pazar_yeri.jpg",
+    "assets/images/pd_05_jacque_ufakliklar.jpg": "https://www.metmuseum.org/art/collection/search/829990",
+    "assets/images/pd_06_bruegel_koy_dugunu.jpg": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_Peasant_Wedding_-_WGA3491.jpg",
+    "assets/images/pd_06_homer_kirbac.jpg": "https://commons.wikimedia.org/wiki/File:Winslow_Homer_-_Snap_the_Whip_(1872).jpg",
+    "assets/images/pd_06_boilly_turk_bahcesi.jpg": "https://artvee.com/dl/compositional-drawing-for-entrance-to-the-jardin-turc/",
+    "assets/images/pd_06_kauffmann_aeneis.jpg": "https://commons.wikimedia.org/wiki/File:Angelica_Kauffmann_-_Virgil_reading_the_%E2%80%9AAeneid%E2%80%98_to_Augustus_and_Octavia_(Hermitage).jpg",
+    "assets/images/pd_07_michelangelo_uc_figur.jpg": "https://commons.wikimedia.org/wiki/File:Michelangelo_-_Drie_gekleede_figuren,_de_handen_gevouwen,_linker_figuur_geknield,_de_anderen_staand,_A_022_recto.jpg",
+    "assets/images/pd_07_degas_cassatt_on.jpg": "https://artvee.com/dl/study-for-mary-cassatt-at-the-louvre-recto/#00",
+    "assets/images/pd_07_degas_cassatt_arka.jpg": "https://artvee.com/dl/study-for-mary-cassatt-at-the-louvre-verso/#00",
+    "assets/images/pd_07_rembrandt_yoksullar.jpg": "https://www.nga.gov/artworks/9927-beggars-receiving-alms-door-house",
+    "assets/images/pd_07_allers_sut_arabasi.jpg": "https://commons.wikimedia.org/wiki/File:Allers_Spree_03_Klingel-Bolle.jpg",
+    "assets/images/pd_07_vangogh_yipranmis.jpg": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Worn_Out_(F997).jpg",
+    "assets/images/pd_07_millet_odun.jpg": "https://www.metmuseum.org/art/collection/search/459567",
+    "assets/images/pd_07_sandby_sangin.jpg": "https://artvee.com/dl/two-men-one-holding-a-whip#00",
+    "assets/images/pd_08_raffaello_atina_okulu.jpg": "https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg#/media/File:Raphael_School_of_Athens.jpg",
+    "assets/images/pd_08_bruegel_avcilar_karda.jpg": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_Hunters_in_the_Snow_(Winter)_-_Google_Art_Project.jpg",
+    "assets/images/pd_08_rembrandt_gece_devriyesi.jpg": "https://commons.wikimedia.org/wiki/File:The_Nightwatch_by_Rembrandt_-_Rijksmuseum.jpg",
+    "assets/images/pd_08_sandby_james_gandon.jpg": "https://artvee.com/dl/james-gandon-and-family#00",
+    "assets/images/pd_08_cristall_piramidal.jpg": "https://commons.wikimedia.org/wiki/File:Joshua_Cristall_-_Family_Posed_in_Front_of_a_Doorway_-_B1975.4.1905_-_Yale_Center_for_British_Art.jpg",
+    "assets/images/pd_08_thoma_dairesel.jpg": "https://commons.wikimedia.org/wiki/File:Hans_Thoma_-_Kinderreigen_(1872).jpg",
+    "assets/images/pd_08_remington_diyagonal.jpg": "https://artvee.com/dl/touchdown-yale-vs-princeton-thanksgiving-day-nov-27-1890-yale-32-princeton-0/",
+    "assets/images/pd_08_greuze_kizgin_kadin.jpg": "https://www.metmuseum.org/art/collection/search/337245",
+    "assets/images/pd_08_degas_bale_ritim.jpg": "https://www.metmuseum.org/art/collection/search/436155",
+    "assets/images/pd_08_daumier_vagon.jpg": "https://commons.wikimedia.org/wiki/File:Honor%C3%A9_Daumier_-_The_Third_Class_Carriage_-_Walters_371226.jpg",
+    "assets/images/pd_08_bazille_aile_bulusmasi.jpg": "https://commons.wikimedia.org/wiki/File:R%C3%A9union_de_famille_-_Fr%C3%A9d%C3%A9ric_Bazille_-_mus%C3%A9e_d%27Orsay_RF_2749.jpg",
+    "assets/images/pd_09_seurat_grande_jatte.jpg": "https://commons.wikimedia.org/wiki/File:Georges_Seurat_-_A_Sunday_on_La_Grande_Jatte_--_1884_-_Google_Art_Project.jpg",
+    "assets/images/pd_09_degas_ortusme.jpg": "https://commons.wikimedia.org/wiki/File:Edgar_Degas_-_R%C3%A9p%C3%A9tition_d%27un_ballet_sur_la_sc%C3%A8ne.jpg",
+    "assets/images/pd_09_caillebotte_paris.jpg": "https://commons.wikimedia.org/wiki/File:Gustave_Caillebotte_-_Paris_Street;_Rainy_Day_-_Google_Art_Project.jpg",
+    "assets/images/pd_09_lewis_ayasofya.jpg": "https://commons.wikimedia.org/wiki/File:Saint_Sophia_and_distant_view_of_Sultan_Achmet_(Mosques)_-_Lewis_John_F_-_1838.jpg",
+    "assets/images/pd_09_namik_ismail_harman.jpg": "https://commons.wikimedia.org/wiki/File:Nam%C4%B1k_%C4%B0smail_%E2%80%93_Manzara_Harman.jpg",
+    "assets/images/pd_09_breton_basakcilar.jpg": "https://commons.wikimedia.org/wiki/File:Jules_Breton_-_Calling_in_the_Gleaners_-_Google_Art_Project.jpg"
   },
 
   slides: [
@@ -139,9 +201,7 @@ window.COURSE_CONFIG = {
       video: "assets/video/intro.mp4",
       audio: null,
       duration: 9.28,
-      captions: [
-        { start: 0, end: 9.28, text: "12. Sınıf Görsel Sanatlar — Çok Figürlü Kompozisyon Çizimi" }
-      ],
+      captions: [],
       data: {
         videoSrc: "assets/video/intro.mp4",
         title: "Çok Figürlü Kompozisyon Çizimi"
@@ -155,18 +215,11 @@ window.COURSE_CONFIG = {
       menuTitle: "Öğrenecekleriniz",
       bannerTitle: "Öğrenecekleriniz",
       group: null,
+      hideNav: true,
       type: "objectives",
       audio: "assets/audio/scene_02.wav",
       duration: 29.37,
-      captions: [
-        { start: 0, end: 2.3, text: "Öğrenecekleriniz." },
-        { start: 2.3, end: 4.8, text: "Bu etkinliğin sonunda;" },
-        { start: 4.8, end: 9.2, text: "Çok figürlü kompozisyonun temel özelliklerini tanıyacaksınız." },
-        { start: 9.2, end: 14.5, text: "Çok figürlü kompozisyona uygun görsel anlatım araçlarını belirleyebileceksiniz." },
-        { start: 14.5, end: 19.9, text: "Gözlem ve görsel hafızanızdan yararlanarak eskizler hazırlayabileceksiniz." },
-        { start: 19.9, end: 27.1, text: "Eskizlerinizden yola çıkarak oluşturduğunuz taslağı çok figürlü sanatsal bir kompozisyona dönüştürebileceksiniz." },
-        { start: 27.1, end: 29.37, text: "Başlamak için tıklayınız." }
-      ],
+      captions: [],
       data: {
         lead: "Bu etkinliğin sonunda",
         ctaHighlightAt: 27.2,
@@ -195,11 +248,13 @@ window.COURSE_CONFIG = {
       audio: "assets/audio/scene_03.wav",
       duration: 44.43,
       captions: [
-        { start: 0, end: 2.0, text: "Hatırlatma." },
         { start: 2.0, end: 8.2, text: "Önceki yıllarda insan figürünün oranlarını, duruş ve hareketlerini gözlemleyerek çizdiniz." },
-        { start: 8.2, end: 16.8, text: "Gözlem becerileriniz zamanla geliştiği için figürlerin oranlarını, duruşlarını ve hareketlerini daha doğru yansıtmaya başladınız." },
-        { start: 16.8, end: 25.8, text: "Artık bu bilgi ve beceriler sayesinde figürleri bir araya getirerek anlamlı sahneler oluşturabilirsiniz." },
-        { start: 25.8, end: 34.0, text: "Tek bir figür bir kişiyi anlatabilir, birden fazla figürse bir olayı ya da hikâyeyi anlatmaya olanak sağlar." },
+        { start: 8.2, end: 12.2, text: "Gözlem becerileriniz zamanla geliştiği için figürlerin oranlarını," },
+        { start: 12.2, end: 16.8, text: "duruşlarını ve hareketlerini daha doğru yansıtmaya başladınız." },
+        { start: 16.8, end: 21.3, text: "Artık bu bilgi ve beceriler sayesinde figürleri bir araya getirerek" },
+        { start: 21.3, end: 25.8, text: "anlamlı sahneler oluşturabilirsiniz." },
+        { start: 25.8, end: 29.5, text: "Tek bir figür bir kişiyi anlatabilir," },
+        { start: 29.5, end: 34.0, text: "birden fazla figürse bir olayı ya da hikâyeyi anlatmaya olanak sağlar." },
         { start: 34.0, end: 40.5, text: "Bu nedenle edindiğiniz bilgi ve beceriler, çok figürlü kompozisyon çalışmalarının temelini oluşturur." },
         { start: 40.5, end: 44.43, text: "İlerlemek için ileri butonuna tıklayınız." }
       ],
@@ -210,48 +265,44 @@ window.COURSE_CONFIG = {
             startTime: 0,
             mode: "slide-sequence",
             images: [
-              { revealAt: 0.4, src: "assets/images/s03_02_panel_1.jpg", caption: "Temel Figür Şeması", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." },
-              { revealAt: 2.6, src: "assets/images/s03_02_panel_2.jpg", caption: "Oran ve Duruş Çalışması", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." },
-              { revealAt: 4.8, src: "assets/images/s03_02_panel_3.jpg", caption: "Hareket ve Ayrıntı Etüdü", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." }
+              { revealAt: 0.4, src: "assets/images/s03_02_panel_1.jpg", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." },
+              { revealAt: 2.6, src: "assets/images/s03_02_panel_2.jpg", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." },
+              { revealAt: 4.8, src: "assets/images/s03_02_panel_3.jpg", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." }
             ]
           },
           {
             id: "st_gozlem",
             startTime: 8.2,
             images: [
-              { src: "assets/images/s03_03_gozlem.jpg", caption: "Hareket ve Gözlem Etütleri", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." }
+              { src: "assets/images/s03_03_gozlem.jpg", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." },
+              { src: "assets/images/s03_04_sahne.jpg", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." }
             ]
           },
           {
             id: "st_sahneler",
             startTime: 16.8,
             images: [
-              { src: "assets/images/s03_04_sahne.jpg", caption: "Çok Figürlü Sahne Kurgusu", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." },
-              { src: "assets/images/s03_04_a.jpg", caption: "Etkileşim Hâlindeki Figürler", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." },
-              { src: "assets/images/s03_04_b.jpg", caption: "Mekân İçinde Figür İlişkisi", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." }
+              { src: "assets/images/s03_04_c.jpg", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." },
+              { src: "assets/images/s03_04_a.jpg", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." },
+              { src: "assets/images/s03_04_b.jpg", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." }
             ]
           },
           {
-            id: "st_karsilastir",
+            id: "st_karsilastir_1",
             startTime: 25.8,
-            mode: "swap-groups",
-            swapStyle: "slide",
-            swapAt: 29.0,
-            firstImages: [
-              { src: "assets/images/s03_05_vangogh_ekici.jpg", badge: "Tek Figür • Bir Kişi", caption: "Vincent van Gogh — Darı Ekici (1881)", credit: "Vincent van Gogh, Darı Ekici, 1881, Van Gogh Müzesi, Amsterdam (Kamu Malı)" },
-              { src: "assets/images/s03_05_madam_x.jpg", badge: "Tek Figür • Bir Kişi", caption: "Halil Paşa — Madam X (1889)", credit: "Halil Paşa, Madam X, 1889, Sakıp Sabancı Müzesi, İstanbul (Kamu Malı)" }
-            ],
-            secondImages: [
-              { src: "assets/images/s03_05_gezintide_kadinlar.jpg", badge: "Birden Fazla Figür • Olay / Hikâye", caption: "Osman Hamdi Bey — Gezintide Kadınlar (1887)", credit: "Osman Hamdi Bey, Gezintide Kadınlar, 1887, YKB Koleksiyonu, İstanbul (Kamu Malı)" },
-              { src: "assets/images/s03_05_railway.jpg", badge: "Birden Fazla Figür • Olay / Hikâye", caption: "Édouard Manet — Demiryolu (1873)", credit: "Édouard Manet, Demiryolu (Gare Saint-Lazare), 1873, Ulusal Sanat Galerisi, ABD (Kamu Malı)" }
+            mode: "slide-sequence",
+            images: [
+              { revealAt: 25.8, src: "assets/images/s03_05_vangogh_ekici.jpg", caption: "Vincent van Gogh, *Darı Ekici*, 1881, Van Gogh Müzesi, Amsterdam, Hollanda", credit: "Vincent van Gogh, Darı Ekici, 1881, Van Gogh Müzesi, Amsterdam, Hollanda" },
+              { revealAt: 29.5, src: "assets/images/s03_05_patates_yiyenler.jpg", caption: "Vincent van Gogh, *Patates Yiyenler*, 1885, Ulusal Sanat Galerisi, ABD", credit: "Vincent van Gogh, Patates Yiyenler, 1885, Ulusal Sanat Galerisi, ABD" }
             ]
           },
           {
-            id: "st_temel",
+            id: "st_karsilastir_2",
             startTime: 34.0,
+            mode: "slide-sequence",
             images: [
-              { src: "assets/images/s03_04_c.jpg", caption: "Gözlemden Kompozisyona Geçiş", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." },
-              { src: "assets/images/s03_05_gezintide_kadinlar.jpg", caption: "Osman Hamdi Bey — Gezintide Kadınlar (1887)", credit: "Osman Hamdi Bey, Gezintide Kadınlar, 1887, YKB Koleksiyonu, İstanbul (Kamu Malı)" }
+              { revealAt: 34.0, src: "assets/images/s03_05_madam_x.jpg", caption: "Halil Paşa, *Madam X*, 1889, Sakıp Sabancı Müzesi, İstanbul", credit: "Halil Paşa, Madam X, 1889, Sakıp Sabancı Müzesi, İstanbul" },
+              { revealAt: 34.6, src: "assets/images/s03_05_gezintide_kadinlar.jpg", caption: "Osman Hamdi Bey, *Gezintide Kadınlar*, 1887, YKB Koleksiyonu, İstanbul", credit: "Osman Hamdi Bey, Gezintide Kadınlar, 1887, YKB Koleksiyonu, İstanbul" }
             ]
           }
         ]
@@ -271,7 +322,6 @@ window.COURSE_CONFIG = {
       audio: "assets/audio/scene_04.wav",
       duration: 7.5,
       captions: [
-        { start: 0, end: 2.2, text: "Ön Değerlendirme." },
         { start: 2.2, end: 7.5, text: "Ekrandaki soruları inceleyerek doğru seçenekleri işaretleyiniz." }
       ],
       data: {
@@ -280,8 +330,8 @@ window.COURSE_CONFIG = {
             id: "q1",
             image: {
               src: "assets/images/pd_04_renoir_moulin.jpg",
-              caption: "Pierre-Auguste Renoir, Moulin de la Galette’te Dans, 1876",
-              credit: "Pierre-Auguste Renoir, Moulin de la Galette’te Dans, 1876, Musée d’Orsay, Fransa (Wikimedia Commons — Kamu Malı)"
+              caption: "Pierre-Auguste Renoir, *Moulin de la Galette’te Dans*, 1876, Musée d’Orsay, Fransa",
+              credit: "Pierre-Auguste Renoir, Moulin de la Galette’te Dans, 1876, Musée d’Orsay, Fransa"
             },
             prompt: "Çok figürlü bir kompozisyonda arka plandaki figürler için aşağıdakilerden hangisi doğrudur?",
             options: [
@@ -298,8 +348,8 @@ window.COURSE_CONFIG = {
             id: "q2",
             image: {
               src: "assets/images/pd_04_millet_basak.jpg",
-              caption: "Jean-François Millet, Başak Toplayanlar, y. 1855–1856",
-              credit: "Jean-François Millet, Başak Toplayanlar, y. 1855–1856, Metropolitan Sanat Müzesi, ABD (Met Open Access — CC0)"
+              caption: "Jean-François Millet, *Başak Toplayanlar*, y. 1855–1856, Metropolitan Sanat Müzesi, ABD",
+              credit: "Jean-François Millet, Başak Toplayanlar, y. 1855–1856, Metropolitan Sanat Müzesi, ABD"
             },
             prompt: "Çok figürlü bir kompozisyonda figürler arasında kalan boşluklar için aşağıdakilerden hangisi doğrudur?",
             options: [
@@ -327,42 +377,56 @@ window.COURSE_CONFIG = {
       audio: "assets/audio/scene_05.wav",
       duration: 42.47,
       captions: [
-        { start: 0, end: 2.0, text: "Bağlantı Kurma." },
-        { start: 2.0, end: 20.5, text: "Günlük yaşamda park, okul bahçesi, pazar yeri, konser veya toplu taşıma gibi kalabalık ortamlarda birçok figür aynı anda yer alır. Bu ortamlarda figürlerin duruşları, hareketleri, yönleri ve birbirleriyle kurdukları ilişkiler doğal bir görsel düzen oluşturur." },
-        { start: 20.5, end: 33.5, text: "Sanatçılar, bu sahneleri doğrudan gözlemleyebilir ya da fotoğraflar aracılığıyla inceleyebilir. Edindikleri gözlemlerden ve görsel hafızalarından yararlanarak kompozisyon fikirleri geliştirebilir." },
-        { start: 33.5, end: 42.47, text: "Ekranda yer alan görselleri inceleyiniz. Verilen sorular üzerinde düşünerek görüşlerinizi arkadaşlarınızla paylaşınız." }
+        { start: 2.0, end: 5.0, text: "Günlük yaşamda park, okul bahçesi, pazar yeri," },
+        { start: 5.0, end: 8.0, text: "konser veya toplu taşıma gibi kalabalık ortamlarda" },
+        { start: 8.0, end: 12.2, text: "birçok figür aynı anda yer alır." },
+        { start: 12.2, end: 16.5, text: "Bu ortamlarda figürlerin duruşları, hareketleri, yönleri" },
+        { start: 16.5, end: 18.5, text: "ve birbirleriyle kurdukları ilişkiler" },
+        { start: 18.5, end: 20.5, text: "doğal bir görsel düzen oluşturur." },
+        { start: 20.5, end: 23.6, text: "Sanatçılar, bu sahneleri doğrudan gözlemleyebilir" },
+        { start: 23.6, end: 26.8, text: "ya da fotoğraflar aracılığıyla inceleyebilir." },
+        { start: 26.8, end: 30.1, text: "Edindikleri gözlemlerden ve görsel hafızalarından yararlanarak" },
+        { start: 30.1, end: 33.5, text: "kompozisyon fikirleri geliştirebilir." },
+        { start: 33.5, end: 37.2, text: "Ekranda yer alan görselleri inceleyiniz." },
+        { start: 37.2, end: 39.8, text: "Verilen sorular üzerinde düşünerek" },
+        { start: 39.8, end: 42.47, text: "görüşlerinizi arkadaşlarınızla paylaşınız." }
       ],
       data: {
         observationAt: 20.5,
-        observationExitAt: 24.8,
+        observationExitAt: 25.0,
         questionsAt: 33.8,
         dailyScenes: [
-          { revealAt: 2.4, src: "assets/images/s11_03_park.jpg", label: "Park", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." },
-          { revealAt: 4.0, src: "assets/images/s11_03_okul.jpg", label: "Okul Bahçesi", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." },
-          { revealAt: 5.2, src: "assets/images/s11_03_pazar.jpg", label: "Pazar Yeri", objectPosition: "15% 50%", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." },
-          { revealAt: 7.0, src: "assets/images/s11_03_durak.jpg", label: "Toplu Taşıma Durağı", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." }
+          { revealAt: 2.4, src: "assets/images/s05_photo_park.jpg", cutoutSrc: "assets/images/s05_photo_park_cutout.png", reliefOrigin: "58% 68%", objectPosition: "50% 55%", credit: "Çocuk parkı fotoğrafı" },
+          { revealAt: 4.0, src: "assets/images/s05_photo_okul.jpg", cutoutSrc: "assets/images/s05_photo_okul_cutout.png", reliefOrigin: "54% 52%", objectPosition: "52% 55%" },
+          { revealAt: 5.2, src: "assets/images/s05_photo_pazar.jpg", cutoutSrc: "assets/images/s05_photo_pazar_cutout.png", reliefOrigin: "56% 76%", objectPosition: "50% 55%", credit: "İğdir köyü pazar yeri fotoğrafı" },
+          { revealAt: 7.0, src: "assets/images/s05_photo_durak.jpg", cutoutSrc: "assets/images/s05_photo_durak_cutout.png", reliefOrigin: "48% 66%", objectPosition: "40% 55%", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." }
         ],
         dailyDetailCues: [
-          { start: 13.15, end: 14.7, src: "assets/images/s05_det_durus.png", label: "Duruşlar", leftPct: 86.5 },
-          { start: 14.7, end: 15.8, src: "assets/images/s05_det_hareket.png", label: "Hareketler", leftPct: 37.5 },
-          { start: 15.8, end: 16.85, src: "assets/images/s05_det_yon.png", label: "Yönler", leftPct: 14 },
-          { start: 16.85, end: 19.2, src: "assets/images/s05_det_iliski.png", label: "Figür İlişkileri", leftPct: 62.5 }
+          { start: 13.15, end: 14.7, cardIdx: 3 },
+          { start: 14.7, end: 15.8, cardIdx: 1 },
+          { start: 15.8, end: 16.85, cardIdx: 0 },
+          { start: 16.85, end: 19.2, cardIdx: 2 }
         ],
-        observationArt: {
-          src: "assets/images/pd_05_jacque_ufakliklar.jpg",
-          label: "Charles Émile Jacque — Ufaklıklar! (1864)",
-          credit: "Charles Émile Jacque, Ufaklıklar!, 1864, Metropolitan Sanat Müzesi, ABD (Met Open Access — CC0)",
-          desc: "Sanatçılar bu sahneleri doğrudan gözlemleyebilir ya da fotoğraflar aracılığıyla inceleyebilir. Edindikleri gözlemlerden ve görsel hafızalarından yararlanarak kompozisyon fikirleri geliştirebilir."
-        },
+        observationPair: [
+          {
+            src: "assets/images/s05_photo_ufakliklar_ref.jpg",
+            credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir."
+          },
+          {
+            src: "assets/images/pd_05_jacque_ufakliklar.jpg",
+            label: "Charles Émile Jacque, *Ufaklıklar!*, 1864, Metropolitan Sanat Müzesi, ABD",
+            credit: "Charles Émile Jacque, Ufaklıklar!, 1864, Metropolitan Sanat Müzesi, ABD"
+          }
+        ],
         obsRowImages: [
-          { revealAt: 25.4, src: "assets/images/s05_eksik_1_pazar.jpg", label: "Pazar Yeri", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." },
-          { revealAt: 26.6, src: "assets/images/s05_eksik_2_konser.jpg", label: "Konser", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." },
-          { revealAt: 27.8, src: "assets/images/s05_eksik_3_durak.jpg", label: "Toplu Taşıma Durağı", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." },
-          { revealAt: 29.0, src: "assets/images/s05_eksik_4_kafe.jpg", label: "Kafe ve Havalimanı Sırası", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." }
+          { revealAt: 25.4, src: "assets/images/s05_eksik_1_pazar.jpg", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." },
+          { revealAt: 26.6, src: "assets/images/s05_eksik_2_konser.jpg", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." },
+          { revealAt: 27.8, src: "assets/images/s05_eksik_3_durak.jpg", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." },
+          { revealAt: 29.0, src: "assets/images/s05_eksik_4_kafe.jpg", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." }
         ],
         reviewImages: [
-          { src: "assets/images/s05_eksik_5_zeybek.jpg", label: "Halk Oyunları — Ön, Orta ve Arka Plan", credit: "Halk oyunları sahnesi — Derinlik ve figür gruplaması incelemesi" },
-          { src: "assets/images/s05_eksik_6_karpuz.jpg", label: "Renk Kontrastı ve Figür Vurgusu", credit: "Kaynak: Türkiye Kültür Portalı" }
+          { src: "assets/images/s05_eksik_5_zeybek.jpg" },
+          { src: "assets/images/s05_eksik_6_karpuz.jpg" }
         ],
         questions: [
           {
@@ -392,20 +456,30 @@ window.COURSE_CONFIG = {
       audio: "assets/audio/scene_06.wav",
       duration: 51.4,
       captions: [
-        { start: 0, end: 5.0, text: "Öğrenme Akışı 1. Çok Figürlü Kompozisyon." },
-        { start: 5.0, end: 16.5, text: "Çok figürlü kompozisyon; birden fazla figürün belirli bir konu, olay ya da düşünceyi anlatmak amacıyla aynı yüzey üzerinde anlamlı ve düzenli biçimde bir araya getirilmesidir." },
-        { start: 16.5, end: 27.5, text: "Bu tür kompozisyonlarda figürlerin yalnızca doğru çizilmesi yeterli değildir. Figürlerin birbirleriyle ve bulundukları mekânla kurdukları ilişki de anlatımı güçlendirir." },
-        { start: 27.5, end: 43.5, text: "Figürlerin duruşları, hareketleri, yönleri ve yüzey üzerindeki yerleşimleri bir bütün olarak değerlendirildiğinde görsel bütünlük sağlanır. Başarılı bir kompozisyon, izleyicinin dikkatini anlatılmak istenen düşünceye yönlendirir." },
-        { start: 43.5, end: 51.4, text: "Bu bütünlüğü ve anlatım etkisini oluşturmak için çeşitli görsel anlatım yöntemlerinden ve çizim araçlarından yararlanılır." }
+        { start: 5.0, end: 7.9, text: "Çok figürlü kompozisyon; birden fazla figürün" },
+        { start: 7.9, end: 10.8, text: "belirli bir konu, olay ya da düşünceyi anlatmak amacıyla" },
+        { start: 10.8, end: 13.6, text: "aynı yüzey üzerinde anlamlı ve düzenli biçimde" },
+        { start: 13.6, end: 16.5, text: "bir araya getirilmesidir." },
+        { start: 16.5, end: 19.1, text: "Bu tür kompozisyonlarda figürlerin" },
+        { start: 19.1, end: 21.8, text: "yalnızca doğru çizilmesi yeterli değildir." },
+        { start: 21.8, end: 24.7, text: "Figürlerin birbirleriyle ve bulundukları mekânla" },
+        { start: 24.7, end: 27.5, text: "kurdukları ilişki de anlatımı güçlendirir." },
+        { start: 27.5, end: 31.2, text: "Figürlerin duruşları, hareketleri, yönleri" },
+        { start: 31.2, end: 35.5, text: "ve yüzey üzerindeki yerleşimleri görsel bütünlük sağlar." },
+        { start: 35.5, end: 39.5, text: "Başarılı bir kompozisyon, izleyicinin dikkatini" },
+        { start: 39.5, end: 43.5, text: "anlatılmak istenen düşünceye yönlendirir." },
+        { start: 43.5, end: 47.4, text: "Bu bütünlüğü ve etkiyi oluşturmak için çeşitli" },
+        { start: 47.4, end: 51.4, text: "görsel anlatım yöntem ve araçlarından yararlanılır." }
       ],
       data: {
         artworks: [
           {
             startTime: 0,
             src: "assets/images/pd_06_bruegel_koy_dugunu.jpg",
+            caption: "Pieter Bruegel the Elder, *Köy Düğünü*, yak. 1567, Kunsthistorisches Museum, Avusturya",
             title: "Köy Düğünü (yak. 1567)",
             artist: "Pieter Bruegel the Elder",
-            credit: "Pieter Bruegel the Elder, Köy Düğünü, yak. 1567, Kunsthistorisches Museum, Avusturya (Wikimedia Commons — Kamu Malı)",
+            credit: "Pieter Bruegel the Elder, Köy Düğünü, yak. 1567, Kunsthistorisches Museum, Avusturya",
             timedHighlights: [
               {
                 start: 5.0,
@@ -432,12 +506,13 @@ window.COURSE_CONFIG = {
           {
             startTime: 16.5,
             src: "assets/images/pd_06_homer_kirbac.jpg",
+            caption: "Winslow Homer, *Kırbaç Şaklatma*, 1872, Metropolitan Sanat Müzesi, ABD",
             title: "Kırbaç Şaklatma (1872)",
             artist: "Winslow Homer",
-            credit: "Winslow Homer, Kırbaç Şaklatma, 1872, Metropolitan Sanat Müzesi, ABD (Wikimedia Commons — Kamu Malı)",
+            credit: "Winslow Homer, Kırbaç Şaklatma, 1872, Metropolitan Sanat Müzesi, ABD",
             timedHighlights: [
               {
-                start: 16.8,
+                start: 18.1,
                 end: 22.5,
                 dim: true,
                 shapes: [
@@ -452,21 +527,20 @@ window.COURSE_CONFIG = {
           },
           {
             startTime: 22.5,
-            src: "assets/images/pd_06_boilly_atolye.jpg",
-            title: "Atölyede Üç Genç Sanatçı (1820)",
-            artist: "Louis-Léopold Boilly",
-            credit: "Louis-Léopold Boilly, Atölyede Üç Genç Sanatçı, 1820, J. Paul Getty Müzesi, ABD (Kamu Malı)",
+            src: "assets/images/pd_06_calli_zeybekler.jpg",
+            caption: "İbrahim Çallı, *Zeybekler Kurtuluş Savaşında*, 1923, Ankara Resim ve Heykel Müzesi, Ankara",
+            title: "Zeybekler Kurtuluş Savaşında (1923)",
+            artist: "İbrahim Çallı",
             timedHighlights: [
               {
-                start: 22.8,
+                start: 24.1,
                 end: 28.0,
                 dim: true,
                 shapes: [
-                  { kind: "ellipse", cx: 23, cy: 71, rx: 15, ry: 25 },
-                  { kind: "ellipse", cx: 38, cy: 38, rx: 10, ry: 18 },
-                  { kind: "ellipse", cx: 52, cy: 56, rx: 13, ry: 34 },
-                  { kind: "arrow", x1: 28, y1: 56, x2: 72, y2: 48 },
-                  { kind: "arrow", x1: 56, y1: 30, x2: 74, y2: 43 }
+                  { kind: "ellipse", cx: 21, cy: 62, rx: 20, ry: 32 },
+                  { kind: "ellipse", cx: 59, cy: 53, rx: 17, ry: 22 },
+                  { kind: "ellipse", cx: 87, cy: 61, rx: 12, ry: 34 },
+                  { kind: "arrow", x1: 78, y1: 37, x2: 42, y2: 49 }
                 ]
               }
             ]
@@ -474,12 +548,13 @@ window.COURSE_CONFIG = {
           {
             startTime: 28.0,
             src: "assets/images/pd_06_boilly_turk_bahcesi.jpg",
+            caption: "Louis-Léopold Boilly, *Türk Bahçesine Giriş*, 1812, J. Paul Getty Müzesi, ABD",
             title: "Türk Bahçesine Giriş (1812)",
             artist: "Louis-Léopold Boilly",
-            credit: "Louis-Léopold Boilly, Türk Bahçesine Giriş, 1812, J. Paul Getty Müzesi, ABD (Kamu Malı)",
+            credit: "Louis-Léopold Boilly, Türk Bahçesine Giriş, 1812, J. Paul Getty Müzesi, ABD",
             timedHighlights: [
               {
-                start: 28.4,
+                start: 29.6,
                 end: 36.5,
                 dim: true,
                 shapes: [
@@ -495,12 +570,13 @@ window.COURSE_CONFIG = {
           {
             startTime: 36.5,
             src: "assets/images/pd_06_kauffmann_aeneis.jpg",
+            caption: "Angelica Kauffmann, *Augustus ve Octavia’ya Aeneis Destanı’nı Okurken*, 1788, Devlet Ermitaj Müzesi, Sankt-Peterburg, Rusya",
             title: "Augustus ve Octavia’ya Aeneis Destanı’nı Okurken (1788)",
             artist: "Angelica Kauffmann",
-            credit: "Angelica Kauffmann, Augustus ve Octavia’ya Aeneis Destanı’nı Okurken, 1788, Devlet Ermitaj Müzesi (Wikimedia Commons — Kamu Malı)",
+            credit: "Angelica Kauffmann, Augustus ve Octavia’ya Aeneis Destanı’nı Okurken, 1788, Devlet Ermitaj Müzesi, Sankt-Peterburg, Rusya",
             timedHighlights: [
               {
-                start: 36.8,
+                start: 38.1,
                 end: 44.0,
                 dim: true,
                 shapes: [
@@ -536,57 +612,172 @@ window.COURSE_CONFIG = {
       audio: "assets/audio/scene_07.wav",
       duration: 85.6,
       captions: [
-        { start: 0, end: 3.5, text: "Görsel Anlatım Yöntemleri ve Araçları." },
-        { start: 3.5, end: 10.2, text: "Çok figürlü kompozisyonlarda anlatım biçimine göre çizgisel ve tonal yöntemlerden yararlanılabilir." },
+        { start: 3.5, end: 6.8, text: "Çok figürlü kompozisyonlarda anlatım biçimine göre" },
+        { start: 6.8, end: 10.2, text: "çizgisel ve tonal yöntemlerden yararlanılabilir." },
         { start: 10.2, end: 14.8, text: "Bu yöntemleri uygulamak için farklı çizim araçları kullanılabilir." },
-        { start: 14.8, end: 23.5, text: "Çizgisel anlatımda biçimler çizgilerle oluşturulur. Figürlerin dış hatları yani konturları ve iç yapıları çizgiyle belirtilir." },
-        { start: 23.5, end: 36.2, text: "İnce ve yumuşak çizgiler ışık ve uzaklık; kalın ve koyu çizgiler gölge ve yakınlık etkisi verir. Giderek sıklaşan ya da seyrekleşen çizgiler yani taramalar yüzeye hacim kazandırır." },
-        { start: 36.2, end: 53.5, text: "Tonal anlatımdaysa biçimler, çizgiden çok açık-koyu ton değerleriyle oluşturulur. Işığın geldiği yön belirlenir. Işık alan yüzeyler açık, gölgede kalan yüzeyler koyu tonlarla gösterilir ve tonlar arasında yumuşak geçişler yapılarak figürlere hacim kazandırılır." },
+        { start: 14.8, end: 18.8, text: "Çizgisel anlatımda biçimler çizgilerle oluşturulur." },
+        { start: 18.8, end: 23.5, text: "Figürlerin dış hatları yani konturları ve iç yapıları çizgiyle belirtilir." },
+        { start: 23.5, end: 26.6, text: "İnce ve yumuşak çizgiler ışık ve uzaklık;" },
+        { start: 26.6, end: 29.8, text: "kalın ve koyu çizgiler gölge ve yakınlık etkisi verir." },
+        { start: 29.8, end: 33.0, text: "Giderek sıklaşan ya da seyrekleşen çizgiler" },
+        { start: 33.0, end: 36.2, text: "yani taramalar yüzeye hacim kazandırır." },
+        { start: 36.2, end: 39.1, text: "Tonal anlatımdaysa biçimler, çizgiden çok" },
+        { start: 39.1, end: 42.0, text: "açık-koyu ton değerleriyle oluşturulur." },
+        { start: 42.0, end: 44.8, text: "Işığın geldiği yön belirlenir; ışık alan yüzeyler açık," },
+        { start: 44.8, end: 47.6, text: "gölgede kalan yüzeyler koyu tonlarla gösterilir." },
+        { start: 47.6, end: 53.5, text: "Tonlar arasında yumuşak geçişler yapılarak figürlere hacim kazandırılır." },
         { start: 53.5, end: 60.0, text: "Her iki anlatımda da dereceli kurşun kalemler, füzen ve sangin kullanılabilir." },
-        { start: 60.0, end: 67.8, text: "2B, 3B, 4B gibi dereceli kurşun kalemlerde B değeri arttıkça daha koyu tonlar elde edilir." },
-        { start: 67.8, end: 73.8, text: "Füzen, açık-koyu ara tonlarla ışıklı ve gölgeli alanların hızlıca belirtilmesine yardımcı olur." },
-        { start: 73.8, end: 85.6, text: "Sanginse kurşun kalem gibi kullanılan kiremit renginde bir çizim aracıdır. Hangi anlatımın ve aracın seçileceği, anlatılmak istenen etkiye ve çalışmanın amacına göre değişir." }
+        { start: 60.0, end: 63.9, text: "2B, 3B, 4B gibi dereceli kurşun kalemlerde" },
+        { start: 63.9, end: 67.8, text: "B değeri arttıkça daha koyu tonlar elde edilir." },
+        { start: 67.8, end: 70.8, text: "Füzen, açık-koyu ara tonlarla ışıklı ve gölgeli alanların" },
+        { start: 70.8, end: 73.8, text: "hızlıca belirtilmesine yardımcı olur." },
+        { start: 73.8, end: 79.4, text: "Sanginse kurşun kalem gibi kullanılan kiremit renginde bir çizim aracıdır." },
+        { start: 79.4, end: 82.5, text: "Hangi anlatımın ve aracın seçileceği," },
+        { start: 82.5, end: 85.6, text: "anlatılmak istenen etkiye ve çalışmanın amacına göre değişir." }
       ],
       data: {
         stages: [
           {
             id: "s07_giris",
             startTime: 0,
-            mode: "swap-groups",
-            swapAt: 10.0,
-            firstImages: [
-              { src: "assets/images/pd_07_degas_cassatt_on.jpg", badge: "Çizgisel Anlatım", pulseStart: 7.0, pulseEnd: 8.4, caption: "Edgar Degas — Mary Cassatt İçin Etüt (yak. 1879)", credit: "Edgar Degas, Louvre'daki Mary Cassatt İçin Etüt – Ön Yüz, yak. 1879, Ulusal Sanat Galerisi, ABD (Kamu Malı)" },
-              { src: "assets/images/pd_07_rembrandt_yoksullar.jpg", badge: "Tonal Anlatım", pulseStart: 8.4, pulseEnd: 9.9, caption: "Rembrandt — Kapıda Sadaka Alan Yoksullar (1648)", credit: "Rembrandt van Rijn, Kapıda Sadaka Alan Yoksullar, 1648, National Gallery of Art, ABD (NGA Open Access — CC0)" }
-            ],
-            secondImages: [
-              { src: "assets/images/s07_araclar.jpg", caption: "Dereceli Kurşun Kalemler, Füzen ve Sangin", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." }
+            images: [
+              { src: "assets/images/pd_07_degas_cassatt_arka.jpg", pulseStart: 7.0, pulseEnd: 8.4, caption: "Edgar Degas, *“Louvre’daki Mary Cassatt” İçin Etüt – Arka Yüz*, yak. 1879, Ulusal Sanat Galerisi, ABD", credit: "Edgar Degas, “Louvre’daki Mary Cassatt” İçin Etüt – Arka Yüz, yak. 1879, Ulusal Sanat Galerisi, ABD" },
+              { src: "assets/images/pd_07_rembrandt_yoksullar.jpg", pulseStart: 8.4, pulseEnd: 9.9, caption: "Rembrandt van Rijn, *Kapıda Sadaka Alan Yoksullar*, 1648, National Gallery of Art, ABD", credit: "Rembrandt van Rijn, Kapıda Sadaka Alan Yoksullar, 1648, National Gallery of Art, ABD" }
             ]
           },
           {
             id: "s07_cizgisel_1",
             startTime: 14.8,
-            subtitle: "Çizgisel Anlatım",
             images: [
-              { src: "assets/images/pd_07_michelangelo_uc_figur.jpg", badge: "Kontur ve İç Yapı", caption: "Michelangelo Buonarroti — Elleri Birleştirilmiş Üç Dökümlü Figür (1496–1503)", credit: "Michelangelo Buonarroti, Elleri Birleştirilmiş Üç Dökümlü Figür (A 022 recto), 1496–1503, Teylers Müzesi, Haarlem, Hollanda (Wikimedia Commons — Kamu Malı)" },
-              { src: "assets/images/pd_07_degas_cassatt_on.jpg", badge: "Çizgiyle Biçimlendirme", caption: "Edgar Degas — Louvre’daki Mary Cassatt İçin Etüt – Ön Yüz (yak. 1879)", credit: "Edgar Degas, Louvre'daki Mary Cassatt İçin Etüt – Ön Yüz, yak. 1879, Ulusal Sanat Galerisi, ABD (Kamu Malı)" }
+              {
+                src: "assets/images/pd_07_michelangelo_uc_figur.jpg",
+                caption: "Michelangelo Buonarroti, *Elleri Birleştirilmiş Üç Dökümlü Figür*, 1496–1503, Teylers Müzesi, Hollanda",
+                credit: "Michelangelo Buonarroti, Elleri Birleştirilmiş Üç Dökümlü Figür (A 022 recto), 1496–1503, Teylers Müzesi, Haarlem, Hollanda",
+                overlay: {
+                  type: "cutout-sequence",
+                  stages: [
+                    {
+                      start: 15.0,
+                      end: 18.4,
+                      mode: "hand-hatch",
+                      cutoutSrc: "assets/images/pd_07_mich_sag_tarama.png",
+                      strokes: [
+                        /* 1) Sağ figür omuz & göğüs çapraz taramaları */
+                        [74.5, 16.0, 71.2, 21.0, 0.35],
+                        [76.5, 15.5, 72.8, 21.5, 0.4],
+                        [78.5, 15.2, 74.2, 22.2, 0.35],
+                        [80.8, 15.8, 76.0, 23.2, 0.4],
+                        [82.8, 16.8, 77.8, 24.5, 0.35],
+                        [85.0, 17.8, 79.8, 25.5, 0.4],
+                        [87.2, 19.0, 81.8, 26.5, 0.35],
+                        /* 2) Kol & manşet kısa dikey-eğik taramalar */
+                        [69.5, 28.0, 68.2, 30.8, 0.15],
+                        [71.6, 27.8, 70.3, 30.6, 0.15],
+                        [73.8, 27.4, 72.4, 30.2, 0.15],
+                        [76.0, 27.0, 74.6, 29.8, 0.15],
+                        [78.2, 26.6, 76.8, 29.4, 0.15],
+                        [80.4, 26.2, 79.0, 29.0, 0.15],
+                        /* 3) Sağ pelerin uzun eğik döküm taramaları */
+                        [88.5, 28.0, 78.5, 39.2, 0.65],
+                        [90.2, 29.8, 79.6, 42.2, 0.7],
+                        [91.4, 31.8, 80.5, 45.2, 0.75],
+                        [90.4, 35.0, 79.6, 49.0, 0.7],
+                        [89.4, 38.4, 79.0, 53.0, 0.7],
+                        [88.4, 41.8, 78.4, 56.8, 0.65],
+                        [87.4, 45.4, 78.0, 60.2, 0.65],
+                        [86.2, 49.0, 77.6, 63.2, 0.6],
+                        [85.0, 52.8, 77.8, 65.8, 0.55],
+                        [83.8, 56.4, 78.6, 67.8, 0.5],
+                        [82.6, 60.0, 79.6, 69.2, 0.45],
+                        /* 4) Sol kalça & orta gölge çapraz taramaları */
+                        [62.6, 39.2, 65.8, 46.4, -0.35],
+                        [64.4, 39.8, 67.6, 47.8, -0.35],
+                        [66.2, 40.8, 69.4, 49.2, -0.4],
+                        [68.0, 41.8, 71.2, 50.8, -0.35],
+                        [69.8, 43.0, 72.8, 52.2, -0.35],
+                        [63.2, 47.2, 67.2, 56.6, -0.4],
+                        [65.2, 48.6, 69.2, 58.6, -0.4],
+                        [67.2, 50.2, 71.2, 60.2, -0.4],
+                        [69.2, 51.8, 73.2, 61.8, -0.35],
+                        [65.4, 56.2, 69.2, 63.8, -0.35],
+                        [67.8, 57.8, 71.6, 64.8, -0.35],
+                        /* 5) Alt etek & zemin gölge taramaları */
+                        [75.5, 62.5, 70.4, 69.8, 0.4],
+                        [77.8, 63.6, 72.4, 71.2, 0.4],
+                        [80.0, 64.8, 74.6, 72.4, 0.4],
+                        [82.2, 66.2, 76.8, 73.8, 0.4],
+                        [76.5, 74.2, 68.5, 77.6, 0.25],
+                        [81.5, 73.6, 72.5, 77.8, 0.25],
+                        [86.5, 73.2, 76.5, 78.0, 0.25],
+                        [90.5, 72.8, 80.5, 78.2, 0.25],
+                        [94.0, 73.0, 84.5, 78.5, 0.25]
+                      ]
+                    },
+                    { start: 18.4, end: 20.9, mode: "ink", cutoutSrc: "assets/images/pd_07_mich_kontur.png" },
+                    { start: 20.9, end: 23.5, mode: "ink", cutoutSrc: "assets/images/pd_07_mich_tarama.png" }
+                  ]
+                }
+              }
             ]
           },
           {
             id: "s07_cizgisel_2",
             startTime: 23.5,
-            subtitle: "Çizgisel Anlatım",
             images: [
-              { src: "assets/images/pd_07_degas_cassatt_arka.jpg", badge: "İnce ve Kalın Çizgi Değerleri", caption: "Edgar Degas — Mary Cassatt İçin Etüt – Arka Yüz (yak. 1879)", credit: "Edgar Degas, Louvre'daki Mary Cassatt İçin Etüt – Arka Yüz, yak. 1879, Ulusal Sanat Galerisi, ABD (Kamu Malı)" },
-              { src: "assets/images/pd_07_michelangelo_uc_figur.jpg", badge: "Tarama ile Hacim", caption: "Michelangelo Buonarroti — Üç Dökümlü Figür (1496–1503)", credit: "Michelangelo Buonarroti, Elleri Birleştirilmiş Üç Dökümlü Figür (A 022 recto), 1496–1503, Teylers Müzesi, Haarlem, Hollanda (Wikimedia Commons — Kamu Malı)" }
+              {
+                src: "assets/images/pd_07_degas_cassatt_arka.jpg",
+                caption: "Edgar Degas, *“Louvre’daki Mary Cassatt” İçin Etüt – Arka Yüz*, yak. 1879, Ulusal Sanat Galerisi, ABD",
+                credit: "Edgar Degas, “Louvre’daki Mary Cassatt” İçin Etüt – Arka Yüz, yak. 1879, Ulusal Sanat Galerisi, ABD",
+                overlay: {
+                  type: "cutout-sequence",
+                  stages: [
+                    { start: 23.7, end: 26.7, mode: "ink", cutoutSrc: "assets/images/pd_07_degas_ince.png" },
+                    { start: 26.7, end: 30.2, mode: "ink", cutoutSrc: "assets/images/pd_07_degas_kalin.png" },
+                    { start: 30.2, end: 36.2, mode: "ink", cutoutSrc: "assets/images/pd_07_degas_tarama.png" }
+                  ]
+                }
+              }
             ]
           },
           {
             id: "s07_tonal",
             startTime: 36.2,
-            subtitle: "Tonal Anlatım",
             images: [
-              { src: "assets/images/pd_07_rembrandt_yoksullar.jpg", badge: "Açık–Koyu Ton Değerleri", caption: "Rembrandt van Rijn — Kapıda Sadaka Alan Yoksullar (1648)", credit: "Rembrandt van Rijn, Kapıda Sadaka Alan Yoksullar, 1648, National Gallery of Art, ABD (NGA Open Access — CC0)" },
-              { src: "assets/images/s11_04_yontem_yanyana.jpg", badge: "Çizgisel ve Tonal Karşılaştırması", caption: "Çizgisel ve Tonal Anlatım Farkı", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." }
+              {
+                src: "assets/images/pd_07_allers_sut_arabasi.jpg",
+                caption: "Christian Wilhelm Allers, *Berlin’de C. Bolle Mandırası’nın Süt Arabası*, 1889, “Spreeathener” adlı kitap, Almanya",
+                credit: "Christian Wilhelm Allers, Berlin’de C. Bolle Mandırası’nın Süt Arabası, 1889, “Spreeathener” adlı kitap, Almanya",
+                timedHighlights: [
+                  {
+                    start: 37.8,
+                    end: 42.2,
+                    dim: true,
+                    shapes: [
+                      { kind: "ellipse", cx: 59, cy: 25, rx: 27, ry: 15 },
+                      { kind: "ellipse", cx: 21, cy: 59, rx: 15, ry: 17 },
+                      { kind: "ellipse", cx: 79, cy: 71, rx: 16, ry: 23 }
+                    ]
+                  },
+                  {
+                    start: 42.2,
+                    end: 47.6,
+                    dim: true,
+                    shapes: [
+                      { kind: "arrow", x1: 16, y1: 15, x2: 51, y2: 43 },
+                      { kind: "ellipse", cx: 56, cy: 48, rx: 22, ry: 15 },
+                      { kind: "ellipse", cx: 64, cy: 78, rx: 14, ry: 18 }
+                    ]
+                  },
+                  {
+                    start: 47.6,
+                    end: 53.5,
+                    dim: true,
+                    shapes: [
+                      { kind: "ellipse", cx: 64, cy: 73, rx: 29, ry: 23 }
+                    ]
+                  }
+                ]
+              }
             ]
           },
           {
@@ -602,24 +793,18 @@ window.COURSE_CONFIG = {
                     start: 55.8,
                     end: 57.5,
                     dim: true,
-                    label: "Dereceli Kurşun Kalemler",
-                    labelPos: { x: 32, y: 12 },
                     shapes: [{ kind: "rect", x: 2, y: 2, w: 62, h: 94, rx: 5 }]
                   },
                   {
                     start: 57.5,
                     end: 58.45,
                     dim: true,
-                    label: "Füzen",
-                    labelPos: { x: 67, y: 12 },
                     shapes: [{ kind: "rect", x: 40, y: 8, w: 50, h: 78, rx: 5 }]
                   },
                   {
                     start: 58.45,
                     end: 60.0,
                     dim: true,
-                    label: "Sangin",
-                    labelPos: { x: 81, y: 31 },
                     shapes: [{ kind: "rect", x: 62, y: 36, w: 37, h: 61, rx: 5 }]
                   }
                 ]
@@ -631,7 +816,7 @@ window.COURSE_CONFIG = {
             startTime: 60.0,
             images: [
               { src: "assets/images/s07_arac_kursun.png", caption: "Dereceli Kurşun Kalemler (2B – 6B)", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." },
-              { src: "assets/images/pd_07_vangogh_yipranmis.jpg", badge: "Karakalem Örneği", caption: "Vincent van Gogh — Yıpranmış (1882)", credit: "Vincent van Gogh, Yıpranmış, 1882, Van Gogh Müzesi, Hollanda (Wikimedia Commons — Kamu Malı)" }
+              { src: "assets/images/pd_07_vangogh_yipranmis.jpg", caption: "Vincent van Gogh, *Yıpranmış*, 1882, Van Gogh Müzesi, Hollanda", credit: "Vincent van Gogh, Yıpranmış, 1882, Van Gogh Müzesi, Hollanda" }
             ]
           },
           {
@@ -639,7 +824,7 @@ window.COURSE_CONFIG = {
             startTime: 67.8,
             images: [
               { src: "assets/images/s07_arac_fuzen.png", caption: "Füzen (Kömür Kalem)", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." },
-              { src: "assets/images/pd_07_millet_odun.jpg", badge: "Füzen Örneği", caption: "Jean-François Millet — Odun Taşıyan Kadınlar (y. 1858)", credit: "Jean-François Millet, Odun Taşıyan Kadınlar, y. 1858, Metropolitan Sanat Müzesi, ABD (Met Open Access — CC0)" }
+              { src: "assets/images/pd_07_millet_odun.jpg", caption: "Jean-François Millet, *Odun Taşıyan Kadınlar*, y. 1858, Metropolitan Sanat Müzesi, ABD", credit: "Jean-François Millet, Odun Taşıyan Kadınlar, y. 1858, Metropolitan Sanat Müzesi, ABD" }
             ]
           },
           {
@@ -647,7 +832,7 @@ window.COURSE_CONFIG = {
             startTime: 73.8,
             images: [
               { src: "assets/images/s07_arac_sangin.png", caption: "Sangin (Kiremit Rengi)", credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir." },
-              { src: "assets/images/pd_07_sandby_sangin.jpg", badge: "Sangin Örneği", caption: "Paul Sandby — Biri Kırbaç Tutan İki Adam (y. 1754)", credit: "Paul Sandby, Biri Kırbaç Tutan İki Adam, y. 1754, Yale Britanya Sanatı Merkezi, ABD (Kamu Malı)" }
+              { src: "assets/images/pd_07_sandby_sangin.jpg", caption: "Paul Sandby, *Biri Kırbaç Tutan İki Adam*, y. 1754, Yale Britanya Sanatı Merkezi, ABD", credit: "Paul Sandby, Biri Kırbaç Tutan İki Adam, y. 1754, Yale Britanya Sanatı Merkezi, ABD" }
             ]
           }
         ]
@@ -665,88 +850,183 @@ window.COURSE_CONFIG = {
       audio: "assets/audio/scene_08.wav",
       duration: 84.9,
       captions: [
-        { start: 0, end: 8.4, text: "Kompozisyon İlkeleri. Çok figürlü kompozisyonlarda görsel düzeni oluşturan temel ilkeleri tanımak için başlıklara tıklayınız." },
-        { start: 8.4, end: 22.0, text: "Denge: Çok figürlü bir düzende denge önemli bir yer tutar. Denge, figürlerin ve boşlukların yüzeye dağılımının görsel olarak oturmuş görünmesidir. Simetrik ya da asimetrik biçimde kurulabilir." },
-        { start: 22.0, end: 36.2, text: "Odak Noktası: Çoğu kompozisyonda anlatmak istediğiniz ana figür ya da grup, diğerlerine göre daha büyük, daha önde ve daha net çizilerek vurgulanır. İzleyicinin bakışını ilk çeken bu yere odak noktası denir." },
-        { start: 36.2, end: 60.0, text: "Hareket: İyi kurulmuş bir kompozisyonda izleyicinin bakışı yüzey üzerinde belirli bir yol izler. Figürlerin duruşu, bakış yönü ve aralarındaki iletişim bu akışı yönlendirerek hareket duygusu kazandırır. Sanatçılar çoğu zaman figürleri üçgen, dairesel ya da çapraz gibi geometrik bir düzen içinde gruplayarak kompozisyonun kuruluşunu destekler." },
-        { start: 60.0, end: 70.0, text: "Ritim: Figürlerin ve aralarındaki boşlukların belirli bir düzen ve tekrarla yerleşmesi kompozisyona ritim duygusu kazandırır." },
-        { start: 70.0, end: 84.9, text: "Birlik: Tüm parçaların tek bir bütün olarak algılanmasıdır. Işık, gölge, oran ve yerleştirmenin birbiriyle uyumlu olması ayrı figürlerin birlik içinde görünmesine yardımcı olur." }
+        { start: 2.0, end: 5.0, text: "Çok figürlü kompozisyonlarda görsel düzeni oluşturan" },
+        { start: 5.0, end: 8.1, text: "temel ilkeleri tanımak için başlıklara tıklayınız." },
+        { start: 8.8, end: 13.0, text: "Denge: Çok figürlü bir düzende denge önemli bir yer tutar." },
+        { start: 13.0, end: 16.0, text: "Denge, figürlerin ve boşlukların yüzeye dağılımının" },
+        { start: 16.0, end: 18.8, text: "görsel olarak oturmuş görünmesidir." },
+        { start: 18.8, end: 22.0, text: "Simetrik ya da asimetrik biçimde kurulabilir." },
+        { start: 22.7, end: 27.6, text: "Odak (Vurgu) Noktası: Çoğu kompozisyonda anlatmak istediğiniz" },
+        { start: 27.6, end: 32.5, text: "ana figür ya da grup daha büyük, önde ve net çizilerek vurgulanır." },
+        { start: 32.5, end: 36.3, text: "İzleyicinin bakışını ilk çeken bu yere odak noktası denir." },
+        { start: 36.9, end: 43.2, text: "Hareket: İyi kurulmuş bir kompozisyonda izleyicinin bakışı belirli bir yol izler." },
+        { start: 43.2, end: 46.8, text: "Figürlerin duruşu, bakış yönü ve aralarındaki iletişim" },
+        { start: 46.8, end: 50.2, text: "bu akışı yönlendirerek hareket duygusu kazandırır." },
+        { start: 50.5, end: 55.2, text: "Sanatçılar figürleri üçgen, dairesel ya da çapraz" },
+        { start: 55.2, end: 59.8, text: "geometrik düzenlerde gruplayarak kuruluşu destekler." },
+        { start: 60.5, end: 64.6, text: "Ritim: Figürlerin ve aralarındaki boşlukların belirli bir düzen" },
+        { start: 64.6, end: 68.8, text: "ve tekrarla yerleşmesi kompozisyona ritim duygusu kazandırır." },
+        { start: 70.6, end: 75.4, text: "Birlik: Tüm parçaların tek bir bütün olarak algılanmasıdır." },
+        { start: 75.4, end: 79.6, text: "Işık, gölge, oran ve yerleştirmenin uyumlu olması" },
+        { start: 79.6, end: 84.0, text: "ayrı figürlerin birlik içinde görünmesine yardımcı olur." }
       ],
       data: {
-        layout: "left-sidebar",
+        layout: "interactive-hub",
+        introEndTime: 8.2,
+        buttonsUnlockAt: 8.05,
         tabs: [
           {
             id: "denge",
             title: "Denge",
-            startTime: 8.4,
+            icon: "denge",
+            startTime: 8.7,
+            endTime: 22.1,
             artworks: [
-              { src: "assets/images/pd_08_raffaello_atina_okulu.jpg", badge: "Simetrik Denge", caption: "Raffaello Sanzio — Atina Okulu (1509–1511)", credit: "Raffaello Sanzio, Atina Okulu, 1509–1511, Vatikan Müzeleri (Wikimedia Commons — Kamu Malı)" },
-              { src: "assets/images/pd_08_bruegel_avcilar_karda.jpg", badge: "Asimetrik Denge", caption: "Pieter Bruegel the Elder — Avcılar Karda (1565)", credit: "Pieter Bruegel the Elder, Avcılar Karda, 1565, Kunsthistorisches Museum, Avusturya (Wikimedia Commons — Kamu Malı)" }
+              {
+                src: "assets/images/pd_08_raffaello_atina_okulu.jpg",
+                caption: "Raffaello Sanzio, *Atina Okulu*, 1509–1511, Vatikan Müzeleri, Vatikan",
+                credit: "Raffaello Sanzio, Atina Okulu, 1509–1511, Vatikan Müzeleri, Vatikan",
+                overlay: {
+                  type: "symmetry-balance",
+                  revealAt: 10.6,
+                  axisX: 50,
+                  leftGroup: { cx: 26, cy: 67, rx: 19, ry: 21 },
+                  rightGroup: { cx: 74, cy: 67, rx: 19, ry: 21 }
+                }
+              },
+              {
+                src: "assets/images/pd_08_bruegel_avcilar_karda.jpg",
+                caption: "Pieter Bruegel the Elder, *Avcılar Karda*, 1565, Kunsthistorisches Museum, Avusturya",
+                credit: "Pieter Bruegel the Elder, Avcılar Karda, 1565, Kunsthistorisches Museum, Avusturya",
+                overlay: {
+                  type: "asymmetry-balance",
+                  revealAt: 13.4,
+                  diagonals: [
+                    [6, 44, 71, 96],
+                    [15, 83, 93, 22]
+                  ],
+                  heavyZone: { cx: 24, cy: 67, rx: 20, ry: 26 },
+                  lightZone: { cx: 75, cy: 52, rx: 21, ry: 26 }
+                }
+              }
             ]
           },
           {
             id: "odak",
             title: "Odak (Vurgu) Noktası",
-            startTime: 22.0,
+            icon: "odak",
+            startTime: 22.6,
+            endTime: 36.45,
             artworks: [
-              { src: "assets/images/pd_08_rembrandt_gece_devriyesi.jpg", badge: "Işık ve Ön Plan Vurgusu", caption: "Rembrandt van Rijn — Gece Devriyesi (1642)", credit: "Rembrandt van Rijn, Gece Devriyesi, 1642, Rijksmuseum, Hollanda (Wikimedia Commons — Kamu Malı)" },
-              { src: "assets/images/pd_08_sandby_james_gandon.jpg", badge: "Grup Odaklanması", caption: "Paul Sandby — James Gandon ve Ailesi (1780)", credit: "Paul Sandby, James Gandon ve Ailesi, 1780, Yale Britanya Sanatı Merkezi, ABD (Kamu Malı)" }
+              {
+                src: "assets/images/pd_08_rembrandt_gece_devriyesi.jpg",
+                caption: "Rembrandt van Rijn, *Gece Devriyesi*, 1642, Rijksmuseum, Hollanda",
+                credit: "Rembrandt van Rijn, Gece Devriyesi, 1642, Rijksmuseum, Hollanda",
+                overlay: {
+                  type: "cutout-emboss",
+                  revealAt: 24.4,
+                  cutoutSrc: "assets/images/pd_08_rembrandt_cutout.png",
+                  origin: "54% 84%",
+                  scale: 1.08,
+                  liftY: "-2%"
+                }
+              },
+              {
+                src: "assets/images/pd_08_sandby_james_gandon.jpg",
+                caption: "Paul Sandby, *James Gandon ve Ailesi*, 1780, Yale Britanya Sanatı Merkezi, ABD",
+                credit: "Paul Sandby, James Gandon ve Ailesi, 1780, Yale Britanya Sanatı Merkezi, ABD",
+                overlay: {
+                  type: "cutout-emboss",
+                  revealAt: 26.2,
+                  cutoutSrc: "assets/images/pd_08_sandby_cutout.png",
+                  origin: "45% 56%",
+                  scale: 1.075,
+                  liftY: "-1.4%"
+                }
+              }
             ]
           },
           {
             id: "hareket",
             title: "Hareket",
-            startTime: 36.2,
-            artworks: [
+            icon: "hareket",
+            startTime: 36.8,
+            endTime: 59.9,
+            phases: [
               {
-                src: "assets/images/pd_08_cristall_piramidal.jpg",
-                badge: "Üçgen (Piramidal)",
-                caption: "Joshua Cristall — Kapı Önünde Aile",
-                credit: "Joshua Cristall, Kapı Önünde Aile, Yale Britanya Sanatı Merkezi (Wikimedia Commons — Kamu Malı)",
-                overlay: { type: "triangle", points: "59,35 31,92 78,92" }
+                startTime: 36.8,
+                artworks: [
+                  {
+                    src: "assets/images/pd_08_dikmen_portakal.jpg",
+                    caption: "Halil Dikmen, *Portakal Toplayanlar*, 1959, Ankara Resim ve Heykel Müzesi, Ankara",
+                    overlay: {
+                      type: "gaze-arrows",
+                      revealAt: 38.6,
+                      arrows: [
+                        { x1: 13, y1: 42, x2: 24, y2: 60 },
+                        { x1: 31, y1: 31, x2: 19, y2: 22 },
+                        { x1: 55, y1: 27, x2: 45, y2: 13 },
+                        { x1: 68, y1: 39, x2: 61, y2: 72 },
+                        { x1: 50, y1: 71, x2: 64, y2: 88 },
+                        { x1: 78, y1: 37, x2: 67, y2: 14 }
+                      ]
+                    }
+                  },
+                  {
+                    src: "assets/images/pd_08_greuze_kizgin_kadin.jpg",
+                    caption: "Jean-Baptiste Greuze, *Kızgın Kadın*, 1785, Metropolitan Sanat Müzesi, ABD",
+                    credit: "Jean-Baptiste Greuze, Kızgın Kadın, 1785, Metropolitan Sanat Müzesi, ABD",
+                    overlay: {
+                      type: "gaze-arrows",
+                      revealAt: 39.2,
+                      arrows: [
+                        { x1: 75, y1: 39, x2: 29, y2: 40 },
+                        { x1: 34, y1: 48, x2: 70, y2: 47 },
+                        { x1: 62, y1: 42, x2: 73, y2: 39 }
+                      ]
+                    }
+                  }
+                ]
               },
               {
-                src: "assets/images/pd_08_thoma_dairesel.jpg",
-                badge: "Dairesel Düzen",
-                caption: "Hans Thoma — Halka Olup Dans Eden Çocuklar (1872)",
-                credit: "Hans Thoma, Halka Olup Dans Eden Çocuklar, 1872, Karlsruhe Devlet Sanat Galerisi (Wikimedia Commons — Kamu Malı)",
-                overlay: { type: "circle", cx: 51, cy: 50, rx: 38, ry: 31 }
-              },
-              {
-                src: "assets/images/pd_08_remington_diyagonal.jpg",
-                badge: "Çapraz (Diyagonal)",
-                caption: "Frederic Remington — Yale–Princeton Maçı (1890)",
-                credit: "Frederic Remington, Touchdown: Yale - Princeton Maçı, 1890, Yale Üniversitesi Sanat Galerisi (Kamu Malı)",
-                overlay: { type: "diagonal", x1: 91, y1: 35, x2: 20, y2: 88 }
-              },
-              {
-                src: "assets/images/pd_08_greuze_kizgin_kadin.jpg",
-                badge: "Bakış ve Jest Akışı",
-                caption: "Jean-Baptiste Greuze — Kızgın Kadın (1785)",
-                credit: "Jean-Baptiste Greuze, Kızgın Kadın, 1785, Metropolitan Sanat Müzesi, ABD (Met Open Access — CC0)",
-                overlay: {
-                  type: "gaze-arrows",
-                  arrows: [
-                    { x1: 75, y1: 39, x2: 29, y2: 40 },
-                    { x1: 34, y1: 48, x2: 70, y2: 47 },
-                    { x1: 62, y1: 42, x2: 73, y2: 39 }
-                  ]
-                }
+                startTime: 50.4,
+                artworks: [
+                  {
+                    src: "assets/images/pd_08_cristall_piramidal.jpg",
+                    caption: "Joshua Cristall, *Kapı Önünde Aile*, Yale Britanya Sanatı Merkezi, ABD",
+                    credit: "Joshua Cristall, Kapı Önünde Aile, Yale Britanya Sanatı Merkezi, ABD",
+                    overlay: { type: "triangle", points: "59,35 31,92 78,92" }
+                  },
+                  {
+                    src: "assets/images/pd_08_thoma_dairesel.jpg",
+                    caption: "Hans Thoma, *Halka Olup Dans Eden Çocuklar*, 1872, Karlsruhe Devlet Sanat Galerisi, Almanya",
+                    credit: "Hans Thoma, Halka Olup Dans Eden Çocuklar, 1872, Karlsruhe Devlet Sanat Galerisi, Almanya",
+                    overlay: { type: "circle", cx: 51, cy: 50, rx: 38, ry: 31 }
+                  },
+                  {
+                    src: "assets/images/pd_08_remington_diyagonal.jpg",
+                    caption: "Frederic Remington, *Touchdown, Yale – Princeton Maçı*, 1890, Yale Üniversitesi Sanat Galerisi, ABD",
+                    credit: "Frederic Remington, Touchdown, Yale – Princeton Maçı, 1890, Yale Üniversitesi Sanat Galerisi, ABD",
+                    overlay: { type: "diagonal", x1: 91, y1: 35, x2: 20, y2: 88 }
+                  }
+                ]
               }
             ]
           },
           {
             id: "ritim",
             title: "Ritim",
-            startTime: 60.0,
+            icon: "ritim",
+            startTime: 60.4,
+            endTime: 69.0,
             artworks: [
               {
                 src: "assets/images/pd_08_degas_bale_ritim.jpg",
-                badge: "Tekrarlayan Duruşlar",
-                caption: "Edgar Degas — Sahnede Bale Provası (y. 1874)",
-                credit: "Edgar Degas, Sahnede Bale Provası, y. 1874, Metropolitan Sanat Müzesi, ABD (Met Open Access — CC0)",
+                caption: "Edgar Degas, *Sahnede Bale Provası*, y. 1874, Metropolitan Sanat Müzesi, ABD",
+                credit: "Edgar Degas, Sahnede Bale Provası, y. 1874, Metropolitan Sanat Müzesi, ABD",
                 overlay: {
                   type: "rhythm",
+                  revealAt: 61.8,
                   wavePath: "M 8 62 Q 19 42, 30 56 T 53 45 T 70 50",
                   beats: [
                     { cx: 10, cy: 60, r: 5 },
@@ -758,11 +1038,11 @@ window.COURSE_CONFIG = {
               },
               {
                 src: "assets/images/pd_08_daumier_vagon.jpg",
-                badge: "Figür Dizilimi",
-                caption: "Honoré Daumier — Üçüncü Mevki Vagon (1864)",
-                credit: "Honoré Daumier, Üçüncü Mevki Vagon, 1864, Walters Sanat Müzesi, ABD (Wikimedia Commons — Kamu Malı)",
+                caption: "Honoré Daumier, *Üçüncü Mevki Vagon*, 1864, Walters Sanat Müzesi, ABD",
+                credit: "Honoré Daumier, Üçüncü Mevki Vagon, 1864, Walters Sanat Müzesi, ABD",
                 overlay: {
                   type: "rhythm",
+                  revealAt: 62.4,
                   wavePath: "M 10 28 Q 24 18, 37 28 T 65 28 T 86 28",
                   beats: [
                     { cx: 12, cy: 27, r: 4.5 },
@@ -780,9 +1060,19 @@ window.COURSE_CONFIG = {
           {
             id: "birlik",
             title: "Birlik",
-            startTime: 70.0,
+            icon: "birlik",
+            startTime: 70.5,
+            endTime: 84.2,
             artworks: [
-              { src: "assets/images/pd_08_bazille_aile_bulusmasi.jpg", badge: "Işık, Oran ve Mekân Uyumu", caption: "Frédéric Bazille — Aile Buluşması (1867)", credit: "Frédéric Bazille, Aile Buluşması, 1867, Musée d’Orsay, Fransa (Wikimedia Commons — Kamu Malı)" }
+              {
+                src: "assets/images/pd_08_bazille_aile_bulusmasi.jpg",
+                caption: "Frédéric Bazille, *Aile Buluşması*, 1867, Musée d’Orsay, Fransa",
+                credit: "Frédéric Bazille, Aile Buluşması, 1867, Musée d’Orsay, Fransa"
+              },
+              {
+                src: "assets/images/pd_08_dikmen_muzisyenler.jpg",
+                caption: "Halil Dikmen, *Müzisyenler*, yak. 1940–1950, Ankara Resim ve Heykel Müzesi, Ankara"
+              }
             ]
           }
         ]
@@ -798,28 +1088,44 @@ window.COURSE_CONFIG = {
       group: "ak1",
       type: "tabs-gallery",
       audio: "assets/audio/scene_09.wav",
-      duration: 73.53,
+      duration: 74.68,
       captions: [
-        { start: 0, end: 13.0, text: "Kompozisyonda Derinlik ve Mekân Kurgusu. Çok figürlü kompozisyonlarda figürlerin yerleşimini ve mekânda derinlik oluşturma yöntemlerini tanımak için başlıklara tıklayınız." },
-        { start: 13.0, end: 31.2, text: "Örtüşme: Figürleri tek tek değil, küçük gruplar hâlinde düşünmek kalabalık bir sahneyi düzenlemeyi kolaylaştırır. Figürlerin bir kısmını kısmen üst üste yerleştirmek yani örtüşme kullanmak, hangi figürün önde hangisinin arkada olduğunu anlatır." },
-        { start: 31.2, end: 55.6, text: "Derinlik: Derinliği oluştururken izleyiciye yakın figürler daha büyük, uzaktakilerse genellikle daha küçük gösterilir. Mekân çizgilerinin kaçış noktasına yönelmesi çizgisel perspektifle; uzaktaki biçimlerin tonlarının açılması, ayrıntılarının ve kontrastlarının azalmasıysa hava perspektifiyle ilişkilidir. Bu yöntemler derinlik duygusunu güçlendirir." },
-        { start: 55.6, end: 73.53, text: "Ön-Orta-Arka Plan: Mekânı ön, orta ve arka plan olarak üç katmanda düşünmek derinliğin sağlanmasını kolaylaştırır. Ön planda konunun ana figür ve nesneleri, orta ve arka plandaysa ana fikri destekleyen figür ve nesneler yer alır." }
+        { start: 4.5, end: 8.2, text: "Figürlerin yerleşimini ve mekânda derinlik oluşturma" },
+        { start: 8.2, end: 12.2, text: "yöntemlerini tanımak için başlıklara tıklayınız." },
+        { start: 13.8, end: 18.2, text: "Örtüşme: Figürleri tek tek değil, küçük gruplar hâlinde düşünmek" },
+        { start: 18.2, end: 21.8, text: "kalabalık bir sahneyi düzenlemeyi kolaylaştırır." },
+        { start: 22.0, end: 26.4, text: "Figürleri kısmen üst üste yerleştirmek yani örtüşme kullanmak," },
+        { start: 26.4, end: 30.8, text: "hangisinin önde hangisinin arkada olduğunu anlatır." },
+        { start: 31.8, end: 36.0, text: "Derinlik: İzleyiciye yakın figürler daha büyük," },
+        { start: 36.0, end: 39.9, text: "uzaktakilerse genellikle daha küçük gösterilir." },
+        { start: 40.0, end: 44.6, text: "Mekân çizgilerinin kaçış noktasına yönelmesi çizgisel perspektifle ilişkilidir." },
+        { start: 44.6, end: 48.3, text: "Uzaktaki biçimlerin tonlarının açılması, ayrıntılarının" },
+        { start: 48.3, end: 52.1, text: "ve kontrastlarının azalmasıysa hava perspektifiyle ilişkilidir." },
+        { start: 52.2, end: 55.3, text: "Bu yöntemler derinlik duygusunu güçlendirir." },
+        { start: 56.0, end: 62.65, text: "Ön-Orta-Arka Plan: Mekânı üç katmanda düşünmek" },
+        { start: 62.65, end: 66.45, text: "derinliğin sağlanmasını kolaylaştırır." },
+        { start: 66.45, end: 70.35, text: "Ön planda konunun ana figür ve nesneleri," },
+        { start: 70.35, end: 74.25, text: "orta ve arka plandaysa destekleyen figür ve nesneler yer alır." }
       ],
       data: {
-        layout: "left-sidebar",
+        layout: "interactive-hub",
+        introEndTime: 12.5,
+        buttonsUnlockAt: 11.85,
         tabs: [
           {
             id: "ortusme",
             title: "Örtüşme",
-            startTime: 13.0,
+            icon: "ortusme",
+            startTime: 13.7,
+            endTime: 31.1,
             artworks: [
               {
                 src: "assets/images/pd_09_seurat_grande_jatte.jpg",
-                badge: "Figür Grupları ve Örtüşme",
-                caption: "Georges Seurat — La Grande Jatte Adasında Bir Pazar Öğleden Sonrası (1884–1886)",
-                credit: "Georges Seurat, La Grande Jatte Adasında Bir Pazar Öğleden Sonrası, 1884–1886, Art Institute of Chicago (Wikimedia Commons — Kamu Malı)",
+                caption: "Georges Seurat, *La Grande Jatte Adasında Bir Pazar Öğleden Sonrası*, 1884–1886, Art Institute of Chicago, ABD",
+                credit: "Georges Seurat, La Grande Jatte Adasında Bir Pazar Öğleden Sonrası, 1884–1886, Art Institute of Chicago, ABD",
                 overlay: {
                   type: "overlap",
+                  revealAt: 15.6,
                   groups: [
                     { cx: 77, cy: 48, rx: 10, ry: 26, layer: "back" },
                     { cx: 84, cy: 56, rx: 12, ry: 34, layer: "front" },
@@ -830,11 +1136,11 @@ window.COURSE_CONFIG = {
               },
               {
                 src: "assets/images/pd_09_degas_ortusme.jpg",
-                badge: "Üst Üste Yerleşim",
-                caption: "Edgar Degas — Sahnede Bale Provası (y. 1874)",
-                credit: "Edgar Degas, Sahnede Bale Provası, y. 1874, Musée d’Orsay, Fransa (Wikimedia Commons — Kamu Malı)",
+                caption: "Edgar Degas, *Sahnede Bale Provası*, y. 1874, Musée d’Orsay, Fransa",
+                credit: "Edgar Degas, Sahnede Bale Provası, y. 1874, Musée d’Orsay, Fransa",
                 overlay: {
                   type: "overlap",
+                  revealAt: 16.4,
                   groups: [
                     { cx: 34, cy: 52, rx: 14, ry: 22, layer: "back" },
                     { cx: 52, cy: 68, rx: 18, ry: 22, layer: "front" },
@@ -847,15 +1153,17 @@ window.COURSE_CONFIG = {
           {
             id: "derinlik",
             title: "Derinlik",
-            startTime: 31.2,
+            icon: "derinlik",
+            startTime: 31.7,
+            endTime: 55.5,
             artworks: [
               {
                 src: "assets/images/pd_09_caillebotte_paris.jpg",
-                badge: "Çizgisel Perspektif",
-                caption: "Gustave Caillebotte — Paris Sokağı; Yağmurlu Gün (1877)",
-                credit: "Gustave Caillebotte, Paris Sokağı; Yağmurlu Gün, 1877, Art Institute of Chicago (Wikimedia Commons — Kamu Malı)",
+                caption: "Gustave Caillebotte, *Paris Sokağı; Yağmurlu Gün*, 1877, Art Institute of Chicago, ABD",
+                credit: "Gustave Caillebotte, Paris Sokağı; Yağmurlu Gün, 1877, Art Institute of Chicago, ABD",
                 overlay: {
                   type: "perspective",
+                  revealAt: 33.4,
                   vx: 29,
                   vy: 44,
                   lines: [
@@ -873,14 +1181,13 @@ window.COURSE_CONFIG = {
               },
               {
                 src: "assets/images/pd_09_lewis_ayasofya.jpg",
-                badge: "Hava Perspektifi",
-                caption: "John Frederick Lewis — Saray Kapısından Ayasofya ve Sultan Ahmet Camileri (1838)",
-                credit: "John Frederick Lewis, Saray Kapısından Ayasofya ve Sultan Ahmet Camileri, 1838, Kraliyet Sanat Akademisi (Wikimedia Commons — Kamu Malı)",
+                caption: "John Frederick Lewis, *Saray Kapısından Ayasofya ve Sultan Ahmet Camileri*, 1838, Kraliyet Sanat Akademisi, Londra, İngiltere",
+                credit: "John Frederick Lewis, Saray Kapısından Ayasofya ve Sultan Ahmet Camileri, 1838, Kraliyet Sanat Akademisi, Londra, İngiltere",
                 overlay: {
                   type: "atmosphere",
                   revealAt: 44.7,
-                  from: { x: 56, y: 76, label: "Koyu ve Net (Yakın)" },
-                  to: { x: 36, y: 55, label: "Açık ve Silik (Uzak)" }
+                  from: { x: 56, y: 76 },
+                  to: { x: 36, y: 55 }
                 }
               }
             ]
@@ -888,35 +1195,66 @@ window.COURSE_CONFIG = {
           {
             id: "planlar",
             title: "Ön-Orta-Arka Plan",
-            startTime: 55.6,
+            icon: "planlar",
+            startTime: 55.9,
+            endTime: 74.3,
             artworks: [
               {
                 src: "assets/images/pd_09_namik_ismail_harman.jpg",
-                badge: "Üç Planlı Yerleşim",
-                caption: "Namık İsmail — Harman (1923)",
-                credit: "Namık İsmail, Harman, 1923, İstanbul Resim ve Heykel Müzesi (Wikimedia Commons — Kamu Malı)",
+                caption: "Namık İsmail, *Harman*, 1923, İstanbul Resim ve Heykel Müzesi, Türkiye",
+                credit: "Namık İsmail, Harman, 1923, İstanbul Resim ve Heykel Müzesi, Türkiye",
                 overlay: {
-                  type: "planes",
-                  bands: [
-                    { y: 58, h: 40, label: "Ön Plan" },
-                    { y: 30, h: 28, label: "Orta Plan" },
-                    { y: 12, h: 18, label: "Arka Plan" }
+                  type: "cutout-sequence",
+                  stages: [
+                    {
+                      start: 56.0,
+                      end: 57.15,
+                      mode: "tone",
+                      cutoutSrc: "assets/images/pd_09_harman_on.png"
+                    },
+                    {
+                      start: 57.15,
+                      end: 58.4,
+                      mode: "tone",
+                      cutoutSrc: "assets/images/pd_09_harman_orta.png"
+                    },
+                    {
+                      start: 58.4,
+                      end: 59.95,
+                      mode: "tone",
+                      cutoutSrc: "assets/images/pd_09_harman_arka.png"
+                    },
+                    {
+                      start: 66.45,
+                      end: 69.65,
+                      cutoutSrc: "assets/images/pd_09_harman_on.png",
+                      origin: "50% 80%",
+                      scale: 1.045,
+                      liftY: "-1.2%"
+                    },
+                    {
+                      start: 69.65,
+                      end: 71.75,
+                      cutoutSrc: "assets/images/pd_09_harman_orta.png",
+                      origin: "50% 56%",
+                      scale: 1.045,
+                      liftY: "-1.2%"
+                    },
+                    {
+                      start: 71.75,
+                      end: 74.75,
+                      cutoutSrc: "assets/images/pd_09_harman_arka.png",
+                      origin: "50% 22%",
+                      scale: 1.045,
+                      liftY: "-1.2%"
+                    }
                   ]
                 }
               },
               {
                 src: "assets/images/pd_09_breton_basakcilar.jpg",
-                badge: "Ön-Orta-Arka Katmanları",
-                caption: "Jules Breton — Başakçıların Çağrılması (1859)",
-                credit: "Jules Breton, Başakçıların Çağrılması, 1859, Musée d’Orsay, Fransa (Wikimedia Commons — Kamu Malı)",
-                overlay: {
-                  type: "planes",
-                  bands: [
-                    { y: 56, h: 42, label: "Ön Plan" },
-                    { y: 36, h: 20, label: "Orta Plan" },
-                    { y: 20, h: 16, label: "Arka Plan" }
-                  ]
-                }
+                caption: "Jules Breton, *Başakçıların Çağrılması*, 1859, Musée d’Orsay, Fransa",
+                credit: "Jules Breton, Başakçıların Çağrılması, 1859, Musée d’Orsay, Fransa"
               }
             ]
           }
@@ -937,14 +1275,14 @@ window.COURSE_CONFIG = {
       audio: "assets/audio/scene_10.wav",
       duration: 23.45,
       captions: [
-        { start: 0, end: 4.0, text: "Sıra Sizde 1. Kompozisyon Oluşturma." },
-        { start: 4.0, end: 15.0, text: "Ekranda yer alan mekân elemanlarını ve insan figürlerini; derinlik, oran-orantı ve plan hiyerarşisini göz önünde bulundurarak doğru alanlara sürükleyip bırakınız." },
-        { start: 15.0, end: 23.45, text: "Önce çevre elemanlarıyla mekânı kurgulayabilir ardından figürleri yerleştirerek yaşayan bir kompozisyon oluşturabilirsiniz." }
+        { start: 15.0, end: 19.2, text: "Önce çevre elemanlarıyla mekânı kurgulayabilir," },
+        { start: 19.2, end: 23.45, text: "ardından figürleri yerleştirerek yaşayan bir kompozisyon oluşturabilirsiniz." }
       ],
       data: {
         emptyBg: "assets/images/s10_bg_empty.jpg",
         completeBg: "assets/images/s10_bg_complete.jpg",
         credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir.",
+        unlockAt: 14.7,
         instruction: "Mekân elemanlarını ve insan figürlerini ön, orta ve arka plan hiyerarşisine uygun hedef alanlara sürükleyip bırakınız.",
         pieces: [
           {
@@ -953,7 +1291,7 @@ window.COURSE_CONFIG = {
             category: "Mekân • Arka/Orta Plan",
             zoneLabel: "Hedef Alan 1: Sol orta-arka plan, ağaçların önü",
             src: "assets/images/s10_item_gazebo.png",
-            target: { left: 13, top: 18, width: 25, height: 32, zIndex: 2 },
+            target: { left: 13.0, top: 22.0, width: 24.8, height: 31.0, zIndex: 2 },
             hint: "Kamelya, sol orta-arka planda ağaçların önünde yer almalıdır."
           },
           {
@@ -962,7 +1300,7 @@ window.COURSE_CONFIG = {
             category: "Mekân • Ön Plan",
             zoneLabel: "Hedef Alan 2: Sol ön plan, çiçek tarhının hemen önü",
             src: "assets/images/s10_item_bench.png",
-            target: { left: 2, top: 61, width: 37, height: 31, zIndex: 5 },
+            target: { left: 1.8, top: 57.5, width: 36.8, height: 35.0, zIndex: 5 },
             hint: "Park bankı sol ön planda çiçek tarhının hemen önünde konumlanmalıdır."
           },
           {
@@ -971,7 +1309,7 @@ window.COURSE_CONFIG = {
             category: "Mekân • Sağ Ön Plan",
             zoneLabel: "Hedef Alan 3: Sağ ön plan, otobüs durağının yanı",
             src: "assets/images/s10_item_lamp.png",
-            target: { left: 89.7, top: 2, width: 8.2, height: 70, zIndex: 6 },
+            target: { left: 90.2, top: 2.0, width: 7.3, height: 70.1, zIndex: 6 },
             hint: "Sokak lambası sağ ön planda durağın yanında dikey vurgu oluşturmalıdır."
           },
           {
@@ -981,7 +1319,7 @@ window.COURSE_CONFIG = {
             zoneLabel: "Hedef Alan 4: Sol ön plan, park bankının üzeri",
             src: "assets/images/s10_fig_girls_sit.png",
             requires: "bench",
-            target: { left: 9, top: 47, width: 22, height: 42, zIndex: 7 },
+            target: { left: 10.6, top: 47.4, width: 22.0, height: 44.4, zIndex: 7 },
             hint: "Önce park bankını yerleştirin, ardından oturan gençleri sol ön plandaki bankın üzerine bırakın."
           },
           {
@@ -990,7 +1328,7 @@ window.COURSE_CONFIG = {
             category: "Figür • Orta Plan",
             zoneLabel: "Hedef Alan 5: Merkez orta plan, yürüyüş alanı",
             src: "assets/images/s10_fig_boy_walk.png",
-            target: { left: 42, top: 32, width: 12, height: 48, zIndex: 4 },
+            target: { left: 42.4, top: 32.3, width: 11.0, height: 47.3, zIndex: 4 },
             hint: "Yürüyen genç figür, meydanın orta planında odak grubunun parçası olmalıdır."
           },
           {
@@ -999,7 +1337,7 @@ window.COURSE_CONFIG = {
             category: "Figür • Orta Plan",
             zoneLabel: "Hedef Alan 6: Sağ orta plan, yürüyüş aksı",
             src: "assets/images/s10_fig_elderly.png",
-            target: { left: 65, top: 36, width: 11, height: 39, zIndex: 4 },
+            target: { left: 66.1, top: 36.8, width: 9.4, height: 37.6, zIndex: 4 },
             hint: "Bastonlu figür sağ orta planda yürüyüş aksı üzerinde yer almalıdır."
           },
           {
@@ -1008,7 +1346,7 @@ window.COURSE_CONFIG = {
             category: "Figür • Sağ Orta-Ön Plan",
             zoneLabel: "Hedef Alan 7: Sağ orta-ön plan, lamba ile orta plan arası",
             src: "assets/images/s10_fig_father_child.png",
-            target: { left: 77, top: 36, width: 16, height: 43, zIndex: 5 },
+            target: { left: 78.6, top: 36.6, width: 12.6, height: 42.3, zIndex: 5 },
             hint: "Baba ve çocuk sağ orta-ön planda lamba ile yaşlı figür arasında yer almalıdır."
           }
         ]
@@ -1026,34 +1364,37 @@ window.COURSE_CONFIG = {
       audio: "assets/audio/scene_11.wav",
       duration: 148.62,
       captions: [
-        { start: 0, end: 8.8, text: "Eskizden Taslağa Çok Figürlü Kompozisyon. Şimdi, çok figürlü kompozisyonun aşamalarını adım adım inceleyiniz." },
+        { start: 3.4, end: 8.8, text: "Şimdi, çok figürlü kompozisyonun aşamalarını adım adım inceleyiniz." },
         { start: 8.8, end: 14.2, text: "Çalışmanın konusu sosyal yaşam alanlarından biri olan pazar yeri seçilmiştir." },
         { start: 14.2, end: 19.0, text: "Bu çalışmada karakalem tekniğinde tonal yöntem kullanılacaktır." },
         { start: 19.0, end: 27.2, text: "Gerekli malzemeler resim kâğıdı, 2B-4B gibi yumuşak dereceli kurşun kalemler ya da füzen ve silgidir." },
-        { start: 27.2, end: 37.5, text: "Öncelikle pazar yerini gözlemleyerek veya fotoğraflardan yararlanarak figürlerin duruşlarını, hareketlerini ve birbirleriyle olan etkileşimlerini inceleyiniz." },
-        { start: 37.5, end: 52.8, text: "İncelemelerinizden ve görsel hafızanızdan yararlanarak farklı kompozisyon fikirleri geliştiriniz. Figürlerin büyüklüklerini, yönlerini ve yerleşimlerini küçük eskizlerle deneyiniz. Konuyu en iyi anlatan düzenlemeyi seçiniz." },
-        { start: 52.8, end: 67.5, text: "Seçtiğiniz eskizi resim kâğıdına hafif çizgilerle aktararak taslağınızı oluşturunuz. Öncelikle mekânın genel yapısını, ardından figürlerin yerini, oranlarını ve ön-orta-arka plan ilişkisini belirleyiniz." },
+        { start: 27.2, end: 32.4, text: "Öncelikle pazar yerini gözlemleyerek veya fotoğraflardan yararlanarak" },
+        { start: 32.4, end: 37.5, text: "figürlerin duruşlarını, hareketlerini ve etkileşimlerini inceleyiniz." },
+        { start: 37.5, end: 43.0, text: "İncelemelerinizden ve görsel hafızanızdan yararlanarak farklı kompozisyon fikirleri geliştiriniz." },
+        { start: 43.0, end: 48.2, text: "Figürlerin büyüklüklerini, yönlerini ve yerleşimlerini küçük eskizlerle deneyiniz." },
+        { start: 48.2, end: 52.8, text: "Konuyu en iyi anlatan düzenlemeyi seçiniz." },
+        { start: 52.8, end: 59.8, text: "Seçtiğiniz eskizi resim kâğıdına hafif çizgilerle aktararak taslağınızı oluşturunuz." },
+        { start: 59.8, end: 67.5, text: "Öncelikle mekânın genel yapısını, ardından figürlerin yerini, oranlarını ve plan ilişkisini belirleyiniz." },
         { start: 67.5, end: 72.8, text: "Figürleri küçük gruplar hâlinde düzenleyerek gerektiğinde örtüştürünüz." },
-        { start: 72.8, end: 80.8, text: "Mekânın yapısına uygun biçimde perspektiften yararlanarak derinlik oluşturunuz. Uzaklaştıkça figürlerin boyutlarını küçültünüz." },
-        { start: 80.8, end: 90.0, text: "Figürlerin ve mekândaki nesnelerin temel biçimlerini belirginleştiriniz. Kontur çizgilerini netleştirerek detaylandırmaya geçiniz." },
-        { start: 90.0, end: 99.0, text: "Taslağınızı sanatsal çalışmaya dönüştürmek için önce ışığın yönünü belirleyip tüm figürlerde ışık-gölgeyi bu yöne göre düzenleyiniz." },
-        { start: 99.0, end: 109.2, text: "Ana figür ya da grubu daha net çizerek odak noktasını güçlendiriniz. Diğer figürlerin duruş ve bakışlarını bu odağı destekleyecek biçimde düzenleyiniz." },
-        { start: 109.2, end: 125.5, text: "Ardından tonal yöntemle hacimlendirmeye geçiniz. Ön plandaki figür ve nesnelerde ayrıntı ve kontrastı artırabilir, uzaktaki alanlardaysa ayrıntıları ve kontrastı azaltarak derinlik etkisini güçlendirebilirsiniz." },
-        { start: 125.5, end: 148.62, text: "Son olarak çalışmanıza uzaktan bakıp denge, vurgu, ritim, oran-orantı ve bütünlük açısından değerlendiriniz. Gerekli düzenlemeleri yaparak çizgi ve ton değerlerini son hâline getiriniz. Böylece figür, nesne ve mekân ilişkilerini bir bütün hâlinde yansıtan çok figürlü kompozisyonu tamamlamış olursunuz." }
+        { start: 72.8, end: 77.2, text: "Mekânın yapısına uygun biçimde perspektiften yararlanarak derinlik oluşturunuz." },
+        { start: 77.2, end: 80.8, text: "Uzaklaştıkça figürlerin boyutlarını küçültünüz." },
+        { start: 80.8, end: 85.4, text: "Figürlerin ve mekândaki nesnelerin temel biçimlerini belirginleştiriniz." },
+        { start: 85.4, end: 90.0, text: "Kontur çizgilerini netleştirerek detaylandırmaya geçiniz." },
+        { start: 90.0, end: 94.6, text: "Taslağınızı sanatsal çalışmaya dönüştürmek için önce ışığın yönünü belirleyiniz." },
+        { start: 94.6, end: 99.0, text: "Tüm figürlerde ışık-gölgeyi bu yöne göre düzenleyiniz." },
+        { start: 99.0, end: 104.2, text: "Ana figür ya da grubu daha net çizerek odak noktasını güçlendiriniz." },
+        { start: 104.2, end: 109.2, text: "Diğer figürlerin duruş ve bakışlarını bu odağı destekleyecek biçimde düzenleyiniz." },
+        { start: 109.2, end: 117.2, text: "Ardından tonal yöntemle hacimlendirmeye geçiniz; ön planda ayrıntı ve kontrastı artırabilirsiniz." },
+        { start: 117.2, end: 125.5, text: "Uzaktaki alanlardaysa ayrıntı ve kontrastı azaltarak derinlik etkisini güçlendirebilirsiniz." },
+        { start: 125.5, end: 133.2, text: "Son olarak çalışmanıza uzaktan bakıp denge, vurgu, ritim, oran-orantı ve bütünlük açısından değerlendiriniz." },
+        { start: 133.2, end: 140.8, text: "Gerekli düzenlemeleri yaparak çizgi ve ton değerlerini son hâline getiriniz." },
+        { start: 140.8, end: 148.62, text: "Böylece figür, nesne ve mekân ilişkilerini bir bütün hâlinde yansıtan kompozisyonu tamamlamış olursunuz." }
       ],
       data: {
         steps: [
           {
-            id: "st_intro",
-            startTime: 0,
-            stageLabel: "Uygulama Süreci",
-            title: "Çok Figürlü Kompozisyon Aşamaları",
-            text: "Şimdi, bir sosyal yaşam sahnesinin gözlemden tamamlanmış çok figürlü kompozisyona dönüşme aşamalarını adım adım izleyiniz.",
-            image: "assets/images/s12_04_asamalar.jpg"
-          },
-          {
             id: "st_konu",
-            startTime: 8.8,
+            startTime: 0,
             pickAt: 11.4,
             mode: "choice-grid",
             stageLabel: "Konu Seçimi",
@@ -1074,8 +1415,7 @@ window.COURSE_CONFIG = {
             stageLabel: "Yöntem Seçimi",
             title: "Karakalem Tekniğinde Tonal Yöntem",
             text: "Bu çalışmada ışık-gölge geçişleriyle hacim ve atmosfer oluşturan karakalem tekniğinde tonal yöntem kullanılacaktır.",
-            image: "assets/images/s11_04_yontem_yanyana.jpg",
-            pickedImage: "assets/images/s11_04_yontem_tonal.jpg"
+            image: "assets/images/s11_04_yontem_yanyana.jpg"
           },
           {
             id: "st_malzeme",
@@ -1113,39 +1453,78 @@ window.COURSE_CONFIG = {
           {
             id: "st_gozlem_foto",
             startTime: 27.2,
+            mode: "photo-grid-emboss",
             stageLabel: "Gözlem",
             title: "Pazar Yeri Gözlemi",
-            image: "assets/images/s11_06_pazar_yakin.jpg",
-            overlay: { type: "focal-halo", cx: 48, cy: 52, rx: 28, ry: 32 }
+            photos: [
+              {
+                src: "assets/images/s11_pazar_1.jpg",
+                overlay: {
+                  type: "cutout-emboss",
+                  revealAt: 31.8,
+                  cutoutSrc: "assets/images/s11_pazar_1_cutout.png",
+                  origin: "55% 68%",
+                  scale: 1.055,
+                  liftY: "-1.4%"
+                }
+              },
+              {
+                src: "assets/images/s11_pazar_2.jpg",
+                overlay: {
+                  type: "cutout-emboss",
+                  revealAt: 32.9,
+                  cutoutSrc: "assets/images/s11_pazar_2_cutout.png",
+                  origin: "55% 66%",
+                  scale: 1.055,
+                  liftY: "-1.4%"
+                }
+              },
+              {
+                src: "assets/images/s11_pazar_3.jpg",
+                overlay: {
+                  type: "cutout-emboss",
+                  revealAt: 34.0,
+                  cutoutSrc: "assets/images/s11_pazar_3_cutout.png",
+                  origin: "55% 64%",
+                  scale: 1.055,
+                  liftY: "-1.4%"
+                }
+              },
+              {
+                src: "assets/images/s11_pazar_4.jpg",
+                overlay: {
+                  type: "cutout-emboss",
+                  revealAt: 35.1,
+                  cutoutSrc: "assets/images/s11_pazar_4_cutout.png",
+                  origin: "48% 58%",
+                  scale: 1.055,
+                  liftY: "-1.4%"
+                }
+              }
+            ]
           },
           {
             id: "st_gozlem_etut",
-            startTime: 31.8,
+            startTime: 37.5,
             stageLabel: "Gözlem ve Etüt",
-            title: "Figür Duruş, Hareket ve Etkileşimleri",
-            image: "assets/images/s11_06_gozlem.jpg",
-            overlay: {
-              type: "scan-boxes",
-              boxes: [
-                { x: 6, y: 10, w: 28, h: 80 },
-                { x: 36, y: 10, w: 28, h: 80 },
-                { x: 66, y: 10, w: 28, h: 80 }
-              ]
-            }
+            title: "Karakalem Pazar Karakter Etütleri",
+            image: "assets/images/s11_06_gozlem.jpg"
           },
           {
             id: "st_eskizler",
-            startTime: 37.5,
+            startTime: 43.5,
             stageLabel: "Eskiz Çalışması",
             title: "Küçük Eskizlerle Kompozisyon Seçimi",
             image: "assets/images/s11_07_eskizler.jpg",
             overlay: {
               type: "scan-boxes",
+              lockAt: 49.3,
+              lockIndex: 3,
               boxes: [
-                { x: 6, y: 8, w: 42, h: 40 },
-                { x: 52, y: 8, w: 42, h: 40 },
-                { x: 6, y: 52, w: 42, h: 40 },
-                { x: 52, y: 52, w: 42, h: 40 }
+                { x: 9.5, y: 6.5, w: 36, h: 39 },
+                { x: 53.5, y: 6.5, w: 37, h: 39 },
+                { x: 9.5, y: 53.5, w: 36.5, h: 39.5 },
+                { x: 53.5, y: 53, w: 37.5, h: 39.5 }
               ]
             }
           },
@@ -1154,13 +1533,31 @@ window.COURSE_CONFIG = {
             startTime: 52.8,
             stageLabel: "Taslak Aktarımı",
             title: "Mekân Yapısı ve Ön–Orta–Arka Plan",
-            image: "assets/images/s11_09_ortusme.jpg",
+            image: "assets/images/s11_08_taslak_hafif.jpg",
             overlay: {
-              type: "planes",
-              bands: [
-                { y: 58, h: 38, label: "Ön Plan" },
-                { y: 34, h: 24, label: "Orta Plan" },
-                { y: 16, h: 18, label: "Arka Plan" }
+              type: "cutout-sequence",
+              stages: [
+                {
+                  start: 61.5,
+                  end: 63.5,
+                  mode: "tint",
+                  cutoutSrc: "assets/images/s11_08_taslak_on.png",
+                  tintColor: "rgba(217, 119, 6, 0.24)"
+                },
+                {
+                  start: 63.5,
+                  end: 65.5,
+                  mode: "tint",
+                  cutoutSrc: "assets/images/s11_08_taslak_orta.png",
+                  tintColor: "rgba(15, 138, 128, 0.28)"
+                },
+                {
+                  start: 65.5,
+                  end: 67.5,
+                  mode: "tint",
+                  cutoutSrc: "assets/images/s11_08_taslak_arka.png",
+                  tintColor: "rgba(37, 99, 235, 0.24)"
+                }
               ]
             }
           },
@@ -1207,8 +1604,8 @@ window.COURSE_CONFIG = {
             image: "assets/images/s11_14_tonal.jpg",
             overlay: {
               type: "atmosphere",
-              from: { x: 28, y: 66, label: "Yüksek Kontrast (Ön)" },
-              to: { x: 58, y: 42, label: "Yumuşak Ton (Uzak)" }
+              from: { x: 28, y: 66 },
+              to: { x: 58, y: 42 }
             }
           },
           {
@@ -1216,8 +1613,7 @@ window.COURSE_CONFIG = {
             startTime: 125.5,
             stageLabel: "Bütünlük ve Son Hâl",
             title: "Tamamlanmış Çok Figürlü Kompozisyon",
-            image: "assets/images/s11_15_tamamlanmis.jpg",
-            overlay: { type: "sheen" }
+            image: "assets/images/s11_15_tamamlanmis.jpg"
           }
         ]
       }
@@ -1234,9 +1630,11 @@ window.COURSE_CONFIG = {
       audio: "assets/audio/scene_12.wav",
       duration: 53.95,
       captions: [
-        { start: 0, end: 11.5, text: "Sıra Sizde 2. Çok figürlü kompozisyonun temel aşamalarını öğrendiniz. Şimdi öğrendiklerinizi kullanarak kendi kompozisyonunuzu oluşturma sırası sizde." },
+        { start: 2.2, end: 6.8, text: "Çok figürlü kompozisyonun temel aşamalarını öğrendiniz." },
+        { start: 6.8, end: 11.5, text: "Şimdi öğrendiklerinizi kullanarak kendi kompozisyonunuzu oluşturma sırası sizde." },
         { start: 11.5, end: 14.5, text: "Kâğıt ve kalemlerinizi hazırlayınız." },
-        { start: 14.5, end: 29.8, text: "Sosyal yaşam alanları konulu imgesel bir çalışma için pazar yeri, park, okul bahçesi veya toplu taşıma durağı gibi bir sahne seçiniz. Seçiminizi kendi gözlemlerinizden ve incelediğiniz görsellerden yararlanarak yapınız." },
+        { start: 14.5, end: 23.7, text: "Sosyal yaşam alanları konulu imgesel bir çalışma için pazar yeri, park, okul bahçesi veya durak sahnesi seçiniz." },
+        { start: 23.7, end: 29.8, text: "Seçiminizi kendi gözlemlerinizden ve incelediğiniz görsellerden yararlanarak yapınız." },
         { start: 29.8, end: 35.0, text: "Çalışmanızı oluştururken çok figürlü kompozisyon aşamalarından yararlanınız." },
         { start: 35.0, end: 41.0, text: "Çizgisel veya tonal karakalem yöntemlerinden anlatımınıza uygun olanı seçiniz." },
         { start: 41.0, end: 47.8, text: "Taslağınızı görsel tasarım öge ve ilkelerini dikkate alarak geliştiriniz ve çalışmanızı tamamlayınız." },
@@ -1245,18 +1643,23 @@ window.COURSE_CONFIG = {
       data: {
         stages: [
           {
-            id: "s12_hazirlik",
+            id: "s12_ogrenci_pano",
             startTime: 0,
-            image: "assets/images/s11_05_malzemeler.jpg"
+            image: "assets/images/s12_02_ogrenci_pano.jpg"
+          },
+          {
+            id: "s12_hazirlik",
+            startTime: 11.5,
+            image: "assets/images/s12_03_hazirlik.jpg"
           },
           {
             id: "s12_sahne",
-            startTime: 14.5,
+            startTime: 14.3,
             scenes: [
-              { label: "Pazar Yeri", src: "assets/images/s11_03_pazar.jpg", highlightAt: 17.6 },
-              { label: "Park", src: "assets/images/s11_03_park.jpg", highlightAt: 18.8 },
-              { label: "Okul Bahçesi", src: "assets/images/s11_03_okul.jpg", highlightAt: 19.6 },
-              { label: "Toplu Taşıma Durağı", src: "assets/images/s11_03_durak.jpg", highlightAt: 20.8 }
+              { label: "Pazar Yeri", src: "assets/images/s11_pazar_1.jpg", highlightAt: 18.3, highlightEnd: 19.25 },
+              { label: "Park", src: "assets/images/s12_03_park.jpg", credit: "Wikimedia Commons — Çocuk parkı (CC BY-SA)", highlightAt: 19.45, highlightEnd: 20.05 },
+              { label: "Okul Bahçesi", src: "assets/images/s12_03_okul_bahcesi.jpg", highlightAt: 20.25, highlightEnd: 21.15 },
+              { label: "Toplu Taşıma Durağı", src: "assets/images/s12_03_durak.jpg", highlightAt: 21.35, highlightEnd: 22.65 }
             ]
           },
           {
@@ -1267,8 +1670,6 @@ window.COURSE_CONFIG = {
           {
             id: "s12_karsilastir",
             startTime: 35.0,
-            leftLabel: "Çizgisel Yöntem",
-            rightLabel: "Tonal Yöntem",
             leftImage: "assets/images/s12_05_cizgisel_park.jpg",
             rightImage: "assets/images/s12_05_tonal_park.jpg"
           },
@@ -1296,14 +1697,12 @@ window.COURSE_CONFIG = {
       bannerTitle: "Değerlendirme",
       group: null,
       type: "self-eval",
-      requiresCompletion: true,
       resetOnRevisit: true,
       audio: "assets/audio/scene_13.wav",
       duration: 6.43,
-      captions: [
-        { start: 0, end: 6.43, text: "Ekranda yer alan ifadeleri gerçekleştirebilme durumunuza göre ilgili kutucuğu işaretleyiniz." }
-      ],
+      captions: [],
       data: {
+        instruction: "Ekranda yer alan ifadeleri gerçekleştirebilme durumunuza göre ilgili kutucuğu işaretleyiniz.",
         columns: ["Evet", "Kısmen", "Hayır"],
         statements: [
           "Çok figürlü kompozisyonun temel özelliklerini tanıyabildim.",
@@ -1321,14 +1720,13 @@ window.COURSE_CONFIG = {
       menuTitle: "Sahnelerin Tamamlanma Durumu",
       bannerTitle: "Sahnelerin Tamamlanma Durumu",
       group: null,
+      hideNav: true,
       type: "completion-dashboard",
       audio: "assets/audio/scene_14.wav",
       duration: 5.9,
-      captions: [
-        { start: 0, end: 5.9, text: "Etkinliği bitirebilmek için yanında çarpı işareti bulunan sahneleri tamamlayınız." }
-      ],
+      captions: [],
       data: {
-        incompleteMsg: "Etkinliği bitirebilmek için yanında çarpı işareti bulunan sahneleri tamamlayınız. Eksik sahneye tıklayarak doğrudan geçiş yapabilirsiniz.",
+        incompleteMsg: "Etkinliği bitirebilmek için yanında çarpı işareti bulunan sahneleri tamamlayınız.",
         completeMsg: "Tüm sahneleri başarıyla tamamladınız! Etkinliği bitirmek için aşağıdaki butona tıklayınız."
       }
     },
@@ -1342,13 +1740,12 @@ window.COURSE_CONFIG = {
       group: null,
       hideBanner: true,
       hideNav: true,
+      hideInMenu: true,
       lockedUntilAllDone: true,
       virtualTimeline: true,
       type: "congrats",
       duration: 10.57,
-      captions: [
-        { start: 0.35, end: 3.9, text: "Tebrikler! Etkinliği tamamladınız." }
-      ],
+      captions: [],
       data: {
         part1Duration: 5.0,
         audioStart: 0.35,

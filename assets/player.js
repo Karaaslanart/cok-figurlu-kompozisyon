@@ -261,7 +261,7 @@
     state.completedActivities.add(slideId);
     state.visited.add(slideId);
     updateOutlineStates();
-    syncNextBtnLock(true);
+    syncNextBtnLock(false);
     syncToScorm();
   }
 
@@ -292,6 +292,7 @@
     const renderedGroups = {};
 
     config.slides.forEach(function (slide, idx) {
+      if (slide.hideInMenu) return;
       if (slide.group) {
         if (!renderedGroups[slide.group]) {
           const gCfg = config.menuGroups.find(function (g) { return g.id === slide.group; });
@@ -369,10 +370,12 @@
   }
 
   function updateOutlineStates() {
+    const activeSlide = currentSlide();
+    const fallbackMenuSlideId = activeSlide && activeSlide.hideInMenu ? "s14" : null;
     dom.outlineContent.querySelectorAll(".outline-item-row").forEach(function (row) {
       const idx = Number(row.dataset.index);
       const slide = config.slides[idx];
-      const selected = idx === state.currentIndex;
+      const selected = idx === state.currentIndex || (fallbackMenuSlideId && slide.id === fallbackMenuSlideId);
       const viewed = state.visited.has(slide.id);
       const locked = isSlideLocked(slide);
 
@@ -391,6 +394,7 @@
   }
 
   function initSidebarTabsAndSearch() {
+    if (!dom.searchTab || !dom.searchPanel || !dom.searchInput) return;
     function switchTab(mode) {
       const isMenu = mode === "menu";
       dom.outlineTab.classList.toggle("is-active", isMenu);
@@ -414,6 +418,7 @@
     const q = (query || "").trim().toLowerCase();
     dom.searchResults.innerHTML = "";
     config.slides.forEach(function (s, idx) {
+      if (s.hideInMenu) return;
       const capText = (s.captions || []).map(function (c) { return c.text; }).join(" ");
       const hay = (s.menuTitle + " " + s.bannerTitle + " " + capText).toLowerCase();
       if (q && hay.indexOf(q) === -1) return;
@@ -454,18 +459,14 @@
      Slide Stage Rendering
      ======================================================================== */
 
-  function syncNextBtnLock(justUnlocked) {
+  function syncNextBtnLock() {
     const nextBtn = document.getElementById("stage-next-btn");
     if (!nextBtn) return;
     const locked = isCurrentSlideNextLocked();
     nextBtn.classList.toggle("is-locked", locked);
+    nextBtn.classList.remove("is-just-unlocked");
     nextBtn.setAttribute("aria-disabled", String(locked));
     nextBtn.title = locked ? "Devam etmek için bu sahneyi tamamlayınız" : "İleri";
-    if (justUnlocked && !locked) {
-      nextBtn.classList.remove("is-just-unlocked");
-      void nextBtn.offsetWidth;
-      nextBtn.classList.add("is-just-unlocked");
-    }
   }
 
   function renderStage(opts) {
@@ -524,6 +525,23 @@
         seekTo: function (sec) {
           seekToSeconds(sec);
           if (!state.isPlaying) startPlayback();
+        },
+        seekOnly: function (sec) {
+          seekToSeconds(sec);
+        },
+        setSegmentWindow: function (start, end) {
+          if (typeof start === "number" && typeof end === "number" && end > start) {
+            state.segmentWindow = { start: start, end: end };
+          } else {
+            state.segmentWindow = null;
+          }
+          updateSeekbarUI();
+        },
+        pause: function () {
+          pausePlayback();
+        },
+        play: function () {
+          startPlayback();
         },
         registerMediaElement: function (mediaEl) {
           if (!mediaEl) return;
@@ -612,6 +630,7 @@
 
     hideStartOverlay();
     hasAutoAdvanced = false;
+    state.segmentWindow = null;
     state.elapsed = 0;
     state.pendingSeekTime = null;
     try { audioEl.pause(); } catch (_) {}
@@ -622,6 +641,7 @@
     }
     updateOutlineStates();
     updateSeekbarUI();
+    updateCaptionsButtonVisibility();
     updateActiveCaption();
 
     if (opts.autoPlay !== false && config.autoPlay) startPlayback();
@@ -658,6 +678,7 @@
 
   function hasSlideMedia() {
     const s = currentSlide();
+    if (s.type === "completion-dashboard" && areAllTrackedSlidesDone()) return false;
     return Boolean((s.video || s.audio) && !state.audioHasError);
   }
 
@@ -720,7 +741,8 @@
       } else {
         activeMediaEl = audioEl;
         audioEl.pause();
-        if (slide.audio) {
+        const skipDashWarningAudio = slide.type === "completion-dashboard" && areAllTrackedSlidesDone();
+        if (slide.audio && !skipDashWarningAudio) {
           audioEl.src = slide.audio;
           audioEl.playbackRate = state.playbackRate;
           audioEl.muted = state.muted;
@@ -739,6 +761,16 @@
       return activeMediaEl.duration;
     }
     return Math.max(1, currentSlide().duration || 10);
+  }
+
+  function getWindowBounds() {
+    const full = getSlideDuration();
+    if (state.segmentWindow) {
+      const s = Math.max(0, Math.min(full, state.segmentWindow.start));
+      const e = Math.max(s + 0.2, Math.min(full, state.segmentWindow.end));
+      return { start: s, end: e, dur: e - s };
+    }
+    return { start: 0, end: full, dur: full };
   }
 
   function tick(ts) {
@@ -765,6 +797,13 @@
       if (activeSceneController && activeSceneController.onTimeUpdate) {
         activeSceneController.onTimeUpdate(state.elapsed);
       }
+      if (!state.isPlaying) return;
+    }
+
+    const wb = getWindowBounds();
+    if (state.segmentWindow && state.elapsed >= wb.end - 0.04) {
+      pausePlayback();
+      return;
     }
 
     if (state.elapsed >= dur - 0.04) {
@@ -776,14 +815,14 @@
   }
 
   function startPlayback() {
-    const dur = getSlideDuration();
-    if (state.elapsed >= dur - 0.1) {
-      state.elapsed = 0;
+    const wb = getWindowBounds();
+    if (state.elapsed >= wb.end - 0.1 || state.elapsed < wb.start - 0.1) {
+      state.elapsed = wb.start;
       hasAutoAdvanced = false;
       if (hasSlideMedia() && activeMediaEl) {
         try {
-          if (activeMediaEl.readyState >= 1) activeMediaEl.currentTime = 0;
-          else state.pendingSeekTime = 0;
+          if (activeMediaEl.readyState >= 1) activeMediaEl.currentTime = wb.start;
+          else state.pendingSeekTime = wb.start;
         } catch (_) {}
       }
     }
@@ -862,12 +901,13 @@
   function replaySlide() {
     hideStartOverlay();
     hasAutoAdvanced = false;
-    state.elapsed = 0;
-    state.pendingSeekTime = 0;
+    const wb = getWindowBounds();
+    state.elapsed = wb.start;
+    state.pendingSeekTime = wb.start;
     if (hasSlideMedia() && activeMediaEl) {
       try {
         if (activeMediaEl.readyState >= 1) {
-          activeMediaEl.currentTime = 0;
+          activeMediaEl.currentTime = wb.start;
           state.pendingSeekTime = null;
         }
       } catch (_) {}
@@ -876,7 +916,7 @@
       renderStage();
     }
     if (activeSceneController && activeSceneController.onTimeUpdate) {
-      activeSceneController.onTimeUpdate(0);
+      activeSceneController.onTimeUpdate(wb.start);
     }
     updateSeekbarUI();
     updateActiveCaption();
@@ -917,11 +957,12 @@
      ======================================================================== */
 
   function updateSeekbarUI() {
-    const dur = getSlideDuration();
-    const pct = Math.max(0, Math.min(100, (state.elapsed / dur) * 100));
+    const wb = getWindowBounds();
+    const rel = Math.max(0, Math.min(wb.dur, state.elapsed - wb.start));
+    const pct = Math.max(0, Math.min(100, (rel / wb.dur) * 100));
     dom.seekFill.style.width = pct.toFixed(3) + "%";
     dom.seek.setAttribute("aria-valuenow", String(Math.round(pct)));
-    dom.seek.setAttribute("aria-valuetext", formatTime(state.elapsed) + " / " + formatTime(dur) + " oynatıcı");
+    dom.seek.setAttribute("aria-valuetext", formatTime(rel) + " / " + formatTime(wb.dur) + " oynatıcı");
   }
 
   function initSeekbarEvents() {
@@ -931,8 +972,8 @@
     }
     function updateHover(e) {
       const ratio = ratioFromEvent(e);
-      const dur = getSlideDuration();
-      dom.seekHoverTooltip.textContent = formatTime(ratio * dur) + " / " + formatTime(dur);
+      const wb = getWindowBounds();
+      dom.seekHoverTooltip.textContent = formatTime(ratio * wb.dur) + " / " + formatTime(wb.dur);
       dom.seekHoverTooltip.style.left = (ratio * 100).toFixed(2) + "%";
     }
     dom.seek.addEventListener("pointerdown", function (e) {
@@ -940,12 +981,16 @@
       state.isSeeking = true;
       dom.seek.classList.add("is-dragging");
       dom.seek.setPointerCapture(e.pointerId);
-      seekToSeconds(ratioFromEvent(e) * getSlideDuration());
+      const wb = getWindowBounds();
+      seekToSeconds(wb.start + ratioFromEvent(e) * wb.dur);
       updateHover(e);
     });
     dom.seek.addEventListener("pointermove", function (e) {
       updateHover(e);
-      if (state.isSeeking) seekToSeconds(ratioFromEvent(e) * getSlideDuration());
+      if (state.isSeeking) {
+        const wb = getWindowBounds();
+        seekToSeconds(wb.start + ratioFromEvent(e) * wb.dur);
+      }
     });
     function endSeek(e) {
       if (!state.isSeeking) return;
@@ -956,19 +1001,19 @@
     dom.seek.addEventListener("pointerup", endSeek);
     dom.seek.addEventListener("pointercancel", endSeek);
     dom.seek.addEventListener("keydown", function (e) {
-      const dur = getSlideDuration();
+      const wb = getWindowBounds();
       let next = null;
-      if (e.key === "ArrowRight" || e.key === "ArrowUp") next = Math.min(dur, state.elapsed + 5);
-      else if (e.key === "ArrowLeft" || e.key === "ArrowDown") next = Math.max(0, state.elapsed - 5);
-      else if (e.key === "PageUp") next = Math.min(dur, state.elapsed + 10);
-      else if (e.key === "PageDown") next = Math.max(0, state.elapsed - 10);
-      else if (e.key === "Home") next = 0;
-      else if (e.key === "End") next = dur;
+      if (e.key === "ArrowRight" || e.key === "ArrowUp") next = Math.min(wb.end, state.elapsed + 5);
+      else if (e.key === "ArrowLeft" || e.key === "ArrowDown") next = Math.max(wb.start, state.elapsed - 5);
+      else if (e.key === "PageUp") next = Math.min(wb.end, state.elapsed + 10);
+      else if (e.key === "PageDown") next = Math.max(wb.start, state.elapsed - 10);
+      else if (e.key === "Home") next = wb.start;
+      else if (e.key === "End") next = wb.end;
       if (next !== null) {
         e.preventDefault();
         e.stopPropagation();
         seekToSeconds(next);
-        announce("Zaman: " + formatTime(next) + " / " + formatTime(dur));
+        announce("Zaman: " + formatTime(Math.max(0, next - wb.start)) + " / " + formatTime(wb.dur));
       }
     });
   }
@@ -1116,6 +1161,13 @@
     dom.volumeRange.addEventListener("change", syncToScorm);
   }
 
+  function updateCaptionsButtonVisibility() {
+    const cues = currentSlide().captions || [];
+    const hasCaptions = cues.length > 0;
+    dom.captionsBtn.hidden = !hasCaptions;
+    if (!hasCaptions) dom.captionOverlay.hidden = true;
+  }
+
   function updateActiveCaption() {
     const cues = currentSlide().captions || [];
     if (!state.captionsEnabled || cues.length === 0) {
@@ -1132,6 +1184,8 @@
   }
 
   function toggleCaptions() {
+    const cues = currentSlide().captions || [];
+    if (cues.length === 0) return;
     state.captionsEnabled = !state.captionsEnabled;
     dom.captionsBtn.setAttribute("aria-pressed", String(state.captionsEnabled));
     const lbl = state.captionsEnabled ? "Başlıkları gizle (Ctrl+Alt+C)" : "Başlıkları göster (Ctrl+Alt+C)";
