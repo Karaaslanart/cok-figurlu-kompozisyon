@@ -827,6 +827,40 @@ body.sidebar-closed .sidebar {
   background: transparent;
 }
 
+/* Subtle, flat, stage-proportional border via flush ::after overlay (zero corner gap, zero gradient, zero shadow) */
+.art-frame.is-sketch-framed .art-media-wrap {
+  border: none;
+  box-shadow: none !important;
+  background: transparent;
+  overflow: hidden;
+}
+
+.art-frame.is-sketch-framed .art-media-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: max(1px, calc(var(--u) * 0.28)) solid var(--sketch-border, #beb9b0);
+  box-shadow: none !important;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.art-frame.is-sketch-framed .art-media-wrap > img.art-main-img {
+  border-radius: inherit;
+}
+
+.art-frame.is-tool-padded .art-media-wrap {
+  padding: calc(var(--u) * 2.2);
+  background: #ffffff;
+}
+
+.art-frame.is-tool-padded .art-media-wrap > img.art-main-img {
+  border-radius: 0;
+  object-fit: contain;
+  background: #ffffff;
+}
+
 .art-badge {
   position: absolute;
   top: calc(var(--u) * 1.2);
@@ -2037,54 +2071,31 @@ body.sidebar-closed .sidebar {
   display: none;
 }
 
-/* Sahne 11 — Side-by-side method selection (keeps BOTH drawings visible + ticks right tonal half) */
-.studio-method-pick-layer {
-  position: absolute;
-  inset: 0;
-  border-radius: calc(var(--u) * 3.4);
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 5;
+/* Sahne 11 — Side-by-side method selection in TWO separate flat-framed cards */
+.studio-method-pair {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  width: 100%;
+  gap: 2.4cqw !important;
 }
 
-.studio-method-dim-left {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 50%;
-  background: rgba(255, 255, 255, 0.42);
-  opacity: 0;
-  transition: opacity 0.45s ease;
+.studio-method-card {
+  transition: opacity 0.42s ease, transform 0.35s ease;
 }
 
-.studio-method-highlight-right {
-  position: absolute;
-  top: 3%;
-  bottom: 3%;
-  left: 51%;
-  right: 2.5%;
-  border-radius: calc(var(--u) * 2.2);
-  border: 3px solid #16a34a;
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85) inset, 0 0 18px rgba(22, 163, 74, 0.32);
-  opacity: 0;
-  transform: scale(0.97);
-  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+.studio-method-pair.has-pick .studio-method-card.is-left {
+  opacity: 0.56;
 }
 
-.studio-method-wrap.has-pick .studio-method-dim-left {
-  opacity: 1;
-}
-
-.studio-method-wrap.has-pick .studio-method-highlight-right {
-  opacity: 1;
-  transform: scale(1);
+.studio-method-pair.has-pick .studio-method-card.is-right .art-frame.is-sketch-framed .art-media-wrap::after {
+  border-color: #1e6b66;
 }
 
 .studio-method-tick {
-  top: 5.5% !important;
-  right: 4.5% !important;
-  z-index: 7;
+  top: calc(var(--u) * 1.4) !important;
+  right: calc(var(--w) * 1.2) !important;
+  z-index: 9;
 }
 
 .studio-photo-grid {
@@ -2747,6 +2758,7 @@ body.sidebar-closed .sidebar {
 }
 
 .gallery-row.cols-1 { grid-template-columns: minmax(0, 62%); justify-content: center; }
+.gallery-row.cols-1.is-wide-single { grid-template-columns: minmax(0, 74%); justify-content: center; }
 .gallery-row.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .gallery-row.cols-2x2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3200,11 +3212,34 @@ body.sidebar-closed .sidebar {
    SAHNE 10: SIRA SİZDE 1 — PARK KOMPOZİSYON OLUŞTURMA (Sürükle-Bırak)
    ========================================================================== */
 
+.park-scene-body {
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 0.4cqh;
+  gap: 1.8cqh;
+}
+
+.park-subtitle {
+  margin: 0;
+  width: 100%;
+  flex: 0 0 auto;
+  text-align: center;
+  font-family: "Open Sans", var(--cs-font);
+  font-size: calc(var(--u) * 3.05);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--cs-brand-dark);
+  letter-spacing: -0.01em;
+}
+
 .park-dnd-wrap {
   display: grid;
-  grid-template-columns: 1.85fr 0.72fr;
+  grid-template-columns: 58.5cqw 24.5cqw;
   gap: 1.8cqw;
-  height: 100%;
+  height: 58.5cqh;
+  flex: 0 0 auto;
+  align-items: stretch;
+  justify-content: center;
   min-height: 0;
 }
 
@@ -3443,36 +3478,50 @@ body.sidebar-closed .sidebar {
 .park-palette-col {
   display: flex;
   flex-direction: column;
-  gap: 1cqh;
-  padding: 1.4cqh 1.1cqw;
+  gap: 0.9cqh;
+  padding: 1.25cqh 1.05cqw;
   background: #f6fbfa;
   border: 1.5px solid #cde1df;
   border-radius: 1.8cqh;
+  height: 100%;
   min-height: 0;
-  overflow-y: auto;
+  overflow: hidden;
 }
 
 .park-palette-head {
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 1.85cqh;
+  font-size: 1.8cqh;
   font-weight: 700;
   color: var(--cs-brand-dark);
 }
 
+.park-grid-slot {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
 .park-pieces-grid {
+  flex: 1 1 auto;
+  min-height: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.9cqw;
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: 0.7cqh 0.8cqw;
 }
 
 .park-piece-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.5cqh;
-  padding: 0.9cqh 0.5cqw;
+  justify-content: center;
+  gap: 0.3cqh;
+  padding: 0.45cqh 0.4cqw;
+  min-height: 0;
   background: #ffffff;
   border: 1.5px solid #d2e3e1;
   border-radius: 1.3cqh;
@@ -3489,16 +3538,17 @@ body.sidebar-closed .sidebar {
 
 .park-piece-thumb {
   width: 100%;
-  height: 7.4cqh;
+  height: 6.8cqh;
   object-fit: contain;
   pointer-events: none;
 }
 
 .park-piece-name {
-  font-size: 1.48cqh;
+  font-size: 1.44cqh;
   font-weight: 700;
   color: #1f2937;
   text-align: center;
+  line-height: 1.1;
 }
 
 .park-drag-ghost {
@@ -3584,7 +3634,29 @@ body.sidebar-closed .sidebar {
   border-radius: calc(var(--u) * 3.4);
   overflow: hidden;
   border: none;
+  box-shadow: none;
   transition: all 0.25s ease;
+}
+
+.studio-choice-card.is-sketch-framed {
+  border: none;
+  box-shadow: none !important;
+  background: transparent;
+}
+
+.studio-choice-card.is-sketch-framed::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: max(1px, calc(var(--u) * 0.28)) solid var(--sketch-border, #b8bec4);
+  box-shadow: none !important;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.studio-choice-card.is-sketch-framed img.bg {
+  border-radius: inherit;
 }
 
 .studio-choice-card.is-picked {
@@ -3704,6 +3776,23 @@ body.sidebar-closed .sidebar {
   box-shadow: none;
   user-select: none;
   touch-action: none;
+}
+
+.compare-slider-box.is-sketch-framed {
+  border: none;
+  box-shadow: none !important;
+  background: transparent;
+}
+
+.compare-slider-box.is-sketch-framed::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: max(1px, calc(var(--u) * 0.28)) solid var(--sketch-border, #b8bec4);
+  box-shadow: none !important;
+  pointer-events: none;
+  z-index: 6;
 }
 
 .compare-img-base,

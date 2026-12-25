@@ -1108,20 +1108,64 @@
     return fallbackCaption ? stripItalicMarkers(fallbackCaption).trim() : "";
   }
 
+  /* Thin harmonious solid borders for white-paper sketches & drawing tools (zero gradient, zero shadow) */
+  const SKETCH_BORDER_TONES = {
+    "assets/images/s03_02_panel_1.webp": "#bfb8ad",
+    "assets/images/s03_02_panel_2.webp": "#bfb8ad",
+    "assets/images/s03_02_panel_3.webp": "#bfb8ad",
+    "assets/images/s03_03_gozlem.webp": "#bfb8ad",
+    "assets/images/s03_04_sahne.webp": "#bfb8ad",
+    "assets/images/s03_04_c.webp": "#bdb8af",
+    "assets/images/s03_04_a.webp": "#bdb8af",
+    "assets/images/s03_04_b.webp": "#b8b4ad",
+    "assets/images/pd_07_allers_sut_arabasi.webp": "#b5b9bd",
+    "assets/images/s07_araclar.webp": "#b7bdc3",
+    "assets/images/s07_arac_kursun.webp": "#b2bcc6",
+    "assets/images/s07_arac_fuzen.webp": "#b6b8ba",
+    "assets/images/s07_arac_sangin.webp": "#c6aaa0",
+    "assets/images/s11_03_pazar.webp": "#b7bbbf",
+    "assets/images/s11_03_park.webp": "#b7bbbf",
+    "assets/images/s11_03_okul.webp": "#b7bbbf",
+    "assets/images/s11_03_durak.webp": "#b7bbbf",
+    "assets/images/s11_04_yontem_yanyana.webp": "#b7bbbf",
+    "assets/images/s11_04_yontem_sol_cizgisel.webp": "#b7bbbf",
+    "assets/images/s11_04_yontem_sag_tonal.webp": "#b7bbbf",
+    "assets/images/s11_07_eskizler.webp": "#bbb6ad",
+    "assets/images/s11_08_taslak_hafif.webp": "#b7bbbf",
+    "assets/images/s11_09_ortusme_isaretli.webp": "#b7bbbf",
+    "assets/images/s11_10_perspektif_isaretli.webp": "#b7bbbf",
+    "assets/images/s11_12_isik_isaretli.webp": "#b7bbbf",
+    "assets/images/s11_13_odak_isaretli.webp": "#b7bbbf",
+    "assets/images/s11_14_tonal.webp": "#b5b9bd",
+    "assets/images/s11_15_tamamlanmis.webp": "#b5b9bd",
+    "assets/images/s12_04_asamalar.webp": "#bfb8ad"
+  };
+
+  const TOOL_PADDED_IMAGES = {
+    "assets/images/s07_arac_kursun.webp": true,
+    "assets/images/s07_arac_fuzen.webp": true,
+    "assets/images/s07_arac_sangin.webp": true
+  };
+
   function createArtFrame(opts, ctx) {
     const hasCaption = Boolean(opts.showCaption && opts.caption);
     const plainCaption = stripItalicMarkers(opts.caption || "");
     const normBadge = (opts.badge || "").trim().toLowerCase();
     const normCap = plainCaption.trim().toLowerCase();
     const showBadge = Boolean(opts.badge && !(hasCaption && normBadge === normCap));
+    const sketchTone = opts.borderColor || (opts.src && SKETCH_BORDER_TONES[opts.src]) || "";
+    const isToolPadded = Boolean(opts.src && TOOL_PADDED_IMAGES[opts.src]);
 
     const frame = document.createElement("div");
     frame.className =
       "art-frame" +
       (opts.contain ? " is-contain" : "") +
       (hasCaption ? " has-caption" : "") +
-      (opts.zoomable !== false ? " is-zoomable" : "");
+      (opts.zoomable !== false ? " is-zoomable" : "") +
+      (sketchTone ? " is-sketch-framed" : "") +
+      (isToolPadded ? " is-tool-padded" : "");
     if (opts.extraClass) frame.classList.add(opts.extraClass);
+    if (sketchTone) frame.style.setProperty("--sketch-border", sketchTone);
 
     const mediaWrap = document.createElement("div");
     mediaWrap.className = "art-media-wrap";
@@ -1163,9 +1207,10 @@
     }
 
     const sourceMap = global.COURSE_CONFIG && global.COURSE_CONFIG.imageSources;
-    const sourceUrl = opts.sourceUrl || (sourceMap && opts.src && sourceMap[opts.src]) || "";
+    const sourceUrl = opts.noInfo ? "" : (opts.sourceUrl || (sourceMap && opts.src && sourceMap[opts.src]) || "");
+    const creditText = opts.noInfo ? "" : opts.credit;
 
-    if (sourceUrl || opts.credit) {
+    if (sourceUrl || creditText) {
       const markerWrap = document.createElement("div");
       markerWrap.className = "info-marker-wrap";
 
@@ -1186,10 +1231,11 @@
         link.setAttribute("aria-label", "Görselin orijinal kaynak bağlantısını yeni sekmede aç: " + sourceUrl);
         link.addEventListener("click", function (e) {
           e.stopPropagation();
+          if (ctx && ctx.pause) ctx.pause();
         });
         label.appendChild(link);
       } else {
-        label.textContent = opts.credit;
+        label.textContent = creditText;
       }
 
       const infoBtn = document.createElement("button");
@@ -1204,7 +1250,7 @@
         infoBtn.setAttribute("aria-expanded", String(open));
         label.setAttribute("aria-hidden", String(!open));
         if (open && ctx && ctx.announce) {
-          ctx.announce(sourceUrl ? ("Kaynak bağlantısı: " + sourceUrl) : ("Kaynak bilgisi: " + opts.credit));
+          ctx.announce(sourceUrl ? ("Kaynak bağlantısı: " + sourceUrl) : ("Kaynak bilgisi: " + creditText));
         }
       });
 
@@ -1549,7 +1595,9 @@
       } else {
         const imgs = st.images || [];
         const gallery = document.createElement("div");
-        gallery.className = "gallery-row cols-" + Math.min(4, Math.max(1, imgs.length));
+        gallery.className =
+          "gallery-row cols-" + Math.min(4, Math.max(1, imgs.length)) +
+          (st.stageClass ? " " + st.stageClass : "");
         imgs.forEach(function (im, ii) {
           const card = document.createElement("div");
           card.className = "gallery-card";
@@ -1560,6 +1608,7 @@
             caption: im.caption,
             showCaption: Boolean(im.caption),
             credit: im.credit,
+            noInfo: Boolean(im.noInfo),
             overlay: im.overlay,
             timedHighlights: im.timedHighlights,
             contain: true
@@ -2426,7 +2475,14 @@
     let congratsTimer = null;
 
     const body = document.createElement("div");
-    body.className = "scene-body";
+    body.className = "scene-body park-scene-body";
+
+    if (d.subtitle) {
+      const subHeading = document.createElement("h3");
+      subHeading.className = "park-subtitle";
+      subHeading.textContent = d.subtitle;
+      body.appendChild(subHeading);
+    }
 
     const wrap = document.createElement("div");
     wrap.className = "park-dnd-wrap";
@@ -2525,6 +2581,7 @@
     palHead.appendChild(retryMini);
 
     const gridSlot = document.createElement("div");
+    gridSlot.className = "park-grid-slot";
     palCol.appendChild(palHead);
     palCol.appendChild(gridSlot);
 
@@ -2904,10 +2961,10 @@
           if (tick) tick.hidden = !isSel;
         });
       } else if (st.mode === "method-choice") {
-        const wrapEl = visualPanel.querySelector(".studio-method-wrap");
-        if (!wrapEl) return;
-        wrapEl.classList.toggle("has-pick", picked);
-        const tick = wrapEl.querySelector(".studio-method-tick");
+        const pair = visualPanel.querySelector(".studio-method-pair");
+        if (!pair) return;
+        pair.classList.toggle("has-pick", picked);
+        const tick = pair.querySelector(".studio-method-tick");
         if (tick) tick.hidden = !picked;
       }
     }
@@ -2920,7 +2977,12 @@
         g.className = "studio-choice-grid" + (picked ? " has-pick" : "");
         st.choices.forEach(function (ch, idx) {
           const card = document.createElement("div");
-          card.className = "studio-choice-card is-slide-in" + (picked && ch.selected ? " is-picked" : "");
+          const chTone = SKETCH_BORDER_TONES[ch.src] || "";
+          card.className =
+            "studio-choice-card is-slide-in" +
+            (chTone ? " is-sketch-framed" : "") +
+            (picked && ch.selected ? " is-picked" : "");
+          if (chTone) card.style.setProperty("--sketch-border", chTone);
           card.style.setProperty("--slide-delay", (idx * 220) + "ms");
           card.innerHTML =
             '<img class="bg" src="' + ch.src + '" alt="" />' +
@@ -2948,27 +3010,38 @@
         });
         visualPanel.appendChild(g);
       } else if (st.mode === "method-choice") {
-        const frame = createArtFrame({
-          src: st.image,
-          caption: st.title,
-          credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir.",
-          contain: true,
-          extraClass: "studio-art-animate"
-        }, ctx);
-        frame.style.flex = "1 1 auto";
-        frame.style.height = "100%";
-        const mediaWrap = frame.querySelector(".art-media-wrap") || frame;
-        mediaWrap.classList.add("studio-method-wrap");
-        if (picked) mediaWrap.classList.add("has-pick");
+        const pair = document.createElement("div");
+        pair.className = "gallery-row cols-2 studio-method-pair" + (picked ? " has-pick" : "");
 
-        const pickOverlay = document.createElement("div");
-        pickOverlay.className = "studio-method-pick-layer";
-        pickOverlay.innerHTML =
-          '<div class="studio-method-dim-left" aria-hidden="true"></div>' +
-          '<div class="studio-method-highlight-right" aria-hidden="true"></div>' +
-          '<img class="studio-picked-tick studio-method-tick" src="assets/ui/12_secenek_DOGRU_100.webp" alt="Tonal Yöntem Seçildi"' + (picked ? "" : " hidden") + ' />';
-        mediaWrap.appendChild(pickOverlay);
-        visualPanel.appendChild(frame);
+        const items = [
+          { src: st.leftImage || st.image, cls: "is-left", selected: false },
+          { src: st.rightImage || st.image, cls: "is-right", selected: true }
+        ];
+        items.forEach(function (it, idx) {
+          const card = document.createElement("div");
+          card.className = "gallery-card studio-method-card " + it.cls;
+          card.style.setProperty("--delay", (idx * 120) + "ms");
+          const frame = createArtFrame({
+            src: it.src,
+            showCaption: false,
+            credit: "Bu görsel yapay zekâ araçlarından yararlanılarak üretilmiştir.",
+            contain: true
+          }, ctx);
+          if (it.selected) {
+            const mediaWrap = frame.querySelector(".art-media-wrap") || frame;
+            const tick = document.createElement("img");
+            tick.className = "studio-picked-tick studio-method-tick";
+            tick.src = "assets/ui/12_secenek_DOGRU_100.webp";
+            tick.alt = "Tonal Yöntem Seçildi";
+            tick.hidden = !picked;
+            mediaWrap.appendChild(tick);
+          }
+          card.appendChild(frame);
+          pair.appendChild(card);
+        });
+
+        visualPanel.appendChild(pair);
+        setupEqualHeightRow(pair);
       } else {
         const frame = createArtFrame({
           src: st.image,
@@ -3087,7 +3160,8 @@
         const stage = document.createElement("div");
         stage.className = "compare-slider-stage";
         const box = document.createElement("div");
-        box.className = "compare-slider-box";
+        box.className = "compare-slider-box is-sketch-framed";
+        box.style.setProperty("--sketch-border", "#c8cbce");
         box.innerHTML =
           '<img class="compare-img-base" src="' + st.rightImage + '" alt="" />' +
           '<div class="compare-clip"><img class="compare-img-top" src="' + st.leftImage + '" alt="" /></div>' +

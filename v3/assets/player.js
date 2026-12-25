@@ -1729,6 +1729,9 @@
     }
 
     document.addEventListener("click", function (e) {
+      if (e.target && e.target.closest && e.target.closest(".info-marker-link")) {
+        pausePlayback();
+      }
       if (state.speedPopoverOpen && !dom.speedWrapper.contains(e.target)) setSpeedPopover(false);
       if (state.volumePopoverOpen && !dom.volumeWrapper.contains(e.target)) setVolumePopover(false);
     });
