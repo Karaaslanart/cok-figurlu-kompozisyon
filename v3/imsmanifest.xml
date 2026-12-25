@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="YEGITEK26GS120201" version="1.0"
+  xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+  xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd
+                      http://www.imsglobal.org/xsd/imsmd_rootv1p2p1 imsmd_rootv1p2p1.xsd
+                      http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+  </metadata>
+  <organizations default="ORG_YEGITEK26GS120201">
+    <organization identifier="ORG_YEGITEK26GS120201">
+      <title>Çok Figürlü Kompozisyon Çizimi</title>
+      <item identifier="ITEM_01" identifierref="RES_01" isvisible="true">
+        <title>Çok Figürlü Kompozisyon Çizimi</title>
+      </item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="RES_01" type="webcontent" adlcp:scormtype="sco" href="story.html">
+      <file href="assets/audio/scene_01.wav" />
+      <file href="assets/audio/scene_02.wav" />
+      <file href="assets/audio/scene_03.wav" />
+      <file href="assets/audio/scene_04.wav" />
+      <file href="assets/audio/scene_05.wav" />
+      <file href="assets/audio/scene_06.wav" />
+      <file href="assets/audio/scene_07.wav" />
+      <file href="assets/audio/scene_08.wav" />
+      <file href="assets/audio/scene_09.wav" />
+      <file href="assets/audio/scene_10.wav" />
+      <file href="assets/audio/scene_11.wav" />
+      <file href="assets/audio/scene_12.wav" />
+      <file href="assets/audio/scene_13.wav" />
+      <file href="assets/audio/scene_14.wav" />
+      <file href="assets/audio/scene_15.wav" />
+      <file href="assets/images/pd_04_millet_basak.webp" />
+      <file href="assets/images/pd_04_renoir_moulin.webp" />
+      <file href="assets/images/pd_05_jacque_ufakliklar.webp" />
+      <file href="assets/images/pd_06_boilly_atolye.webp" />
+      <file href="assets/images/pd_06_boilly_turk_bahcesi.webp" />
+      <file href="assets/images/pd_06_bruegel_koy_dugunu.webp" />
+      <file href="assets/images/pd_06_calli_zeybekler.webp" />
+      <file href="assets/images/pd_06_homer_kirbac.webp" />
+      <file href="assets/images/pd_06_kauffmann_aeneis.webp" />
+      <file href="assets/images/pd_07_allers_sut_arabasi.webp" />
+      <file href="assets/images/pd_07_degas_cassatt_arka.webp" />
+      <file href="assets/images/pd_07_degas_cassatt_on.webp" />
+      <file href="assets/images/pd_07_degas_ince.webp" />
+      <file href="assets/images/pd_07_degas_kalin.webp" />
+      <file href="assets/images/pd_07_degas_tarama.webp" />
+      <file href="assets/images/pd_07_mich_kontur.webp" />
+      <file href="assets/images/pd_07_mich_sag_tarama.webp" />
+      <file href="assets/images/pd_07_mich_tarama.webp" />
+      <file href="assets/images/pd_07_michelangelo_uc_figur.webp" />
+      <file href="assets/images/pd_07_millet_odun.webp" />
+      <file href="assets/images/pd_07_rembrandt_yoksullar.webp" />
+      <file href="assets/images/pd_07_sandby_sangin.webp" />
+      <file href="assets/images/pd_07_vangogh_yipranmis.webp" />
+      <file href="assets/images/pd_08_bazille_aile_bulusmasi.webp" />
+      <file href="assets/images/pd_08_bruegel_avcilar_karda.webp" />
+      <file href="assets/images/pd_08_cristall_piramidal.webp" />
+      <file href="assets/images/pd_08_daumier_vagon.webp" />
+      <file href="assets/images/pd_08_degas_bale_ritim.webp" />
+      <file href="assets/images/pd_08_dikmen_muzisyenler.webp" />
+      <file href="assets/images/pd_08_dikmen_portakal.webp" />
+      <file href="assets/images/pd_08_greuze_kizgin_kadin.webp" />
+      <file href="assets/images/pd_08_raffaello_atina_okulu.webp" />
+      <file href="assets/images/pd_08_rembrandt_cutout.webp" />
+      <file href="assets/images/pd_08_rembrandt_gece_devriyesi.webp" />
+      <file href="assets/images/pd_08_remington_diyagonal.webp" />
+      <file href="assets/images/pd_08_sandby_cutout.webp" />
+      <file href="assets/images/pd_08_sandby_james_gandon.webp" />
+      <file href="assets/images/pd_08_thoma_dairesel.webp" />
+      <file href="assets/images/pd_09_breton_basakcilar.webp" />
+      <file href="assets/images/pd_09_caillebotte_paris.webp" />
+      <file href="assets/images/pd_09_degas_ortusme.webp" />
+      <file href="assets/images/pd_09_harman_arka.webp" />
+      <file href="assets/images/pd_09_harman_on.webp" />
+      <file href="assets/images/pd_09_harman_orta.webp" />
+      <file href="assets/images/pd_09_lewis_ayasofya.webp" />
+      <file href="assets/images/pd_09_namik_ismail_harman.webp" />
+      <file href="assets/images/pd_09_seurat_grande_jatte.webp" />
+      <file href="assets/images/s02_hero.webp" />
+      <file href="assets/images/s03_02_panel_1.webp" />
+      <file href="assets/images/s03_02_panel_2.webp" />
+      <file href="assets/images/s03_02_panel_3.webp" />
+      <file href="assets/images/s03_02_tek_figur.webp" />
+      <file href="assets/images/s03_03_gozlem.webp" />
+      <file href="assets/images/s03_04_a.webp" />
+      <file href="assets/images/s03_04_b.webp" />
+      <file href="assets/images/s03_04_c.webp" />
+      <file href="assets/images/s03_04_sahne.webp" />
+      <file href="assets/images/s03_05_gezintide_kadinlar.webp" />
+      <file href="assets/images/s03_05_madam_x.webp" />
+      <file href="assets/images/s03_05_patates_yiyenler.webp" />
+      <file href="assets/images/s03_05_railway.webp" />
+      <file href="assets/images/s03_05_vangogh_ekici.webp" />
+      <file href="assets/images/s05_det_durus.webp" />
+      <file href="assets/images/s05_det_hareket.webp" />
+      <file href="assets/images/s05_det_iliski.webp" />
+      <file href="assets/images/s05_det_yon.webp" />
+      <file href="assets/images/s05_eksik_1_pazar.webp" />
+      <file href="assets/images/s05_eksik_2_konser.webp" />
+      <file href="assets/images/s05_eksik_3_durak.webp" />
+      <file href="assets/images/s05_eksik_4_kafe.webp" />
+      <file href="assets/images/s05_eksik_5_zeybek.webp" />
+      <file href="assets/images/s05_eksik_6_karpuz.webp" />
+      <file href="assets/images/s05_photo_durak.webp" />
+      <file href="assets/images/s05_photo_durak_cutout.webp" />
+      <file href="assets/images/s05_photo_okul.webp" />
+      <file href="assets/images/s05_photo_okul_cutout.webp" />
+      <file href="assets/images/s05_photo_park.webp" />
+      <file href="assets/images/s05_photo_park_cutout.webp" />
+      <file href="assets/images/s05_photo_pazar.webp" />
+      <file href="assets/images/s05_photo_pazar_cutout.webp" />
+      <file href="assets/images/s05_photo_ufakliklar_ref.webp" />
+      <file href="assets/images/s07_arac_fuzen.webp" />
+      <file href="assets/images/s07_arac_kursun.webp" />
+      <file href="assets/images/s07_arac_sangin.webp" />
+      <file href="assets/images/s07_araclar.webp" />
+      <file href="assets/images/s10_bg_complete.webp" />
+      <file href="assets/images/s10_bg_empty.webp" />
+      <file href="assets/images/s10_fig_boy_walk.webp" />
+      <file href="assets/images/s10_fig_elderly.webp" />
+      <file href="assets/images/s10_fig_father_child.webp" />
+      <file href="assets/images/s10_fig_girl_books.webp" />
+      <file href="assets/images/s10_fig_girls_sit.webp" />
+      <file href="assets/images/s10_item_bench.webp" />
+      <file href="assets/images/s10_item_gazebo.webp" />
+      <file href="assets/images/s10_item_lamp.webp" />
+      <file href="assets/images/s11_03_durak.webp" />
+      <file href="assets/images/s11_03_okul.webp" />
+      <file href="assets/images/s11_03_park.webp" />
+      <file href="assets/images/s11_03_pazar.webp" />
+      <file href="assets/images/s11_04_yontem_tonal.webp" />
+      <file href="assets/images/s11_04_yontem_yanyana.webp" />
+      <file href="assets/images/s11_05_malzemeler.webp" />
+      <file href="assets/images/s11_06_gozlem.webp" />
+      <file href="assets/images/s11_06_pazar_yakin.webp" />
+      <file href="assets/images/s11_07_eskizler.webp" />
+      <file href="assets/images/s11_08_taslak_arka.webp" />
+      <file href="assets/images/s11_08_taslak_hafif.webp" />
+      <file href="assets/images/s11_08_taslak_on.webp" />
+      <file href="assets/images/s11_08_taslak_orta.webp" />
+      <file href="assets/images/s11_09_ortusme.webp" />
+      <file href="assets/images/s11_09_ortusme_isaretli.webp" />
+      <file href="assets/images/s11_10_perspektif_isaretli.webp" />
+      <file href="assets/images/s11_11_kontur.webp" />
+      <file href="assets/images/s11_12_isik.webp" />
+      <file href="assets/images/s11_12_isik_isaretli.webp" />
+      <file href="assets/images/s11_13_odak.webp" />
+      <file href="assets/images/s11_13_odak_isaretli.webp" />
+      <file href="assets/images/s11_14_tonal.webp" />
+      <file href="assets/images/s11_15_tamamlanmis.webp" />
+      <file href="assets/images/s11_pazar_1.webp" />
+      <file href="assets/images/s11_pazar_1_cutout.webp" />
+      <file href="assets/images/s11_pazar_2.webp" />
+      <file href="assets/images/s11_pazar_2_cutout.webp" />
+      <file href="assets/images/s11_pazar_3.webp" />
+      <file href="assets/images/s11_pazar_3_cutout.webp" />
+      <file href="assets/images/s11_pazar_4.webp" />
+      <file href="assets/images/s11_pazar_4_cutout.webp" />
+      <file href="assets/images/s12_02_ogrenci_pano.webp" />
+      <file href="assets/images/s12_03_durak.webp" />
+      <file href="assets/images/s12_03_hazirlik.webp" />
+      <file href="assets/images/s12_03_okul_bahcesi.webp" />
+      <file href="assets/images/s12_03_park.webp" />
+      <file href="assets/images/s12_04_asamalar.webp" />
+      <file href="assets/images/s12_05_cizgisel_park.webp" />
+      <file href="assets/images/s12_05_tonal_park.webp" />
+      <file href="assets/images/s12_06_taslak.webp" />
+      <file href="assets/images/s12_07_sergileme.webp" />
+      <file href="assets/player.css" />
+      <file href="assets/player.js" />
+      <file href="assets/scenes.js" />
+      <file href="assets/scorm-api.js" />
+      <file href="assets/ui/12_degerlendirme_12_1.webp" />
+      <file href="assets/ui/12_degerlendirme_12_2.webp" />
+      <file href="assets/ui/12_degerlendirme_12_3.webp" />
+      <file href="assets/ui/12_secenek_DOGRU_100.webp" />
+      <file href="assets/ui/12_secenek_DOGRU_50.webp" />
+      <file href="assets/ui/12_secenek_DOGRU_70.webp" />
+      <file href="assets/ui/12_secenek_renk_12.webp" />
+      <file href="assets/ui/BANNER-SANDARTLAMA-12.webp" />
+      <file href="assets/ui/buton12_baslamak_icin.webp" />
+      <file href="assets/ui/buton12_devam_et.webp" />
+      <file href="assets/ui/buton12_etkinligi_bitir.webp" />
+      <file href="assets/ui/buton12_geri.webp" />
+      <file href="assets/ui/buton12_ileri.webp" />
+      <file href="assets/ui/buton12_kontrol_et.webp" />
+      <file href="assets/ui/buton12_yeniden_dene.webp" />
+      <file href="assets/video/intro.mp4" />
+      <file href="assets/video/outro_eba.mp4" />
+      <file href="course-config.js" />
+      <file href="story.html" />
+    </resource>
+  </resources>
+</manifest>
