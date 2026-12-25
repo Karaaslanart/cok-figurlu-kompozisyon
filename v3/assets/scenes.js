@@ -365,7 +365,12 @@
 
     if (overlay && typeof overlay.revealAt === "number") {
       layer.dataset.revealAt = String(overlay.revealAt);
-      layer.classList.add("is-awaiting-reveal");
+      if (typeof overlay.hideAt === "number") {
+        layer.dataset.hideAt = String(overlay.hideAt);
+        layer.classList.add("is-windowed-emboss");
+      } else {
+        layer.classList.add("is-awaiting-reveal");
+      }
     }
 
     if (overlay) {
@@ -467,6 +472,35 @@
                 hSvg.appendChild(p);
               });
               stWrap.appendChild(hSvg);
+            }
+          } else if (st.mode === "hand-contour") {
+            if (st.paths && st.paths.length) {
+              const cSvg = svgEl("svg", {
+                class: "fx-hand-contour-svg",
+                viewBox: "0 0 100 100",
+                preserveAspectRatio: "none",
+                "aria-hidden": "true"
+              });
+              const totalSpan = Math.max(0.4, (st.end - st.start) - 0.2);
+              const count = st.paths.length;
+              st.paths.forEach(function (pt, pi) {
+                const t0 = typeof pt.t0 === "number" ? pt.t0 : (st.start + (pi / count) * (totalSpan * 0.75));
+                const t1 = typeof pt.t1 === "number" ? pt.t1 : Math.min(st.end - 0.15, t0 + totalSpan * 0.45);
+                const p = svgEl("path", {
+                  d: pt.d,
+                  pathLength: "100",
+                  class: "fx-contour-stroke",
+                  "stroke-dasharray": "100",
+                  "stroke-dashoffset": "100",
+                  "data-t0": t0.toFixed(3),
+                  "data-t1": t1.toFixed(3)
+                });
+                if (typeof pt.width === "number") {
+                  p.style.strokeWidth = String(pt.width);
+                }
+                cSvg.appendChild(p);
+              });
+              stWrap.appendChild(cSvg);
             }
           } else {
             const cutImg = document.createElement("img");
@@ -698,14 +732,15 @@
             layer.dataset.lockAt = String(overlay.lockAt);
           }
           const lockIdx = typeof overlay.lockIndex === "number" ? overlay.lockIndex : (overlay.boxes.length - 1);
+          const stepSec = typeof overlay.stepSec === "number" ? overlay.stepSec : 1.1;
           overlay.boxes.forEach(function (bx, i) {
             const r = svgEl("rect", {
               x: bx.x, y: bx.y, width: bx.w, height: bx.h, rx: 2.5,
               class: "fx-scan-box" + (i === lockIdx ? " is-lock-target" : ""),
               "vector-effect": "non-scaling-stroke"
             });
-            r.style.setProperty("--fx-delay", (i * 1.1) + "s");
-            r.style.setProperty("--fx-total", (overlay.boxes.length * 1.1) + "s");
+            r.style.setProperty("--fx-delay", (i * stepSec) + "s");
+            r.style.setProperty("--fx-total", (overlay.boxes.length * stepSec) + "s");
             svg.appendChild(r);
           });
         }
@@ -799,9 +834,16 @@
     });
     rootEl.querySelectorAll(".art-fx-layer[data-reveal-at]").forEach(function (el) {
       const r = parseFloat(el.dataset.revealAt || "0");
-      const shown = sec >= r;
-      el.classList.toggle("is-awaiting-reveal", !shown);
-      el.classList.toggle("is-revealed", shown);
+      const hasHide = el.dataset.hideAt !== undefined;
+      if (hasHide) {
+        const h = parseFloat(el.dataset.hideAt || "999");
+        const active = sec >= r && sec < h;
+        el.classList.toggle("is-emboss-active", active);
+      } else {
+        const shown = sec >= r;
+        el.classList.toggle("is-awaiting-reveal", !shown);
+        el.classList.toggle("is-revealed", shown);
+      }
     });
     rootEl.querySelectorAll(".art-fx-layer.is-lockable-scan[data-lock-at]").forEach(function (el) {
       const l = parseFloat(el.dataset.lockAt || "999");
@@ -833,6 +875,14 @@
               sp.style.opacity = p > 0.01 ? "1" : "0";
               sp.setAttribute("stroke-dashoffset", ((1 - p) * 100).toFixed(1));
             });
+          } else if (activeMode === "hand-contour") {
+            st.querySelectorAll(".fx-contour-stroke").forEach(function (sp) {
+              const t0 = parseFloat(sp.dataset.t0 || "0");
+              const t1 = parseFloat(sp.dataset.t1 || "1");
+              const p = Math.max(0, Math.min(1, (sec - t0) / Math.max(0.05, t1 - t0)));
+              sp.style.opacity = p > 0.01 ? "1" : "0";
+              sp.setAttribute("stroke-dashoffset", ((1 - p) * 100).toFixed(1));
+            });
           }
         }
       });
@@ -841,6 +891,7 @@
       seqLayer.classList.toggle("is-tint-active", anyActive && activeMode === "tint");
       seqLayer.classList.toggle("is-ink-active", anyActive && activeMode === "ink");
       seqLayer.classList.toggle("is-hatch-active", anyActive && activeMode === "hand-hatch");
+      seqLayer.classList.toggle("is-contour-active", anyActive && activeMode === "hand-contour");
     });
   }
 
@@ -1130,10 +1181,12 @@
     "assets/images/s11_04_yontem_yanyana.webp": "#b7bbbf",
     "assets/images/s11_04_yontem_sol_cizgisel.webp": "#b7bbbf",
     "assets/images/s11_04_yontem_sag_tonal.webp": "#b7bbbf",
+    "assets/images/s11_07_eskizler_6.webp": "#bbb6ad",
     "assets/images/s11_07_eskizler.webp": "#bbb6ad",
     "assets/images/s11_08_taslak_hafif.webp": "#b7bbbf",
     "assets/images/s11_09_ortusme_isaretli.webp": "#b7bbbf",
     "assets/images/s11_10_perspektif_isaretli.webp": "#b7bbbf",
+    "assets/images/s11_11_kontur.webp": "#b7bbbf",
     "assets/images/s11_12_isik_isaretli.webp": "#b7bbbf",
     "assets/images/s11_13_odak_isaretli.webp": "#b7bbbf",
     "assets/images/s11_14_tonal.webp": "#b5b9bd",
@@ -1228,12 +1281,17 @@
         link.target = "_blank";
         link.rel = "noopener noreferrer";
         link.textContent = sourceUrl;
-        link.setAttribute("aria-label", "Görselin orijinal kaynak bağlantısını yeni sekmede aç: " + sourceUrl);
+        link.setAttribute("aria-label", "Görselin orijinal kaynak bağlantısını yeni sekmede aç: " + sourceUrl + " (Erişim Tarihi 25.12.2026)");
         link.addEventListener("click", function (e) {
           e.stopPropagation();
-          if (ctx && ctx.pause) ctx.pause();
+          if (ctx && ctx.pauseForExternalLink) ctx.pauseForExternalLink();
+          else if (ctx && ctx.pause) ctx.pause();
         });
         label.appendChild(link);
+        const accessSpan = document.createElement("span");
+        accessSpan.className = "info-marker-access";
+        accessSpan.textContent = " (Erişim Tarihi 25.12.2026)";
+        label.appendChild(accessSpan);
       } else {
         label.textContent = creditText;
       }
@@ -1250,7 +1308,7 @@
         infoBtn.setAttribute("aria-expanded", String(open));
         label.setAttribute("aria-hidden", String(!open));
         if (open && ctx && ctx.announce) {
-          ctx.announce(sourceUrl ? ("Kaynak bağlantısı: " + sourceUrl) : ("Kaynak bilgisi: " + creditText));
+          ctx.announce(sourceUrl ? ("Kaynak bağlantısı: " + sourceUrl + " (Erişim Tarihi 25.12.2026)") : ("Kaynak bilgisi: " + creditText));
         }
       });
 

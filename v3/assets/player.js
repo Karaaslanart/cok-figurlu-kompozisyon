@@ -124,6 +124,7 @@
   let audioSourceAttached = false;
   let lastFocusBeforeModal = null;
   let announceTimer = null;
+  let pausedForTabReturn = false;
 
   /* ========================================================================
      V3 Background Preload & Image.decode() Memory Cache Engine
@@ -882,9 +883,14 @@
           updateSeekbarUI();
         },
         pause: function () {
+          pausedForTabReturn = false;
           pausePlayback();
         },
+        pauseForExternalLink: function () {
+          pauseForTabReturn();
+        },
         play: function () {
+          pausedForTabReturn = false;
           startPlayback();
         },
         registerMediaElement: function (mediaEl) {
@@ -973,6 +979,7 @@
     }
 
     hideStartOverlay();
+    pausedForTabReturn = false;
     hasAutoAdvanced = false;
     state.segmentWindow = null;
     state.elapsed = 0;
@@ -1237,8 +1244,30 @@
     }
   }
 
+  function pauseForTabReturn() {
+    if (!state.isPlaying) return;
+    if (dom.startOverlay && !dom.startOverlay.hidden) return;
+    pausedForTabReturn = true;
+    pausePlayback();
+  }
+
+  function resumeFromTabReturn() {
+    if (!pausedForTabReturn) return;
+    if (document.hidden) return;
+    if (dom.startOverlay && !dom.startOverlay.hidden) {
+      pausedForTabReturn = false;
+      return;
+    }
+    pausedForTabReturn = false;
+    const wb = getWindowBounds();
+    if (state.elapsed < wb.end - 0.12) {
+      startPlayback();
+    }
+  }
+
   function togglePlayPause() {
     hideStartOverlay();
+    pausedForTabReturn = false;
     dom.audioUnlockPill.hidden = true;
     if (state.isPlaying) pausePlayback();
     else startPlayback();
@@ -1246,6 +1275,7 @@
 
   function replaySlide() {
     hideStartOverlay();
+    pausedForTabReturn = false;
     hasAutoAdvanced = false;
     const wb = getWindowBounds();
     state.elapsed = wb.start;
@@ -1730,10 +1760,23 @@
 
     document.addEventListener("click", function (e) {
       if (e.target && e.target.closest && e.target.closest(".info-marker-link")) {
-        pausePlayback();
+        pauseForTabReturn();
       }
       if (state.speedPopoverOpen && !dom.speedWrapper.contains(e.target)) setSpeedPopover(false);
       if (state.volumePopoverOpen && !dom.volumeWrapper.contains(e.target)) setVolumePopover(false);
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) {
+        pauseForTabReturn();
+      } else {
+        resumeFromTabReturn();
+      }
+    });
+    window.addEventListener("focus", function () {
+      resumeFromTabReturn();
+    });
+    window.addEventListener("pageshow", function () {
+      resumeFromTabReturn();
     });
     document.addEventListener("fullscreenchange", updateFullscreenUI);
     window.addEventListener("resize", syncResponsiveMode);

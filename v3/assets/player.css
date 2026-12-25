@@ -918,7 +918,7 @@ body.sidebar-closed .sidebar {
 }
 
 .info-marker-link {
-  display: inline-block;
+  display: inline;
   color: #0f766e;
   font-weight: 600;
   text-decoration: underline;
@@ -926,6 +926,12 @@ body.sidebar-closed .sidebar {
   word-break: break-all;
   overflow-wrap: anywhere;
   cursor: pointer;
+}
+
+.info-marker-access {
+  color: #374151;
+  font-weight: 500;
+  white-space: nowrap;
 }
 
 .info-marker-link:hover,
@@ -1796,6 +1802,45 @@ body.sidebar-closed .sidebar {
   overflow: visible;
 }
 
+/* Sahne 11 2x2 photo grid: keep relief cleanly clipped inside rounded photo corners with tight, soft shadow (zero spill below stage!) */
+.studio-photo-card .art-fx-layer.is-cutout-emboss {
+  overflow: hidden;
+  border-radius: calc(var(--u) * 3.4);
+}
+
+.art-fx-layer.is-windowed-emboss .fx-cutout-dim {
+  animation: none;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 56%, rgba(6, 15, 17, 0.22) 0%, rgba(4, 12, 14, 0.42) 100%);
+  transition: opacity 0.36s ease;
+}
+
+.art-fx-layer.is-windowed-emboss.is-emboss-active .fx-cutout-dim {
+  opacity: 1;
+}
+
+.art-fx-layer.is-windowed-emboss .fx-cutout-img {
+  animation: none;
+  opacity: 0;
+  transform: translateY(0) scale(1);
+  filter: brightness(1) contrast(1) drop-shadow(0 0 0 rgba(0, 0, 0, 0));
+  transition:
+    opacity 0.28s ease,
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.38s ease;
+}
+
+.art-fx-layer.is-windowed-emboss.is-emboss-active .fx-cutout-img {
+  opacity: 1;
+  transform: translateY(var(--cutout-lift, -1.4%)) scale(var(--cutout-scale, 1.055));
+  filter:
+    brightness(1.08)
+    contrast(1.05)
+    saturate(1.05)
+    drop-shadow(0 1px 2px rgba(255, 246, 218, 0.4))
+    drop-shadow(0 4px 8px rgba(0, 0, 0, 0.44));
+}
+
 .fx-cutout-dim {
   position: absolute;
   inset: 0;
@@ -2021,6 +2066,35 @@ body.sidebar-closed .sidebar {
   stroke: rgba(32, 15, 5, 0.76);
   stroke-width: 0.36;
   stroke-linecap: round;
+  opacity: 0;
+}
+
+/* Sahne 07 — Live Hand-Drawn Fine Outer Contour (Michelangelo Right Figure) */
+.art-fx-layer.is-cutout-sequence.is-contour-active .fx-cutout-seq-dim {
+  background: rgba(252, 248, 240, 0.22);
+  opacity: 1;
+}
+
+.fx-hand-contour-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.fx-cutout-stage.is-mode-hand-contour.is-active .fx-hand-contour-svg {
+  opacity: 1;
+}
+
+.fx-contour-stroke {
+  fill: none;
+  stroke: rgba(44, 21, 9, 0.84);
+  stroke-width: 0.27;
+  stroke-linecap: round;
+  stroke-linejoin: round;
   opacity: 0;
 }
 

@@ -123,7 +123,8 @@ window.COURSE_CONFIG = {
     "assets/images/s11_pazar_3.webp": "Pazar tezgâhının arkasından bakıldığında önde sebze-meyve seçen üç müşterinin eğilmiş duruşlarını ve satıcıyla iletişimini gösteren pazar fotoğrafı.",
     "assets/images/s11_pazar_4.webp": "Yakın plan pazar sahnesinde satıcının domates poşetini anneye uzatması ve küçük çocuğun elmalara uzanmasıyla figürler arası etkileşimi gösteren fotoğraf.",
     "assets/images/s11_08_taslak_hafif.webp": "Seçilen pazar yeri eskizinin resim kâğıdına çok hafif kurşun kalem çizgileriyle aktarılmış ilk taslağı; ön, orta ve arka plandaki figür ve tezgâh yerleşimlerini gösterir.",
-    "assets/images/s11_06_gozlem.webp": "Pazar yerindeki satıcı, yürüyen müşteriler ve çocuk figürlerinin farklı duruş, hareket ve etkileşimlerini yan yana gösteren üçlü gözlem etüdü.",
+    "assets/images/s11_06_gozlem.webp": "Pazar yerindeki satıcı, yürüyen müşteriler ve çocuk figürlerinin farklı duruş, hareket ve etkileşimlerini yan yana gösteren gözlem etüdü.",
+    "assets/images/s11_07_eskizler_6.webp": "Eskiz defteri üzerinde pazar yeri konusunun altı farklı açı ve kadrajda küçük kompozisyon taslakları.",
     "assets/images/s11_07_eskizler.webp": "Aynı pazar yeri konusunun dört farklı kadraj ve figür yerleşimiyle denendiği dörtlü küçük eskiz çalışması.",
     "assets/images/s11_09_ortusme.webp": "Pazar yeri kompozisyonunun resim kâğıdına hafif çizgilerle aktarılmış, ön-orta-arka plan yapısını gösteren ilk taslak çizimi.",
     "assets/images/s11_09_ortusme_isaretli.webp": "Pazar yeri taslağı üzerinde ön, orta ve arka plandaki figür gruplarının ve örtüşme ilişkilerinin çizim işaretleriyle vurgulandığı çalışma.",
@@ -715,8 +716,136 @@ window.COURSE_CONFIG = {
                         [94.0, 73.0, 84.5, 78.5, 0.25]
                       ]
                     },
-                    { start: 18.4, end: 20.9, mode: "ink", cutoutSrc: "assets/images/pd_07_mich_kontur.webp" },
-                    { start: 20.9, end: 23.5, mode: "ink", cutoutSrc: "assets/images/pd_07_mich_tarama.webp" }
+                    {
+                      start: 18.4,
+                      end: 20.9,
+                      mode: "hand-contour",
+                      paths: [
+                        /* 1) Baş & yüz profili (üstten çeneye ve enseye) */
+                        {
+                          d: "M 74.6 3.7 C 71.8 4.0, 70.1 5.4, 69.7 7.6 C 69.3 9.0, 69.6 10.2, 70.0 11.2 L 69.4 12.2 C 69.6 13.4, 70.6 14.5, 71.2 15.1",
+                          t0: 18.45,
+                          t1: 18.95,
+                          width: 0.28
+                        },
+                        {
+                          d: "M 74.6 3.7 C 77.6 3.7, 80.5 5.0, 81.6 7.0 C 82.0 8.6, 81.3 10.6, 80.0 12.6",
+                          t0: 18.55,
+                          t1: 19.00,
+                          width: 0.27
+                        },
+                        /* 2) Sol omuz, kol ve sol etek dış konturu */
+                        {
+                          d: "M 71.0 14.9 C 69.2 14.1, 66.8 13.7, 65.0 14.7 C 63.2 15.8, 62.2 18.3, 62.0 21.2 C 61.9 23.6, 62.8 25.8, 63.8 27.8 C 63.5 29.5, 62.1 31.2, 61.0 33.4 C 60.4 35.2, 60.5 37.2, 61.2 38.6 C 61.5 41.2, 61.6 44.8, 62.0 48.6 C 62.6 53.0, 64.4 57.6, 66.8 61.8 C 67.8 64.8, 68.5 67.8, 69.3 71.2 C 69.8 72.8, 70.5 73.8, 71.6 74.6",
+                          t0: 18.92,
+                          t1: 19.95,
+                          width: 0.27
+                        },
+                        /* 3) Sağ omuz, pelerin kıvrımı ve sağ etek dış konturu */
+                        {
+                          d: "M 80.0 12.6 C 83.2 13.0, 86.2 14.8, 88.6 17.6 C 90.0 19.8, 90.8 22.0, 91.0 24.4 C 92.8 25.0, 94.4 26.8, 95.1 29.6 C 95.5 32.4, 94.6 35.5, 93.0 38.2 C 91.4 41.6, 89.8 46.2, 87.8 51.8 C 85.8 57.4, 83.8 63.2, 82.4 68.4 C 81.6 71.6, 80.7 74.0, 79.4 75.4",
+                          t0: 19.05,
+                          t1: 20.10,
+                          width: 0.27
+                        },
+                        /* 4) Alt etek ucu ve ayak konturu */
+                        {
+                          d: "M 71.6 74.6 C 73.2 75.5, 74.6 76.0, 75.6 76.2 C 74.8 78.0, 73.9 79.8, 73.1 81.2 C 74.6 81.9, 77.2 81.8, 79.6 81.0 C 80.3 80.2, 79.8 78.2, 79.0 76.6 L 79.4 75.4",
+                          t0: 19.95,
+                          t1: 20.48,
+                          width: 0.25
+                        }
+                      ]
+                    },
+                    {
+                      start: 20.9,
+                      end: 23.5,
+                      mode: "hand-contour",
+                      paths: [
+                        /* 1) Çene hattı, yaka ve omuzdan inen iç kıvrım */
+                        {
+                          d: "M 71.8 15.1 C 74.0 15.0, 76.2 14.0, 78.2 12.6",
+                          t0: 20.95,
+                          t1: 21.30,
+                          width: 0.24
+                        },
+                        {
+                          d: "M 72.2 18.2 C 73.8 18.6, 75.4 18.5, 76.6 17.8",
+                          t0: 21.05,
+                          t1: 21.38,
+                          width: 0.23
+                        },
+                        {
+                          d: "M 82.5 14.5 C 79.8 18.2, 77.2 21.6, 74.6 24.6",
+                          t0: 21.15,
+                          t1: 21.60,
+                          width: 0.24
+                        },
+                        /* 2) Kıvrılan kol, dirsek, önkol ve manşet iç yapısı */
+                        {
+                          d: "M 66.5 14.8 C 67.5 18.5, 69.2 21.8, 70.8 25.0",
+                          t0: 21.25,
+                          t1: 21.70,
+                          width: 0.25
+                        },
+                        {
+                          d: "M 69.2 26.8 C 73.2 25.6, 77.5 24.6, 81.2 24.5",
+                          t0: 21.45,
+                          t1: 21.92,
+                          width: 0.25
+                        },
+                        {
+                          d: "M 64.8 27.8 C 67.2 31.2, 72.6 31.0, 79.4 29.0 C 82.8 28.0, 86.0 27.2, 88.5 26.6",
+                          t0: 21.55,
+                          t1: 22.10,
+                          width: 0.25
+                        },
+                        {
+                          d: "M 80.2 24.6 C 80.8 26.2, 81.2 27.6, 81.5 28.8",
+                          t0: 21.85,
+                          t1: 22.12,
+                          width: 0.23
+                        },
+                        /* 3) Bel ve kalça çevresindeki çapraz pelerin kıvrımları */
+                        {
+                          d: "M 61.6 35.8 C 66.2 36.8, 72.5 35.6, 78.5 32.8 C 82.2 31.0, 85.4 29.4, 88.4 28.0",
+                          t0: 21.80,
+                          t1: 22.38,
+                          width: 0.25
+                        },
+                        {
+                          d: "M 61.8 38.4 C 67.6 38.6, 74.4 36.6, 80.4 33.8 C 83.8 32.2, 86.4 30.8, 88.8 29.6",
+                          t0: 21.95,
+                          t1: 22.52,
+                          width: 0.24
+                        },
+                        /* 4) Bacak ve uzun giysi dökümünün iç yapı çizgileri */
+                        {
+                          d: "M 64.6 40.5 C 65.5 47.2, 67.2 54.0, 69.6 60.4",
+                          t0: 22.15,
+                          t1: 22.75,
+                          width: 0.24
+                        },
+                        {
+                          d: "M 87.8 34.0 C 83.0 40.4, 78.2 47.5, 74.4 55.2 C 72.4 59.4, 71.0 62.6, 70.2 64.2",
+                          t0: 22.20,
+                          t1: 22.90,
+                          width: 0.25
+                        },
+                        {
+                          d: "M 67.2 62.2 C 69.0 64.8, 71.8 65.2, 74.0 63.2",
+                          t0: 22.65,
+                          t1: 23.02,
+                          width: 0.24
+                        },
+                        {
+                          d: "M 86.2 39.2 C 84.4 47.4, 82.0 55.6, 79.8 63.6 C 78.8 67.4, 78.2 70.4, 77.6 73.2",
+                          t0: 22.35,
+                          t1: 23.05,
+                          width: 0.24
+                        }
+                      ]
+                    }
                   ]
                 }
               }
@@ -1466,7 +1595,8 @@ window.COURSE_CONFIG = {
                 src: "assets/images/s11_pazar_1.webp",
                 overlay: {
                   type: "cutout-emboss",
-                  revealAt: 31.8,
+                  revealAt: 31.6,
+                  hideAt: 33.0,
                   cutoutSrc: "assets/images/s11_pazar_1_cutout.webp",
                   origin: "55% 68%",
                   scale: 1.055,
@@ -1477,7 +1607,8 @@ window.COURSE_CONFIG = {
                 src: "assets/images/s11_pazar_2.webp",
                 overlay: {
                   type: "cutout-emboss",
-                  revealAt: 32.9,
+                  revealAt: 33.05,
+                  hideAt: 34.45,
                   cutoutSrc: "assets/images/s11_pazar_2_cutout.webp",
                   origin: "55% 66%",
                   scale: 1.055,
@@ -1488,7 +1619,8 @@ window.COURSE_CONFIG = {
                 src: "assets/images/s11_pazar_3.webp",
                 overlay: {
                   type: "cutout-emboss",
-                  revealAt: 34.0,
+                  revealAt: 34.5,
+                  hideAt: 35.9,
                   cutoutSrc: "assets/images/s11_pazar_3_cutout.webp",
                   origin: "55% 64%",
                   scale: 1.055,
@@ -1499,7 +1631,8 @@ window.COURSE_CONFIG = {
                 src: "assets/images/s11_pazar_4.webp",
                 overlay: {
                   type: "cutout-emboss",
-                  revealAt: 35.1,
+                  revealAt: 35.95,
+                  hideAt: 37.35,
                   cutoutSrc: "assets/images/s11_pazar_4_cutout.webp",
                   origin: "48% 58%",
                   scale: 1.055,
@@ -1509,21 +1642,29 @@ window.COURSE_CONFIG = {
             ]
           },
           {
-            id: "st_gozlem_etut",
+            id: "st_fikirler",
             startTime: 37.5,
-            stageLabel: "Gözlem ve Etüt",
-            title: "Karakalem Pazar Karakter Etütleri",
+            stageLabel: "Kompozisyon Fikirleri",
+            title: "Farklı Kompozisyon Fikirleri ve Küçük Eskizler",
+            image: "assets/images/s11_07_eskizler_6.webp"
+          },
+          {
+            id: "st_gozlem_etut",
+            startTime: 43.0,
+            stageLabel: "Figür Etütleri",
+            title: "Figürlerin Büyüklük, Yön ve Yerleşim Etütleri",
             image: "assets/images/s11_06_gozlem.webp"
           },
           {
             id: "st_eskizler",
-            startTime: 43.5,
-            stageLabel: "Eskiz Çalışması",
-            title: "Küçük Eskizlerle Kompozisyon Seçimi",
+            startTime: 48.2,
+            stageLabel: "Kompozisyon Seçimi",
+            title: "Konuyu En İyi Anlatan Düzenlemenin Seçimi",
             image: "assets/images/s11_07_eskizler.webp",
             overlay: {
               type: "scan-boxes",
-              lockAt: 49.3,
+              stepSec: 0.55,
+              lockAt: 50.5,
               lockIndex: 3,
               boxes: [
                 { x: 9.5, y: 6.5, w: 36, h: 39 },
