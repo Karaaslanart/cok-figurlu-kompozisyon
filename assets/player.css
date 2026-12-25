@@ -42,6 +42,7 @@ body {
   padding: 0;
   width: 100%;
   height: 100%;
+  height: 100dvh;
   overflow: hidden;
   background-color: var(--cs-bg-canvas);
   color: var(--cs-text-base);
@@ -62,10 +63,14 @@ button {
    ========================================================================== */
 
 .player-frame {
-  position: relative;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
   display: flex;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
+  height: var(--app-vh, 100dvh);
   background: var(--cs-bg-canvas);
   overflow: hidden;
 }
@@ -385,6 +390,7 @@ body.sidebar-closed .sidebar {
 .slide-window {
   position: relative;
   width: min(100%, calc((100vh - 126px) * 16 / 9));
+  width: min(100%, calc((100dvh - 126px) * 16 / 9));
   aspect-ratio: 16 / 9;
   container-type: size;
   background: #ffffff;
@@ -4309,9 +4315,82 @@ body.sidebar-closed .sidebar {
   :root { --cs-sidebar-width: 260px; }
 }
 
+@media (max-width: 768px) {
+  .top-bar {
+    flex: 0 0 54px;
+    height: 54px;
+    padding-right: 12px;
+  }
+  .hamburger-btn { height: 54px; }
+  .slide-container { padding: 0 4px; }
+  .slide-window {
+    width: min(100%, calc((100vh - 120px) * 16 / 9));
+    width: min(100%, calc((100dvh - 120px) * 16 / 9));
+  }
+
+  /* Articulate Mobile Bottom Player Bar: full-width top seekbar + evenly spaced icon row */
+  .bottom-bar {
+    position: relative;
+    flex: 0 0 auto;
+    height: auto;
+    min-height: 60px;
+    padding: 12px 6px calc(8px + env(safe-area-inset-bottom, 0px)) 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background: var(--cs-bg-canvas);
+    z-index: 45;
+  }
+  .playback-controls,
+  .misc-controls {
+    display: contents;
+  }
+  .seekbar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -10px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    z-index: 48;
+  }
+  .seekbar-track {
+    height: 3.5px;
+    border-radius: 0;
+    background-color: #d1d5db;
+  }
+  .seekbar-fill {
+    border-radius: 0;
+  }
+  .seekbar-thumb {
+    width: 14px;
+    height: 14px;
+    margin-top: -7px;
+    right: -7px;
+  }
+  .play-pause-btn,
+  .control-btn {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+  }
+  .play-pause-btn .cs-icon,
+  .control-btn .cs-icon {
+    transform: scale(1.22);
+  }
+  .volume-popover {
+    bottom: calc(100% + 14px);
+  }
+  .speed-popover {
+    bottom: calc(100% + 14px);
+    right: -14px;
+  }
+}
+
 @media (max-width: 600px) {
   :root { --cs-sidebar-width: 245px; }
-  .primary-area { flex: 0 0 100vw; width: 100vw; }
+  .primary-area { flex: 0 0 100%; width: 100%; }
   body.sidebar-open .sidebar-backdrop { display: block; left: var(--cs-sidebar-width); }
 }
 

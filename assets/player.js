@@ -445,8 +445,16 @@
     dom.hamburger.setAttribute("aria-expanded", String(open));
   }
 
+  function syncViewportHeight() {
+    const vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
+    if (vh && vh > 200) {
+      document.documentElement.style.setProperty("--app-vh", Math.round(vh) + "px");
+    }
+  }
+
   let wasPhone = window.innerWidth <= 600;
   function syncResponsiveMode() {
+    syncViewportHeight();
     const isPhone = window.innerWidth <= 600;
     dom.body.classList.toggle("floating-sidebar", isPhone);
     if (isPhone && !wasPhone) setSidebarOpen(false);
@@ -1388,6 +1396,10 @@
     });
     document.addEventListener("fullscreenchange", updateFullscreenUI);
     window.addEventListener("resize", syncResponsiveMode);
+    window.addEventListener("orientationchange", syncResponsiveMode);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", syncViewportHeight);
+    }
 
     bindMediaEvents(audioEl);
 
