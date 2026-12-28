@@ -1701,13 +1701,28 @@
      ======================================================================== */
   function renderQuiz(slide, host, ctx) {
     const questions = slide.data.questions;
+    const unlockAt = typeof slide.data.unlockAt === "number" ? slide.data.unlockAt : 0;
+    let quizUnlocked = unlockAt <= 0;
     let qIdx = 0;
     let selectedOpt = null;
     let solvedCurrent = false;
+    let currentOptList = null;
+    let currentOptBtns = [];
 
     const body = document.createElement("div");
     body.className = "scene-body";
     host.appendChild(body);
+
+    function syncQuizLock() {
+      if (currentOptList) {
+        currentOptList.classList.toggle("is-intro-locked", !quizUnlocked);
+      }
+      currentOptBtns.forEach(function (b) {
+        b.disabled = !quizUnlocked;
+        b.setAttribute("aria-disabled", String(!quizUnlocked));
+        b.classList.toggle("is-intro-locked", !quizUnlocked);
+      });
+    }
 
     function drawQuestion() {
       const q = questions[qIdx];
@@ -1760,7 +1775,7 @@
         btn.querySelector("span:last-child").textContent = opt.text;
         btn.setAttribute("aria-label", opt.id + " seçeneği: " + opt.text);
         btn.addEventListener("click", function () {
-          if (solvedCurrent) return;
+          if (!quizUnlocked || solvedCurrent) return;
           selectedOpt = opt.id;
           optBtns.forEach(function (b) {
             const isSel = b.dataset.optId === opt.id;
@@ -1790,7 +1805,7 @@
       const btnSlot = document.createElement("div");
 
       const checkBtn = createImgButton("assets/ui/buton12_kontrol_et.webp", "Kontrol Et", function () {
-        if (!selectedOpt || solvedCurrent) return;
+        if (!quizUnlocked || !selectedOpt || solvedCurrent) return;
         const chosenBtn = optBtns.find(function (b) { return b.dataset.optId === selectedOpt; });
         if (selectedOpt === q.correct) {
           solvedCurrent = true;
@@ -1844,10 +1859,26 @@
       layout.appendChild(left);
       layout.appendChild(right);
       body.appendChild(layout);
+
+      currentOptList = optList;
+      currentOptBtns = optBtns;
+      syncQuizLock();
     }
 
     drawQuestion();
-    return {};
+    return {
+      onTimeUpdate: function (sec) {
+        if (unlockAt <= 0) return;
+        const shouldUnlock = sec >= unlockAt;
+        if (shouldUnlock && !quizUnlocked) {
+          quizUnlocked = true;
+          syncQuizLock();
+        } else if (!shouldUnlock && quizUnlocked && qIdx === 0 && !selectedOpt && !solvedCurrent && sec < 0.35) {
+          quizUnlocked = false;
+          syncQuizLock();
+        }
+      }
+    };
   }
 
   /* ========================================================================

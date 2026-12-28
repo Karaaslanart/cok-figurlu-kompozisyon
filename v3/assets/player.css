@@ -3048,6 +3048,16 @@ body.sidebar-closed .sidebar {
 .quiz-opt-btn.is-selected { border-color: var(--cs-brand-dark); background: #dff1f0; font-weight: 600; }
 .quiz-opt-btn.is-correct { border-color: #16a34a; background: #ecfdf5; color: #14532d; }
 .quiz-opt-btn.is-wrong { border-color: #dc2626; background: #fef2f2; color: #7f1d1d; animation: uiShake 0.36s ease; }
+.quiz-opt-btn.is-intro-locked,
+.quiz-opt-btn.is-intro-locked:hover,
+.quiz-opt-btn.is-intro-locked:focus-visible,
+.quiz-opt-btn.is-intro-locked:active {
+  cursor: default;
+  pointer-events: none;
+  opacity: 0.72;
+  border-color: #cde0df;
+  background: #f8fbfb;
+}
 
 .quiz-opt-letter {
   flex: 0 0 auto;

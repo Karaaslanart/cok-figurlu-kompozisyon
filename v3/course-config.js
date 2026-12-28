@@ -328,6 +328,7 @@ window.COURSE_CONFIG = {
         { start: 2.2, end: 7.5, text: "Ekrandaki soruları inceleyerek doğru seçenekleri işaretleyiniz." }
       ],
       data: {
+        unlockAt: 7.0,
         questions: [
           {
             id: "q1",
@@ -1828,7 +1829,7 @@ window.COURSE_CONFIG = {
             id: "s12_sergi",
             startTime: 47.8,
             images: [
-              { src: "assets/images/s12_07_sergileme.webp", caption: "Paylaşım ve Sergileme" }
+              { src: "assets/images/s12_07_sergileme.webp" }
             ]
           }
         ]
