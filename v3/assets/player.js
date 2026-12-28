@@ -588,7 +588,7 @@
 
   function isCurrentSlideNextLocked() {
     const s = currentSlide();
-    if (s.requiresCompletion && !state.completedActivities.has(s.id)) return true;
+    if (s.requiresCompletion && !s.allowNextBeforeComplete && !state.completedActivities.has(s.id)) return true;
     const nextSlide = config.slides[state.currentIndex + 1];
     if (nextSlide && isSlideLocked(nextSlide)) return true;
     return false;

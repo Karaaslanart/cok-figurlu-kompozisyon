@@ -321,6 +321,7 @@ window.COURSE_CONFIG = {
       group: null,
       type: "quiz",
       requiresCompletion: true,
+      allowNextBeforeComplete: true,
       resetOnRevisit: true,
       audio: "assets/audio/scene_04.wav",
       duration: 7.5,
