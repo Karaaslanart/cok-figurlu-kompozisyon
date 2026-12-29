@@ -805,6 +805,18 @@ body.sidebar-closed .sidebar {
   border-radius: calc(var(--u) * 3.4);
 }
 
+/* Görsellerde sağ tık / sürükleyip kaydet / uzun basma kaydetme koruması */
+img,
+video,
+.art-media-wrap,
+.lightbox-content img,
+.park-canvas-box {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 /* Tight aspect-matched oval corners for artworks (ZERO white/gray letterbox frame!) */
 .art-frame.is-contain {
   container-type: size;

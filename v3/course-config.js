@@ -295,8 +295,8 @@ window.COURSE_CONFIG = {
             startTime: 25.8,
             mode: "slide-sequence",
             images: [
-              { revealAt: 25.8, src: "assets/images/s03_05_vangogh_ekici.webp", caption: "Vincent van Gogh, *Darı Ekici*, 1881, Van Gogh Müzesi, Amsterdam, Hollanda", credit: "Vincent van Gogh, Darı Ekici, 1881, Van Gogh Müzesi, Amsterdam, Hollanda" },
-              { revealAt: 29.5, src: "assets/images/s03_05_patates_yiyenler.webp", caption: "Vincent van Gogh, *Patates Yiyenler*, 1885, Ulusal Sanat Galerisi, ABD", credit: "Vincent van Gogh, Patates Yiyenler, 1885, Ulusal Sanat Galerisi, ABD" }
+              { revealAt: 25.8, src: "assets/images/s03_05_vangogh_ekici.webp", caption: "Vincent van Gogh (Vinsent van Gog), *Ekici (Millet’den [Mile])*, 1881, Van Gogh Müzesi, Amsterdam", credit: "Vincent van Gogh (Vinsent van Gog), Ekici (Millet’den [Mile]), 1881, Van Gogh Müzesi, Amsterdam" },
+              { revealAt: 29.5, src: "assets/images/s03_05_patates_yiyenler.webp", caption: "Vincent van Gogh, *Patates Yiyenler*, 1885, taş baskı, Ulusal Sanat Galerisi, Washington", credit: "Vincent van Gogh, Patates Yiyenler, 1885, taş baskı, Ulusal Sanat Galerisi, Washington" }
             ]
           },
           {
@@ -304,8 +304,8 @@ window.COURSE_CONFIG = {
             startTime: 34.0,
             mode: "slide-sequence",
             images: [
-              { revealAt: 34.0, src: "assets/images/s03_05_madam_x.webp", caption: "Halil Paşa, *Madam X*, 1889, Sakıp Sabancı Müzesi, İstanbul, Türkiye", credit: "Halil Paşa, Madam X, 1889, Sakıp Sabancı Müzesi, İstanbul, Türkiye" },
-              { revealAt: 34.6, src: "assets/images/s03_05_gezintide_kadinlar.webp", caption: "Osman Hamdi Bey, *Gezintide Kadınlar*, 1887, Yapı Kredi Koleksiyonu, İstanbul, Türkiye", credit: "Osman Hamdi Bey, Gezintide Kadınlar, 1887, Yapı Kredi Koleksiyonu, İstanbul, Türkiye" }
+              { revealAt: 34.0, src: "assets/images/s03_05_madam_x.webp", caption: "Halil Paşa, *Madam X*, 1889, Sakıp Sabancı Müzesi, İstanbul", credit: "Halil Paşa, Madam X, 1889, Sakıp Sabancı Müzesi, İstanbul" },
+              { revealAt: 34.6, src: "assets/images/s03_05_gezintide_kadinlar.webp", caption: "Osman Hamdi Bey, *Gezintide Kadınlar*, 1887, Yapı Kredi Koleksiyonu, İstanbul", credit: "Osman Hamdi Bey, Gezintide Kadınlar, 1887, Yapı Kredi Koleksiyonu, İstanbul" }
             ]
           }
         ]
@@ -335,8 +335,8 @@ window.COURSE_CONFIG = {
             id: "q1",
             image: {
               src: "assets/images/pd_04_renoir_semsiyeler.webp",
-              caption: "Pierre-Auguste Renoir, *Şemsiyeler*, yak. 1881–1886, National Gallery, Londra, Birleşik Krallık",
-              credit: "Pierre-Auguste Renoir, Şemsiyeler, yak. 1881–1886, National Gallery, Londra, Birleşik Krallık"
+              caption: "Pierre-Auguste Renoir (Piyer Ogüst Renuar), *Şemsiyeler*, yak. 1881–1886, Ulusal Galeri, Londra",
+              credit: "Pierre-Auguste Renoir (Piyer Ogüst Renuar), Şemsiyeler, yak. 1881–1886, Ulusal Galeri, Londra"
             },
             prompt: "Çok figürlü bir kompozisyonda arka plandaki figürler için aşağıdakilerden hangisi doğrudur?",
             options: [
@@ -353,8 +353,8 @@ window.COURSE_CONFIG = {
             id: "q2",
             image: {
               src: "assets/images/pd_04_millet_basak.webp",
-              caption: "Jean-François Millet, *Başak Toplayanlar*, yak. 1855–1856, Metropolitan Sanat Müzesi, ABD",
-              credit: "Jean-François Millet, Başak Toplayanlar, yak. 1855–1856, Metropolitan Sanat Müzesi, ABD"
+              caption: "Jean-François Millet (Jan Fransua Mile), *Başak Toplayanlar*, yak. 1855–1856, Metropolitan Sanat Müzesi, New York",
+              credit: "Jean-François Millet (Jan Fransua Mile), Başak Toplayanlar, yak. 1855–1856, Metropolitan Sanat Müzesi, New York"
             },
             prompt: "Çok figürlü bir kompozisyonda figürler arasında kalan boşluklar için aşağıdakilerden hangisi doğrudur?",
             options: [
@@ -419,8 +419,8 @@ window.COURSE_CONFIG = {
           },
           {
             src: "assets/images/pd_05_jacque_ufakliklar.webp",
-            label: "Charles-Émile Jacque, *Ufaklıklar!*, 1864, Metropolitan Sanat Müzesi, ABD",
-            credit: "Charles-Émile Jacque, Ufaklıklar!, 1864, Metropolitan Sanat Müzesi, ABD"
+            label: "Charles-Émile Jacque (Şarl Emil Jak), *Ufaklıklar!*, 1864, Metropolitan Sanat Müzesi, New York",
+            credit: "Charles-Émile Jacque (Şarl Emil Jak), Ufaklıklar!, 1864, Metropolitan Sanat Müzesi, New York"
           }
         ],
         obsRowImages: [
@@ -484,10 +484,10 @@ window.COURSE_CONFIG = {
           {
             startTime: 0,
             src: "assets/images/pd_06_bruegel_koy_dugunu.webp",
-            caption: "Pieter Bruegel the Elder, *Köy Düğünü*, yak. 1567, Kunsthistorisches Museum, Avusturya",
+            caption: "Yaşlı Pieter Bruegel (Piter Brögel), *Köy Düğünü*, yak. 1567, Sanat Tarihi Müzesi, Viyana",
             title: "Köy Düğünü (yak. 1567)",
-            artist: "Pieter Bruegel the Elder",
-            credit: "Pieter Bruegel the Elder, Köy Düğünü, yak. 1567, Kunsthistorisches Museum, Avusturya",
+            artist: "Yaşlı Pieter Bruegel",
+            credit: "Yaşlı Pieter Bruegel (Piter Brögel), Köy Düğünü, yak. 1567, Sanat Tarihi Müzesi, Viyana",
             timedHighlights: [
               {
                 start: 2.5,
@@ -514,10 +514,10 @@ window.COURSE_CONFIG = {
           {
             startTime: 14.0,
             src: "assets/images/pd_06_homer_kirbac.webp",
-            caption: "Winslow Homer, *Kırbaç Şaklatma*, 1872, Metropolitan Sanat Müzesi, ABD",
+            caption: "Winslow Homer (Vinslov Homır), *Kırbaç Şaklatma*, 1872, Metropolitan Sanat Müzesi, New York",
             title: "Kırbaç Şaklatma (1872)",
             artist: "Winslow Homer",
-            credit: "Winslow Homer, Kırbaç Şaklatma, 1872, Metropolitan Sanat Müzesi, ABD",
+            credit: "Winslow Homer (Vinslov Homır), Kırbaç Şaklatma, 1872, Metropolitan Sanat Müzesi, New York",
             timedHighlights: [
               {
                 start: 15.6,
@@ -536,7 +536,7 @@ window.COURSE_CONFIG = {
           {
             startTime: 20.0,
             src: "assets/images/pd_06_calli_zeybekler.webp",
-            caption: "İbrahim Çallı, *Zeybekler Kurtuluş Savaşı’nda*, 1923, Ankara Resim ve Heykel Müzesi, Ankara, Türkiye",
+            caption: "İbrahim Çallı, *Zeybekler Kurtuluş Savaşı’nda*, 1923, Ankara Resim ve Heykel Müzesi",
             title: "Zeybekler Kurtuluş Savaşında (1923)",
             artist: "İbrahim Çallı",
             timedHighlights: [
@@ -556,10 +556,10 @@ window.COURSE_CONFIG = {
           {
             startTime: 25.5,
             src: "assets/images/pd_06_boilly_turk_bahcesi.webp",
-            caption: "Louis-Léopold Boilly, *Türk Bahçesine Giriş*, yak. 1810–1812, J. Paul Getty Müzesi, ABD",
+            caption: "Louis-Léopold Boilly (Lui Leopold Buayi), *Türk Bahçesine Giriş*, yak. 1810–1812, J. Paul Getty Müzesi, Los Angeles",
             title: "Türk Bahçesine Giriş (yak. 1810–1812)",
             artist: "Louis-Léopold Boilly",
-            credit: "Louis-Léopold Boilly, Türk Bahçesine Giriş, yak. 1810–1812, J. Paul Getty Müzesi, ABD",
+            credit: "Louis-Léopold Boilly (Lui Leopold Buayi), Türk Bahçesine Giriş, yak. 1810–1812, J. Paul Getty Müzesi, Los Angeles",
             timedHighlights: [
               {
                 start: 27.1,
@@ -578,10 +578,10 @@ window.COURSE_CONFIG = {
           {
             startTime: 34.0,
             src: "assets/images/pd_06_kauffmann_aeneis.webp",
-            caption: "Angelica Kauffmann, *Vergilius, Augustus ve Octavia’ya Aeneis Destanı’nı Okurken*, 1788, Devlet Ermitaj Müzesi, Sankt-Peterburg, Rusya",
+            caption: "Angelica Kauffmann (Anjelika Kaufman), *Vergilius, Augustus ve Octavia’ya Aeneis Destanı’nı Okurken*, 1788, Devlet Ermitaj Müzesi, St. Petersburg",
             title: "Vergilius, Augustus ve Octavia’ya Aeneis Destanı’nı Okurken (1788)",
             artist: "Angelica Kauffmann",
-            credit: "Angelica Kauffmann, Vergilius, Augustus ve Octavia’ya Aeneis Destanı’nı Okurken, 1788, Devlet Ermitaj Müzesi, Sankt-Peterburg, Rusya",
+            credit: "Angelica Kauffmann (Anjelika Kaufman), Vergilius, Augustus ve Octavia’ya Aeneis Destanı’nı Okurken, 1788, Devlet Ermitaj Müzesi, St. Petersburg",
             timedHighlights: [
               {
                 start: 35.6,
@@ -649,8 +649,8 @@ window.COURSE_CONFIG = {
             id: "s07_giris",
             startTime: 0,
             images: [
-              { src: "assets/images/pd_07_degas_cassatt_arka.webp", pulseStart: 7.0, pulseEnd: 8.4, caption: "Edgar Degas, *“Louvre’daki Mary Cassatt” İçin Etüt – Arka Yüz*, yak. 1879, Ulusal Sanat Galerisi, ABD", credit: "Edgar Degas, “Louvre’daki Mary Cassatt” İçin Etüt – Arka Yüz, yak. 1879, Ulusal Sanat Galerisi, ABD" },
-              { src: "assets/images/pd_07_rembrandt_yoksullar.webp", pulseStart: 8.4, pulseEnd: 9.9, caption: "Rembrandt van Rijn, *Kapıda Sadaka Alan Yoksullar*, 1648, Ulusal Sanat Galerisi, ABD", credit: "Rembrandt van Rijn, Kapıda Sadaka Alan Yoksullar, 1648, Ulusal Sanat Galerisi, ABD" }
+              { src: "assets/images/pd_07_degas_cassatt_arka.webp", pulseStart: 7.0, pulseEnd: 8.4, caption: "Edgar Degas (Edgar Döga), *Louvre’daki Mary Cassatt İçin Etüt – Arka Yüz*, yak. 1879, Ulusal Sanat Galerisi, Washington", credit: "Edgar Degas (Edgar Döga), Louvre’daki Mary Cassatt İçin Etüt – Arka Yüz, yak. 1879, Ulusal Sanat Galerisi, Washington" },
+              { src: "assets/images/pd_07_rembrandt_yoksullar.webp", pulseStart: 8.4, pulseEnd: 9.9, caption: "Rembrandt van Rijn (Rembrant van Rayn), *Kapıda Sadaka Alan Yoksullar*, 1648, Ulusal Sanat Galerisi, Washington", credit: "Rembrandt van Rijn (Rembrant van Rayn), Kapıda Sadaka Alan Yoksullar, 1648, Ulusal Sanat Galerisi, Washington" }
             ]
           },
           {
@@ -659,8 +659,8 @@ window.COURSE_CONFIG = {
             images: [
               {
                 src: "assets/images/pd_07_michelangelo_uc_figur.webp",
-                caption: "Michelangelo Buonarroti, *Elleri Birleştirilmiş Üç Dökümlü Figür*, 1496–1503, Teylers Müzesi, Haarlem, Hollanda",
-                credit: "Michelangelo Buonarroti, Elleri Birleştirilmiş Üç Dökümlü Figür (A 022 recto), 1496–1503, Teylers Müzesi, Haarlem, Hollanda",
+                caption: "Michelangelo Buonarroti (Mikelancelo Buonarroti), *Elleri Birleştirilmiş Üç Dökümlü Figür*, 1496–1503, Teylers Müzesi, Haarlem",
+                credit: "Michelangelo Buonarroti (Mikelancelo Buonarroti), Elleri Birleştirilmiş Üç Dökümlü Figür, 1496–1503, Teylers Müzesi, Haarlem",
                 overlay: {
                   type: "cutout-sequence",
                   stages: [
@@ -862,8 +862,8 @@ window.COURSE_CONFIG = {
             images: [
               {
                 src: "assets/images/pd_07_degas_cassatt_arka.webp",
-                caption: "Edgar Degas, *“Louvre’daki Mary Cassatt” İçin Etüt – Arka Yüz*, yak. 1879, Ulusal Sanat Galerisi, ABD",
-                credit: "Edgar Degas, “Louvre’daki Mary Cassatt” İçin Etüt – Arka Yüz, yak. 1879, Ulusal Sanat Galerisi, ABD",
+                caption: "Edgar Degas, *Louvre’daki Mary Cassatt İçin Etüt – Arka Yüz*, yak. 1879, Ulusal Sanat Galerisi, Washington",
+                credit: "Edgar Degas, Louvre’daki Mary Cassatt İçin Etüt – Arka Yüz, yak. 1879, Ulusal Sanat Galerisi, Washington",
                 overlay: {
                   type: "cutout-sequence",
                   stages: [
@@ -881,8 +881,8 @@ window.COURSE_CONFIG = {
             images: [
               {
                 src: "assets/images/pd_07_allers_sut_arabasi.webp",
-                caption: "Christian Wilhelm Allers, *Berlin’de C. Bolle Mandırası’nın Süt Arabası*, 1889, “Spreeathener” adlı kitap, Almanya",
-                credit: "Christian Wilhelm Allers, Berlin’de C. Bolle Mandırası’nın Süt Arabası, 1889, “Spreeathener” adlı kitap, Almanya",
+                caption: "Christian Wilhelm Allers (Kristiyan Vilhelm Allers), *Berlin’de C. Bolle Mandırası’nın Süt Arabası*, 1889, “Spreeathener” adlı kitap, Almanya",
+                credit: "Christian Wilhelm Allers (Kristiyan Vilhelm Allers), Berlin’de C. Bolle Mandırası’nın Süt Arabası, 1889, “Spreeathener” adlı kitap, Almanya",
                 timedHighlights: [
                   {
                     start: 37.8,
@@ -953,7 +953,7 @@ window.COURSE_CONFIG = {
             startTime: 60.0,
             images: [
               { src: "assets/images/s07_arac_kursun.webp", caption: "Dereceli Kurşun Kalemler (2B – 6B)", noInfo: true },
-              { src: "assets/images/pd_07_vangogh_yipranmis.webp", caption: "Vincent van Gogh, *Yıpranmış*, 1882, Van Gogh Müzesi, Amsterdam, Hollanda", credit: "Vincent van Gogh, Yıpranmış, 1882, Van Gogh Müzesi, Amsterdam, Hollanda" }
+              { src: "assets/images/pd_07_vangogh_yipranmis.webp", caption: "Vincent van Gogh, *Yıpranmış*, 1882, Van Gogh Müzesi, Amsterdam", credit: "Vincent van Gogh, Yıpranmış, 1882, Van Gogh Müzesi, Amsterdam" }
             ]
           },
           {
@@ -961,7 +961,7 @@ window.COURSE_CONFIG = {
             startTime: 67.8,
             images: [
               { src: "assets/images/s07_arac_fuzen.webp", caption: "Füzen (Kömür Kalem)", noInfo: true },
-              { src: "assets/images/pd_07_millet_odun.webp", caption: "Jean-François Millet, *Odun Taşıyan Kadınlar*, yak. 1858, Metropolitan Sanat Müzesi, ABD", credit: "Jean-François Millet, Odun Taşıyan Kadınlar, yak. 1858, Metropolitan Sanat Müzesi, ABD" }
+              { src: "assets/images/pd_07_millet_odun.webp", caption: "Jean-François Millet, *Odun Taşıyan Kadınlar*, yak. 1858, Metropolitan Sanat Müzesi, New York", credit: "Jean-François Millet, Odun Taşıyan Kadınlar, yak. 1858, Metropolitan Sanat Müzesi, New York" }
             ]
           },
           {
@@ -969,7 +969,7 @@ window.COURSE_CONFIG = {
             startTime: 73.8,
             images: [
               { src: "assets/images/s07_arac_sangin.webp", caption: "Sangin (Kiremit Rengi)", noInfo: true },
-              { src: "assets/images/pd_07_sandby_sangin.webp", caption: "Paul Sandby, *Biri Kırbaç Tutan İki Adam*, yak. 1754, Yale Britanya Sanatı Merkezi, ABD", credit: "Paul Sandby, Biri Kırbaç Tutan İki Adam, yak. 1754, Yale Britanya Sanatı Merkezi, ABD" }
+              { src: "assets/images/pd_07_sandby_sangin.webp", caption: "Paul Sandby (Pol Sendbi), *Biri Kırbaç Tutan İki Adam*, yak. 1754, Yale Britanya Sanatı Merkezi, New Haven", credit: "Paul Sandby (Pol Sendbi), Biri Kırbaç Tutan İki Adam, yak. 1754, Yale Britanya Sanatı Merkezi, New Haven" }
             ]
           }
         ]
@@ -1022,8 +1022,8 @@ window.COURSE_CONFIG = {
             artworks: [
               {
                 src: "assets/images/pd_08_raffaello_atina_okulu.webp",
-                caption: "Raffaello Sanzio, *Atina Okulu*, 1509–1511, Vatikan Müzeleri, Vatikan",
-                credit: "Raffaello Sanzio, Atina Okulu, 1509–1511, Vatikan Müzeleri, Vatikan",
+                caption: "Raffaello Sanzio (Rafaello Santsiyo), *Atina Okulu*, 1509–1511, Vatikan Müzeleri, Vatikan",
+                credit: "Raffaello Sanzio (Rafaello Santsiyo), Atina Okulu, 1509–1511, Vatikan Müzeleri, Vatikan",
                 overlay: {
                   type: "symmetry-balance",
                   revealAt: 10.6,
@@ -1034,8 +1034,8 @@ window.COURSE_CONFIG = {
               },
               {
                 src: "assets/images/pd_08_bruegel_avcilar_karda.webp",
-                caption: "Pieter Bruegel the Elder, *Avcılar Karda*, 1565, Kunsthistorisches Museum, Avusturya",
-                credit: "Pieter Bruegel the Elder, Avcılar Karda, 1565, Kunsthistorisches Museum, Avusturya",
+                caption: "Yaşlı Pieter Bruegel, *Avcılar Karda*, 1565, Sanat Tarihi Müzesi, Viyana",
+                credit: "Yaşlı Pieter Bruegel, Avcılar Karda, 1565, Sanat Tarihi Müzesi, Viyana",
                 overlay: {
                   type: "asymmetry-balance",
                   revealAt: 13.4,
@@ -1058,8 +1058,8 @@ window.COURSE_CONFIG = {
             artworks: [
               {
                 src: "assets/images/pd_08_rembrandt_gece_devriyesi.webp",
-                caption: "Rembrandt van Rijn, *Gece Devriyesi*, 1642, Rijksmuseum, Hollanda",
-                credit: "Rembrandt van Rijn, Gece Devriyesi, 1642, Rijksmuseum, Hollanda",
+                caption: "Rembrandt van Rijn, *Gece Devriyesi*, 1642, Devlet Müzesi (Rijksmuseum), Amsterdam",
+                credit: "Rembrandt van Rijn, Gece Devriyesi, 1642, Devlet Müzesi (Rijksmuseum), Amsterdam",
                 overlay: {
                   type: "cutout-emboss",
                   revealAt: 24.4,
@@ -1071,8 +1071,8 @@ window.COURSE_CONFIG = {
               },
               {
                 src: "assets/images/pd_08_sandby_james_gandon.webp",
-                caption: "Paul Sandby, *James Gandon ve Ailesi*, 1780, Yale Britanya Sanatı Merkezi, ABD",
-                credit: "Paul Sandby, James Gandon ve Ailesi, 1780, Yale Britanya Sanatı Merkezi, ABD",
+                caption: "Paul Sandby, *James Gandon ve Ailesi*, 1780, Yale Britanya Sanatı Merkezi, New Haven",
+                credit: "Paul Sandby, James Gandon ve Ailesi, 1780, Yale Britanya Sanatı Merkezi, New Haven",
                 overlay: {
                   type: "cutout-emboss",
                   revealAt: 26.2,
@@ -1096,7 +1096,7 @@ window.COURSE_CONFIG = {
                 artworks: [
                   {
                     src: "assets/images/pd_08_dikmen_portakal.webp",
-                    caption: "Halil Dikmen, *Portakal Toplayanlar*, 1959, Ankara Resim ve Heykel Müzesi, Ankara, Türkiye",
+                    caption: "Halil Dikmen, *Portakal Toplayanlar*, 1959, Ankara Resim ve Heykel Müzesi",
                     overlay: {
                       type: "gaze-arrows",
                       revealAt: 38.6,
@@ -1112,8 +1112,8 @@ window.COURSE_CONFIG = {
                   },
                   {
                     src: "assets/images/pd_08_greuze_kizgin_kadin.webp",
-                    caption: "Jean-Baptiste Greuze, *Kızgın Kadın*, yak. 1785, Metropolitan Sanat Müzesi, ABD",
-                    credit: "Jean-Baptiste Greuze, Kızgın Kadın, yak. 1785, Metropolitan Sanat Müzesi, ABD",
+                    caption: "Jean-Baptiste Greuze (Jan-Batist Gröz), *Kızgın Kadın*, yak. 1785, Metropolitan Sanat Müzesi, New York",
+                    credit: "Jean-Baptiste Greuze (Jan-Batist Gröz), Kızgın Kadın, yak. 1785, Metropolitan Sanat Müzesi, New York",
                     overlay: {
                       type: "gaze-arrows",
                       revealAt: 39.2,
@@ -1131,20 +1131,20 @@ window.COURSE_CONFIG = {
                 artworks: [
                   {
                     src: "assets/images/pd_08_cristall_piramidal.webp",
-                    caption: "Joshua Cristall, *Kapı Önünde Aile*, Tarihsiz, Yale Britanya Sanatı Merkezi, ABD",
-                    credit: "Joshua Cristall, Kapı Önünde Aile, Tarihsiz, Yale Britanya Sanatı Merkezi, ABD",
+                    caption: "Joshua Cristall (Coşua Kristal), *Kapı Önünde Aile*, Tarihsiz, Yale Britanya Sanatı Merkezi, New Haven",
+                    credit: "Joshua Cristall (Coşua Kristal), Kapı Önünde Aile, Tarihsiz, Yale Britanya Sanatı Merkezi, New Haven",
                     overlay: { type: "triangle", points: "59,35 31,92 78,92" }
                   },
                   {
                     src: "assets/images/pd_08_thoma_dairesel.webp",
-                    caption: "Hans Thoma, *Halka Olup Dans Eden Çocuklar*, 1872, Karlsruhe Devlet Sanat Galerisi, Almanya",
-                    credit: "Hans Thoma, Halka Olup Dans Eden Çocuklar, 1872, Karlsruhe Devlet Sanat Galerisi, Almanya",
+                    caption: "Hans Thoma (Hans Toma), *Halka Olup Dans Eden Çocuklar*, 1872, Karlsruhe Devlet Sanat Galerisi",
+                    credit: "Hans Thoma (Hans Toma), Halka Olup Dans Eden Çocuklar, 1872, Karlsruhe Devlet Sanat Galerisi",
                     overlay: { type: "circle", cx: 51, cy: 50, rx: 38, ry: 31 }
                   },
                   {
                     src: "assets/images/pd_08_remington_diyagonal.webp",
-                    caption: "Frederic Remington, *Touchdown, Yale – Princeton Maçı*, 1890, Yale Üniversitesi Sanat Galerisi, ABD",
-                    credit: "Frederic Remington, Touchdown, Yale – Princeton Maçı, 1890, Yale Üniversitesi Sanat Galerisi, ABD",
+                    caption: "Frederic Remington (Frederik Remingtın), *Touchdown, Yale – Princeton Maçı*, 1890, Yale Üniversitesi Sanat Galerisi, New Haven",
+                    credit: "Frederic Remington (Frederik Remingtın), Touchdown, Yale – Princeton Maçı, 1890, Yale Üniversitesi Sanat Galerisi, New Haven",
                     overlay: { type: "diagonal", x1: 91, y1: 35, x2: 20, y2: 88 }
                   }
                 ]
@@ -1160,8 +1160,8 @@ window.COURSE_CONFIG = {
             artworks: [
               {
                 src: "assets/images/pd_08_degas_bale_ritim.webp",
-                caption: "Edgar Degas, *Sahnede Bale Provası*, yak. 1874, Metropolitan Sanat Müzesi, ABD",
-                credit: "Edgar Degas, Sahnede Bale Provası, yak. 1874, Metropolitan Sanat Müzesi, ABD",
+                caption: "Edgar Degas, *Sahnede Bale Provası*, yak. 1874, Metropolitan Sanat Müzesi, New York",
+                credit: "Edgar Degas, Sahnede Bale Provası, yak. 1874, Metropolitan Sanat Müzesi, New York",
                 overlay: {
                   type: "rhythm",
                   revealAt: 61.8,
@@ -1176,8 +1176,8 @@ window.COURSE_CONFIG = {
               },
               {
                 src: "assets/images/pd_08_daumier_vagon.webp",
-                caption: "Honoré Daumier, *Üçüncü Mevki Vagon*, 1864, Walters Sanat Müzesi, ABD",
-                credit: "Honoré Daumier, Üçüncü Mevki Vagon, 1864, Walters Sanat Müzesi, ABD",
+                caption: "Honoré Daumier (Onore Domiye), *Üçüncü Mevki Vagon*, 1864, Walters Sanat Müzesi, Baltimore",
+                credit: "Honoré Daumier (Onore Domiye), Üçüncü Mevki Vagon, 1864, Walters Sanat Müzesi, Baltimore",
                 overlay: {
                   type: "rhythm",
                   revealAt: 62.4,
@@ -1204,12 +1204,12 @@ window.COURSE_CONFIG = {
             artworks: [
               {
                 src: "assets/images/pd_08_bazille_aile_bulusmasi.webp",
-                caption: "Frédéric Bazille, *Aile Buluşması*, 1867, Musée d’Orsay, Fransa",
-                credit: "Frédéric Bazille, Aile Buluşması, 1867, Musée d’Orsay, Fransa"
+                caption: "Frédéric Bazille (Frederik Bazil), *Aile Buluşması*, 1867, Orsay Müzesi, Paris",
+                credit: "Frédéric Bazille (Frederik Bazil), Aile Buluşması, 1867, Orsay Müzesi, Paris"
               },
               {
                 src: "assets/images/pd_08_dikmen_muzisyenler.webp",
-                caption: "Halil Dikmen, *Müzisyenler*, yak. 1940–1950, Ankara Resim ve Heykel Müzesi, Ankara, Türkiye"
+                caption: "Halil Dikmen, *Müzisyenler*, yak. 1940–1950, Ankara Resim ve Heykel Müzesi"
               }
             ]
           }
@@ -1259,8 +1259,8 @@ window.COURSE_CONFIG = {
             artworks: [
               {
                 src: "assets/images/pd_09_seurat_grande_jatte.webp",
-                caption: "Georges Seurat, *La Grande Jatte Adasında Bir Pazar Öğleden Sonrası*, 1884–1886, Art Institute of Chicago, ABD",
-                credit: "Georges Seurat, La Grande Jatte Adasında Bir Pazar Öğleden Sonrası, 1884–1886, Art Institute of Chicago, ABD",
+                caption: "Georges Seurat (Jorj Söra), *La Grande Jatte Adasında Bir Pazar Öğleden Sonrası*, 1884–1886, Chicago Sanat Enstitüsü",
+                credit: "Georges Seurat (Jorj Söra), La Grande Jatte Adasında Bir Pazar Öğleden Sonrası, 1884–1886, Chicago Sanat Enstitüsü",
                 overlay: {
                   type: "overlap",
                   revealAt: 15.6,
@@ -1274,8 +1274,8 @@ window.COURSE_CONFIG = {
               },
               {
                 src: "assets/images/pd_09_degas_ortusme.webp",
-                caption: "Edgar Degas, *Sahnede Bale Provası*, yak. 1874, Musée d’Orsay, Fransa",
-                credit: "Edgar Degas, Sahnede Bale Provası, yak. 1874, Musée d’Orsay, Fransa",
+                caption: "Edgar Degas, *Sahnede Bale Provası*, yak. 1874, Orsay Müzesi, Paris",
+                credit: "Edgar Degas, Sahnede Bale Provası, yak. 1874, Orsay Müzesi, Paris",
                 overlay: {
                   type: "overlap",
                   revealAt: 16.4,
@@ -1297,8 +1297,8 @@ window.COURSE_CONFIG = {
             artworks: [
               {
                 src: "assets/images/pd_09_caillebotte_paris.webp",
-                caption: "Gustave Caillebotte, *Paris Sokağı; Yağmurlu Gün*, 1877, Art Institute of Chicago, ABD",
-                credit: "Gustave Caillebotte, Paris Sokağı; Yağmurlu Gün, 1877, Art Institute of Chicago, ABD",
+                caption: "Gustave Caillebotte (Güstav Kaybot), *Paris Sokağı; Yağmurlu Gün*, 1877, Chicago Sanat Enstitüsü",
+                credit: "Gustave Caillebotte (Güstav Kaybot), Paris Sokağı; Yağmurlu Gün, 1877, Chicago Sanat Enstitüsü",
                 overlay: {
                   type: "perspective",
                   revealAt: 33.4,
@@ -1319,8 +1319,8 @@ window.COURSE_CONFIG = {
               },
               {
                 src: "assets/images/pd_09_lewis_ayasofya.webp",
-                caption: "John Frederick Lewis, *Saray Kapısından Ayasofya ve Sultan Ahmet Camileri*, 1838, British Library, Londra, Birleşik Krallık",
-                credit: "John Frederick Lewis, Saray Kapısından Ayasofya ve Sultan Ahmet Camileri, 1838, British Library, Londra, Birleşik Krallık",
+                caption: "John Frederick Lewis (Con Frederik Luis), Coke Smyth’in (Kok Smit) eskizinden, *Saray Kapısından Ayasofya ve Sultan Ahmet Camileri*, 1838, taş baskı, Britanya Kütüphanesi, Londra",
+                credit: "John Frederick Lewis (Con Frederik Luis), Coke Smyth’in (Kok Smit) eskizinden, Saray Kapısından Ayasofya ve Sultan Ahmet Camileri, 1838, taş baskı, Britanya Kütüphanesi, Londra",
                 overlay: {
                   type: "atmosphere",
                   revealAt: 44.7,
@@ -1339,8 +1339,8 @@ window.COURSE_CONFIG = {
             artworks: [
               {
                 src: "assets/images/pd_09_namik_ismail_harman.webp",
-                caption: "Namık İsmail, *Harman*, 1923, İstanbul Resim ve Heykel Müzesi, İstanbul, Türkiye",
-                credit: "Namık İsmail, Harman, 1923, İstanbul Resim ve Heykel Müzesi, İstanbul, Türkiye",
+                caption: "Namık İsmail, *Harman*, 1923, İstanbul Resim ve Heykel Müzesi",
+                credit: "Namık İsmail, Harman, 1923, İstanbul Resim ve Heykel Müzesi",
                 overlay: {
                   type: "cutout-sequence",
                   stages: [
@@ -1391,8 +1391,8 @@ window.COURSE_CONFIG = {
               },
               {
                 src: "assets/images/pd_09_breton_basakcilar.webp",
-                caption: "Jules Breton, *Başakçıların Çağrılması*, 1859, Musée d’Orsay, Fransa",
-                credit: "Jules Breton, Başakçıların Çağrılması, 1859, Musée d’Orsay, Fransa"
+                caption: "Jules Breton (Jül Breton), *Başakçıların Çağrılması*, 1859, Orsay Müzesi, Paris",
+                credit: "Jules Breton (Jül Breton), Başakçıların Çağrılması, 1859, Orsay Müzesi, Paris"
               }
             ]
           }

@@ -1758,6 +1758,14 @@
       dom.startOverlay.addEventListener("click", launchFromOverlay);
     }
 
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    }, true);
+    document.addEventListener("dragstart", function (e) {
+      if (e.target && (e.target.tagName === "IMG" || e.target.tagName === "VIDEO" || (e.target.closest && e.target.closest(".art-media-wrap, .lightbox-content, .park-canvas-box")))) {
+        e.preventDefault();
+      }
+    }, true);
     document.addEventListener("click", function (e) {
       if (e.target && e.target.closest && e.target.closest(".info-marker-link")) {
         pauseForTabReturn();
@@ -1788,6 +1796,10 @@
     bindMediaEvents(audioEl);
 
     window.addEventListener("keydown", function (e) {
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key && e.key.toLowerCase() === "s") {
+        e.preventDefault();
+        return;
+      }
       if (e.key === "Escape") {
         const hadSpeed = state.speedPopoverOpen;
         const hadVol = state.volumePopoverOpen;
