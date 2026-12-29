@@ -44,7 +44,7 @@ window.COURSE_CONFIG = {
     "assets/images/s03_05_patates_yiyenler.webp": "Vincent van Gogh’un 1885 tarihli Patates Yiyenler litografisi: Loş bir lamba ışığı altında aynı masa etrafında toplanıp patates paylaşan beş köylü figürü, çok figürlü bir sahnede dramatik bir hikâye ve güçlü bir aile etkileşimi kurar.",
     "assets/images/s03_05_railway.webp": "Édouard Manet’nin 1873 tarihli Demiryolu tablosu: Demir parmaklık önünde oturan bir kadın ile arkasındaki tren buharına bakan küçük bir kız çocuğu, farklı yönlere bakan iki figür arasında dramatik bir ilişki oluşturur.",
     "assets/images/s03_04_c.webp": "Gözlem çizimlerinden yola çıkarak çok sayıda figürü aynı yüzeyde düzenli bir grup ve derinlik içinde birleştiren siyah-beyaz karakalem kompozisyon çalışması.",
-    "assets/images/pd_04_renoir_moulin.webp": "Pierre-Auguste Renoir’ın 1876 tarihli Moulin de la Galette’te Dans tablosu: Ön planda büyük ve ayrıntılı resmedilmiş sohbet eden figürler, orta ve arka planda dans eden ve giderek küçülüp ayrıntısı azalan kalabalık gruplarla derinlik oluşturur.",
+    "assets/images/pd_04_renoir_semsiyeler.webp": "Pierre-Auguste Renoir’ın yak. 1881–1886 tarihli Şemsiyeler tablosu: Ön planda büyük ve net resmedilmiş sepet taşıyan genç kadın ile şemsiyeli kadın ve çocuklar, orta ve arka planda şemsiyeler altında giderek küçülüp sadeleşen kalabalık figürlerle derinlik oluşturur.",
     "assets/images/pd_04_millet_basak.webp": "Jean-François Millet’nin 1855–1856 tarihli Başak Toplayanlar tablosu: Ön planda tarlada eğilerek başak toplayan üç köylü kadın, aralarındaki dengeli boşluklar ve arka plandaki uzak hasat sahnesiyle güçlü bir doluluk-boşluk düzeni sunar.",
     "assets/images/s11_03_park.webp": "Ağaçlıklı bir park yolunda ön planda oyuncak arabayla oynayan ve koşan iki çocuk, orta planda bankta oturan ve yürüyen kişiler, arka planda uzaklaşan figürlerin yer aldığı karakalem park çizimi.",
     "assets/images/s11_03_okul.webp": "Okul binası önündeki bahçede orta planda top oynayan hareketli dört öğrenci grubu ile kenarlarda sohbet eden ve yürüyen öğrencilerin yer aldığı karakalem okul bahçesi çizimi.",
@@ -151,7 +151,7 @@ window.COURSE_CONFIG = {
     "assets/images/s03_05_patates_yiyenler.webp": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh,_Potato_Eaters,_1885,_NGA_39824.jpg",
     "assets/images/s03_05_madam_x.webp": "https://commons.wikimedia.org/wiki/Category:Halil_Pa%C5%9Fa#/media/File:Madam_X_(painting).jpg",
     "assets/images/s03_05_gezintide_kadinlar.webp": "https://tr.wikipedia.org/wiki/Dosya:Osman_Hamdi_Bey_002.jpg",
-    "assets/images/pd_04_renoir_moulin.webp": "https://commons.wikimedia.org/wiki/File:Auguste_Renoir_-_Dance_at_Le_Moulin_de_la_Galette_-_Google_Art_Project.jpg",
+    "assets/images/pd_04_renoir_semsiyeler.webp": "https://commons.wikimedia.org/wiki/File:Pierre-Auguste_Renoir,_The_Umbrellas,_ca._1881-86.jpg",
     "assets/images/pd_04_millet_basak.webp": "https://www.metmuseum.org/art/collection/search/370558",
     "assets/images/s05_photo_park.webp": "https://commons.wikimedia.org/wiki/File:%C3%87ocuk_park%C4%B1.JPG",
     "assets/images/s12_03_park.webp": "https://commons.wikimedia.org/wiki/File:%C3%87ocuk_park%C4%B1.JPG",
@@ -334,9 +334,9 @@ window.COURSE_CONFIG = {
           {
             id: "q1",
             image: {
-              src: "assets/images/pd_04_renoir_moulin.webp",
-              caption: "Pierre-Auguste Renoir, *Moulin de la Galette’te Dans*, 1876, Musée d’Orsay, Fransa",
-              credit: "Pierre-Auguste Renoir, Moulin de la Galette’te Dans, 1876, Musée d’Orsay, Fransa"
+              src: "assets/images/pd_04_renoir_semsiyeler.webp",
+              caption: "Pierre-Auguste Renoir, *Şemsiyeler*, yak. 1881–1886, National Gallery, Londra, Birleşik Krallık",
+              credit: "Pierre-Auguste Renoir, Şemsiyeler, yak. 1881–1886, National Gallery, Londra, Birleşik Krallık"
             },
             prompt: "Çok figürlü bir kompozisyonda arka plandaki figürler için aşağıdakilerden hangisi doğrudur?",
             options: [
@@ -459,22 +459,25 @@ window.COURSE_CONFIG = {
       group: "ak1",
       type: "masterpieces",
       audio: "assets/audio/scene_06.wav",
-      duration: 51.4,
+      duration: 48.9,
       captions: [
-        { start: 5.0, end: 7.9, text: "Çok figürlü kompozisyon; birden fazla figürün" },
-        { start: 7.9, end: 10.8, text: "belirli bir konu, olay ya da düşünceyi anlatmak amacıyla" },
-        { start: 10.8, end: 13.6, text: "aynı yüzey üzerinde anlamlı ve düzenli biçimde" },
-        { start: 13.6, end: 16.5, text: "bir araya getirilmesidir." },
-        { start: 16.5, end: 19.1, text: "Bu tür kompozisyonlarda figürlerin" },
-        { start: 19.1, end: 21.8, text: "yalnızca doğru çizilmesi yeterli değildir." },
-        { start: 21.8, end: 24.7, text: "Figürlerin birbirleriyle ve bulundukları mekânla" },
-        { start: 24.7, end: 27.5, text: "kurdukları ilişki de anlatımı güçlendirir." },
-        { start: 27.5, end: 31.2, text: "Figürlerin duruşları, hareketleri, yönleri" },
-        { start: 31.2, end: 35.5, text: "ve yüzey üzerindeki yerleşimleri görsel bütünlük sağlar." },
-        { start: 35.5, end: 39.5, text: "Başarılı bir kompozisyon, izleyicinin dikkatini" },
-        { start: 39.5, end: 43.5, text: "anlatılmak istenen düşünceye yönlendirir." },
-        { start: 43.5, end: 47.4, text: "Bu bütünlüğü ve etkiyi oluşturmak için çeşitli" },
-        { start: 47.4, end: 51.4, text: "görsel anlatım yöntem ve araçlarından yararlanılır." }
+        { start: 2.7, end: 5.3, text: "Çok figürlü kompozisyon; birden fazla figürün" },
+        { start: 5.3, end: 9.8, text: "belirli bir konu, olay ya da düşünceyi anlatmak amacıyla" },
+        { start: 9.8, end: 12.3, text: "aynı yüzey üzerinde anlamlı ve düzenli biçimde" },
+        { start: 12.3, end: 14.4, text: "bir araya getirilmesidir." },
+        { start: 14.6, end: 17.1, text: "Bu tür kompozisyonlarda figürlerin" },
+        { start: 17.1, end: 20.0, text: "yalnızca doğru çizilmesi yeterli değildir." },
+        { start: 20.3, end: 22.8, text: "Figürlerin birbirleriyle ve bulundukları mekânla" },
+        { start: 22.8, end: 25.5, text: "kurdukları ilişki de anlatımı güçlendirir." },
+        { start: 26.0, end: 28.6, text: "Figürlerin duruşları, hareketleri," },
+        { start: 28.6, end: 30.8, text: "yönleri ve yüzey üzerindeki yerleşimleri" },
+        { start: 30.8, end: 33.0, text: "bir bütün olarak değerlendirildiğinde" },
+        { start: 33.0, end: 34.8, text: "görsel bütünlük sağlanır." },
+        { start: 35.0, end: 37.7, text: "Başarılı bir kompozisyon, izleyicinin dikkatini" },
+        { start: 37.7, end: 40.7, text: "anlatılmak istenen düşünceye yönlendirir." },
+        { start: 41.2, end: 44.2, text: "Bu bütünlüğü ve anlatım etkisini oluşturmak için" },
+        { start: 44.2, end: 46.5, text: "çeşitli görsel anlatım yöntemlerinden" },
+        { start: 46.5, end: 48.9, text: "ve çizim araçlarından yararlanılır." }
       ],
       data: {
         artworks: [
@@ -487,8 +490,8 @@ window.COURSE_CONFIG = {
             credit: "Pieter Bruegel the Elder, Köy Düğünü, yak. 1567, Kunsthistorisches Museum, Avusturya",
             timedHighlights: [
               {
-                start: 5.0,
-                end: 10.6,
+                start: 2.5,
+                end: 8.1,
                 dim: true,
                 shapes: [
                   { kind: "ellipse", cx: 54, cy: 61, rx: 13, ry: 27 },
@@ -497,8 +500,8 @@ window.COURSE_CONFIG = {
                 ]
               },
               {
-                start: 10.6,
-                end: 16.5,
+                start: 8.1,
+                end: 14.0,
                 dim: true,
                 shapes: [
                   { kind: "ellipse", cx: 24, cy: 49, rx: 9, ry: 24 },
@@ -509,7 +512,7 @@ window.COURSE_CONFIG = {
             ]
           },
           {
-            startTime: 16.5,
+            startTime: 14.0,
             src: "assets/images/pd_06_homer_kirbac.webp",
             caption: "Winslow Homer, *Kırbaç Şaklatma*, 1872, Metropolitan Sanat Müzesi, ABD",
             title: "Kırbaç Şaklatma (1872)",
@@ -517,8 +520,8 @@ window.COURSE_CONFIG = {
             credit: "Winslow Homer, Kırbaç Şaklatma, 1872, Metropolitan Sanat Müzesi, ABD",
             timedHighlights: [
               {
-                start: 18.1,
-                end: 22.5,
+                start: 15.6,
+                end: 20.0,
                 dim: true,
                 shapes: [
                   { kind: "ellipse", cx: 34, cy: 53, rx: 12, ry: 22 },
@@ -531,15 +534,15 @@ window.COURSE_CONFIG = {
             ]
           },
           {
-            startTime: 22.5,
+            startTime: 20.0,
             src: "assets/images/pd_06_calli_zeybekler.webp",
             caption: "İbrahim Çallı, *Zeybekler Kurtuluş Savaşı’nda*, 1923, Ankara Resim ve Heykel Müzesi, Ankara, Türkiye",
             title: "Zeybekler Kurtuluş Savaşında (1923)",
             artist: "İbrahim Çallı",
             timedHighlights: [
               {
-                start: 24.1,
-                end: 28.0,
+                start: 21.6,
+                end: 25.5,
                 dim: true,
                 shapes: [
                   { kind: "ellipse", cx: 21, cy: 62, rx: 20, ry: 32 },
@@ -551,7 +554,7 @@ window.COURSE_CONFIG = {
             ]
           },
           {
-            startTime: 28.0,
+            startTime: 25.5,
             src: "assets/images/pd_06_boilly_turk_bahcesi.webp",
             caption: "Louis-Léopold Boilly, *Türk Bahçesine Giriş*, yak. 1810–1812, J. Paul Getty Müzesi, ABD",
             title: "Türk Bahçesine Giriş (yak. 1810–1812)",
@@ -559,8 +562,8 @@ window.COURSE_CONFIG = {
             credit: "Louis-Léopold Boilly, Türk Bahçesine Giriş, yak. 1810–1812, J. Paul Getty Müzesi, ABD",
             timedHighlights: [
               {
-                start: 29.6,
-                end: 36.5,
+                start: 27.1,
+                end: 34.0,
                 dim: true,
                 shapes: [
                   { kind: "ellipse", cx: 16, cy: 55, rx: 13, ry: 34 },
@@ -573,7 +576,7 @@ window.COURSE_CONFIG = {
             ]
           },
           {
-            startTime: 36.5,
+            startTime: 34.0,
             src: "assets/images/pd_06_kauffmann_aeneis.webp",
             caption: "Angelica Kauffmann, *Vergilius, Augustus ve Octavia’ya Aeneis Destanı’nı Okurken*, 1788, Devlet Ermitaj Müzesi, Sankt-Peterburg, Rusya",
             title: "Vergilius, Augustus ve Octavia’ya Aeneis Destanı’nı Okurken (1788)",
@@ -581,8 +584,8 @@ window.COURSE_CONFIG = {
             credit: "Angelica Kauffmann, Vergilius, Augustus ve Octavia’ya Aeneis Destanı’nı Okurken, 1788, Devlet Ermitaj Müzesi, Sankt-Peterburg, Rusya",
             timedHighlights: [
               {
-                start: 38.1,
-                end: 44.0,
+                start: 35.6,
+                end: 41.5,
                 dim: true,
                 shapes: [
                   { kind: "ellipse", cx: 22, cy: 54, rx: 13, ry: 30 },
@@ -591,8 +594,8 @@ window.COURSE_CONFIG = {
                 ]
               },
               {
-                start: 44.0,
-                end: 51.4,
+                start: 41.5,
+                end: 48.9,
                 dim: true,
                 shapes: [
                   { kind: "ellipse", cx: 48, cy: 58, rx: 19, ry: 28 },
@@ -629,8 +632,8 @@ window.COURSE_CONFIG = {
         { start: 36.2, end: 39.1, text: "Tonal anlatımdaysa biçimler, çizgiden çok" },
         { start: 39.1, end: 42.0, text: "açık-koyu ton değerleriyle oluşturulur." },
         { start: 42.0, end: 44.8, text: "Işığın geldiği yön belirlenir; ışık alan yüzeyler açık," },
-        { start: 44.8, end: 47.6, text: "gölgede kalan yüzeyler koyu tonlarla gösterilir." },
-        { start: 47.6, end: 53.5, text: "Tonlar arasında yumuşak geçişler yapılarak figürlere hacim kazandırılır." },
+        { start: 44.8, end: 47.6, text: "gölgede kalan yüzeyler koyu tonlarla gösterilir ve" },
+        { start: 47.6, end: 53.5, text: "tonlar arasında yumuşak geçişler yapılarak figürlere hacim kazandırılır." },
         { start: 53.5, end: 60.0, text: "Her iki anlatımda da dereceli kurşun kalemler, füzen ve sangin kullanılabilir." },
         { start: 60.0, end: 63.9, text: "2B, 3B, 4B gibi dereceli kurşun kalemlerde" },
         { start: 63.9, end: 67.8, text: "B değeri arttıkça daha koyu tonlar elde edilir." },
@@ -990,8 +993,9 @@ window.COURSE_CONFIG = {
         { start: 13.0, end: 16.0, text: "Denge, figürlerin ve boşlukların yüzeye dağılımının" },
         { start: 16.0, end: 18.8, text: "görsel olarak oturmuş görünmesidir." },
         { start: 18.8, end: 22.0, text: "Simetrik ya da asimetrik biçimde kurulabilir." },
-        { start: 22.7, end: 27.6, text: "Odak (Vurgu) Noktası: Çoğu kompozisyonda anlatmak istediğiniz" },
-        { start: 27.6, end: 32.5, text: "ana figür ya da grup daha büyük, önde ve net çizilerek vurgulanır." },
+        { start: 22.7, end: 26.8, text: "Odak Noktası: Çoğu kompozisyonda anlatmak istediğiniz" },
+        { start: 26.8, end: 30.0, text: "ana figür ya da grup, diğerlerine göre daha büyük," },
+        { start: 30.0, end: 32.5, text: "daha önde ve daha net çizilerek vurgulanır." },
         { start: 32.5, end: 36.3, text: "İzleyicinin bakışını ilk çeken bu yere odak noktası denir." },
         { start: 36.9, end: 43.2, text: "Hareket: İyi kurulmuş bir kompozisyonda izleyicinin bakışı belirli bir yol izler." },
         { start: 43.2, end: 46.8, text: "Figürlerin duruşu, bakış yönü ve aralarındaki iletişim" },
@@ -1001,8 +1005,8 @@ window.COURSE_CONFIG = {
         { start: 60.5, end: 64.6, text: "Ritim: Figürlerin ve aralarındaki boşlukların belirli bir düzen" },
         { start: 64.6, end: 68.8, text: "ve tekrarla yerleşmesi kompozisyona ritim duygusu kazandırır." },
         { start: 70.6, end: 75.4, text: "Birlik: Tüm parçaların tek bir bütün olarak algılanmasıdır." },
-        { start: 75.4, end: 79.6, text: "Işık, gölge, oran ve yerleştirmenin uyumlu olması" },
-        { start: 79.6, end: 84.0, text: "ayrı figürlerin birlik içinde görünmesine yardımcı olur." }
+        { start: 75.4, end: 80.1, text: "Işık, gölge, oran ve yerleştirmenin birbiriyle uyumlu olması" },
+        { start: 80.1, end: 84.0, text: "ayrı figürlerin birlik içinde görünmesine yardımcı olur." }
       ],
       data: {
         layout: "interactive-hub",
@@ -1224,22 +1228,22 @@ window.COURSE_CONFIG = {
       audio: "assets/audio/scene_09.wav",
       duration: 74.68,
       captions: [
-        { start: 4.5, end: 8.2, text: "Figürlerin yerleşimini ve mekânda derinlik oluşturma" },
-        { start: 8.2, end: 12.2, text: "yöntemlerini tanımak için başlıklara tıklayınız." },
-        { start: 13.8, end: 18.2, text: "Örtüşme: Figürleri tek tek değil, küçük gruplar hâlinde düşünmek" },
-        { start: 18.2, end: 21.8, text: "kalabalık bir sahneyi düzenlemeyi kolaylaştırır." },
-        { start: 22.0, end: 26.4, text: "Figürleri kısmen üst üste yerleştirmek yani örtüşme kullanmak," },
-        { start: 26.4, end: 30.8, text: "hangisinin önde hangisinin arkada olduğunu anlatır." },
-        { start: 31.8, end: 36.0, text: "Derinlik: İzleyiciye yakın figürler daha büyük," },
-        { start: 36.0, end: 39.9, text: "uzaktakilerse genellikle daha küçük gösterilir." },
-        { start: 40.0, end: 44.6, text: "Mekân çizgilerinin kaçış noktasına yönelmesi çizgisel perspektifle ilişkilidir." },
-        { start: 44.6, end: 48.3, text: "Uzaktaki biçimlerin tonlarının açılması, ayrıntılarının" },
+        { start: 4.5, end: 8.2, text: "Çok figürlü kompozisyonlarda figürlerin yerleşimini ve mekânda" },
+        { start: 8.2, end: 12.2, text: "derinlik oluşturma yöntemlerini tanımak için başlıklara tıklayınız." },
+        { start: 13.8, end: 18.7, text: "Örtüşme: Figürleri tek tek değil, küçük gruplar hâlinde düşünmek" },
+        { start: 18.7, end: 21.8, text: "kalabalık bir sahneyi düzenlemeyi kolaylaştırır." },
+        { start: 22.0, end: 26.9, text: "Figürlerin bir kısmını kısmen üst üste yerleştirmek yani örtüşme kullanmak," },
+        { start: 26.9, end: 30.8, text: "hangi figürün önde hangisinin arkada olduğunu anlatır." },
+        { start: 31.8, end: 36.7, text: "Derinlik: Derinliği oluştururken izleyiciye yakın figürler daha büyük," },
+        { start: 36.7, end: 39.9, text: "uzaktakilerse genellikle daha küçük gösterilir." },
+        { start: 40.0, end: 44.5, text: "Mekân çizgilerinin kaçış noktasına yönelmesi çizgisel perspektifle;" },
+        { start: 44.5, end: 48.3, text: "uzaktaki biçimlerin tonlarının açılması, ayrıntılarının" },
         { start: 48.3, end: 52.1, text: "ve kontrastlarının azalmasıysa hava perspektifiyle ilişkilidir." },
         { start: 52.2, end: 55.3, text: "Bu yöntemler derinlik duygusunu güçlendirir." },
-        { start: 56.0, end: 62.65, text: "Ön-Orta-Arka Plan: Mekânı üç katmanda düşünmek" },
-        { start: 62.65, end: 66.45, text: "derinliğin sağlanmasını kolaylaştırır." },
-        { start: 66.45, end: 70.35, text: "Ön planda konunun ana figür ve nesneleri," },
-        { start: 70.35, end: 74.25, text: "orta ve arka plandaysa destekleyen figür ve nesneler yer alır." }
+        { start: 56.0, end: 62.6, text: "Ön-Orta-Arka Plan: Mekânı ön, orta ve arka plan olarak" },
+        { start: 62.6, end: 66.5, text: "üç katmanda düşünmek derinliğin sağlanmasını kolaylaştırır." },
+        { start: 66.5, end: 69.7, text: "Ön planda konunun ana figür ve nesneleri," },
+        { start: 69.7, end: 74.25, text: "orta ve arka plandaysa ana fikri destekleyen figür ve nesneler yer alır." }
       ],
       data: {
         layout: "interactive-hub",
@@ -1409,8 +1413,11 @@ window.COURSE_CONFIG = {
       audio: "assets/audio/scene_10.wav",
       duration: 23.45,
       captions: [
-        { start: 15.0, end: 19.2, text: "Önce çevre elemanlarıyla mekânı kurgulayabilir," },
-        { start: 19.2, end: 23.45, text: "ardından figürleri yerleştirerek yaşayan bir kompozisyon oluşturabilirsiniz." }
+        { start: 4.4, end: 8.0, text: "Ekranda yer alan mekân elemanlarını ve insan figürlerini;" },
+        { start: 8.0, end: 12.5, text: "derinlik, oran-orantı ve plan hiyerarşisini göz önünde bulundurarak" },
+        { start: 12.5, end: 14.9, text: "doğru alanlara sürükleyip bırakınız." },
+        { start: 15.0, end: 18.1, text: "Önce çevre elemanlarıyla mekânı kurgulayabilir," },
+        { start: 18.1, end: 23.45, text: "ardından figürleri yerleştirerek yaşayan bir kompozisyon oluşturabilirsiniz." }
       ],
       data: {
         subtitle: "Kompozisyon Oluşturma",
@@ -1504,23 +1511,26 @@ window.COURSE_CONFIG = {
         { start: 14.2, end: 19.0, text: "Bu çalışmada karakalem tekniğinde tonal yöntem kullanılacaktır." },
         { start: 19.0, end: 27.2, text: "Gerekli malzemeler resim kâğıdı, 2B-4B gibi yumuşak dereceli kurşun kalemler ya da füzen ve silgidir." },
         { start: 27.2, end: 32.4, text: "Öncelikle pazar yerini gözlemleyerek veya fotoğraflardan yararlanarak" },
-        { start: 32.4, end: 37.5, text: "figürlerin duruşlarını, hareketlerini ve etkileşimlerini inceleyiniz." },
+        { start: 32.4, end: 37.5, text: "figürlerin duruşlarını, hareketlerini ve birbirleriyle olan etkileşimlerini inceleyiniz." },
         { start: 37.5, end: 43.0, text: "İncelemelerinizden ve görsel hafızanızdan yararlanarak farklı kompozisyon fikirleri geliştiriniz." },
         { start: 43.0, end: 48.2, text: "Figürlerin büyüklüklerini, yönlerini ve yerleşimlerini küçük eskizlerle deneyiniz." },
         { start: 48.2, end: 52.8, text: "Konuyu en iyi anlatan düzenlemeyi seçiniz." },
-        { start: 52.8, end: 59.8, text: "Seçtiğiniz eskizi resim kâğıdına hafif çizgilerle aktararak taslağınızı oluşturunuz." },
-        { start: 59.8, end: 67.5, text: "Öncelikle mekânın genel yapısını, ardından figürlerin yerini, oranlarını ve plan ilişkisini belirleyiniz." },
+        { start: 52.8, end: 59.0, text: "Seçtiğiniz eskizi resim kâğıdına hafif çizgilerle aktararak taslağınızı oluşturunuz." },
+        { start: 59.0, end: 63.5, text: "Öncelikle mekânın genel yapısını, ardından figürlerin yerini," },
+        { start: 63.5, end: 67.5, text: "oranlarını ve ön-orta-arka plan ilişkisini belirleyiniz." },
         { start: 67.5, end: 72.8, text: "Figürleri küçük gruplar hâlinde düzenleyerek gerektiğinde örtüştürünüz." },
         { start: 72.8, end: 77.2, text: "Mekânın yapısına uygun biçimde perspektiften yararlanarak derinlik oluşturunuz." },
         { start: 77.2, end: 80.8, text: "Uzaklaştıkça figürlerin boyutlarını küçültünüz." },
         { start: 80.8, end: 85.4, text: "Figürlerin ve mekândaki nesnelerin temel biçimlerini belirginleştiriniz." },
         { start: 85.4, end: 90.0, text: "Kontur çizgilerini netleştirerek detaylandırmaya geçiniz." },
-        { start: 90.0, end: 94.6, text: "Taslağınızı sanatsal çalışmaya dönüştürmek için önce ışığın yönünü belirleyiniz." },
-        { start: 94.6, end: 99.0, text: "Tüm figürlerde ışık-gölgeyi bu yöne göre düzenleyiniz." },
+        { start: 90.0, end: 94.6, text: "Taslağınızı sanatsal çalışmaya dönüştürmek için önce ışığın yönünü belirleyip" },
+        { start: 94.6, end: 99.0, text: "tüm figürlerde ışık-gölgeyi bu yöne göre düzenleyiniz." },
         { start: 99.0, end: 104.2, text: "Ana figür ya da grubu daha net çizerek odak noktasını güçlendiriniz." },
         { start: 104.2, end: 109.2, text: "Diğer figürlerin duruş ve bakışlarını bu odağı destekleyecek biçimde düzenleyiniz." },
-        { start: 109.2, end: 117.2, text: "Ardından tonal yöntemle hacimlendirmeye geçiniz; ön planda ayrıntı ve kontrastı artırabilirsiniz." },
-        { start: 117.2, end: 125.5, text: "Uzaktaki alanlardaysa ayrıntı ve kontrastı azaltarak derinlik etkisini güçlendirebilirsiniz." },
+        { start: 109.2, end: 113.1, text: "Ardından tonal yöntemle hacimlendirmeye geçiniz." },
+        { start: 113.1, end: 117.5, text: "Ön plandaki figür ve nesnelerde ayrıntı ve kontrastı artırabilir," },
+        { start: 117.5, end: 121.0, text: "uzaktaki alanlardaysa ayrıntıları ve kontrastı azaltarak" },
+        { start: 121.0, end: 125.5, text: "derinlik etkisini güçlendirebilirsiniz." },
         { start: 125.5, end: 133.2, text: "Son olarak çalışmanıza uzaktan bakıp denge, vurgu, ritim, oran-orantı ve bütünlük açısından değerlendiriniz." },
         { start: 133.2, end: 140.8, text: "Gerekli düzenlemeleri yaparak çizgi ve ton değerlerini son hâline getiriniz." },
         { start: 140.8, end: 148.62, text: "Böylece figür, nesne ve mekân ilişkilerini bir bütün hâlinde yansıtan kompozisyonu tamamlamış olursunuz." }
@@ -1781,7 +1791,8 @@ window.COURSE_CONFIG = {
         { start: 2.2, end: 6.8, text: "Çok figürlü kompozisyonun temel aşamalarını öğrendiniz." },
         { start: 6.8, end: 11.5, text: "Şimdi öğrendiklerinizi kullanarak kendi kompozisyonunuzu oluşturma sırası sizde." },
         { start: 11.5, end: 14.5, text: "Kâğıt ve kalemlerinizi hazırlayınız." },
-        { start: 14.5, end: 23.7, text: "Sosyal yaşam alanları konulu imgesel bir çalışma için pazar yeri, park, okul bahçesi veya durak sahnesi seçiniz." },
+        { start: 14.5, end: 18.2, text: "Sosyal yaşam alanları konulu imgesel bir çalışma için" },
+        { start: 18.2, end: 23.7, text: "pazar yeri, park, okul bahçesi veya toplu taşıma durağı gibi bir sahne seçiniz." },
         { start: 23.7, end: 29.8, text: "Seçiminizi kendi gözlemlerinizden ve incelediğiniz görsellerden yararlanarak yapınız." },
         { start: 29.8, end: 35.0, text: "Çalışmanızı oluştururken çok figürlü kompozisyon aşamalarından yararlanınız." },
         { start: 35.0, end: 41.0, text: "Çizgisel veya tonal karakalem yöntemlerinden anlatımınıza uygun olanı seçiniz." },

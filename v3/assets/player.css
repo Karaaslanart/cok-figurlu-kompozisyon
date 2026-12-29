@@ -1304,7 +1304,8 @@ body.sidebar-closed .sidebar {
 
 /* Sahne 03 — Sequential Slide-In Split Panels (Oran ve Duruş) */
 .slide-seq-row {
-  overflow: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
 }
 
 .slide-seq-card {
@@ -1363,7 +1364,8 @@ body.sidebar-closed .sidebar {
 
 /* Sahne 03 — Horizontal Slide-Out -> Slide-In Swap (Tek Figür -> Çok Figür) */
 .swap-stage.is-slide-swap {
-  overflow: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
 }
 
 .swap-stage.is-slide-swap .swap-layer-first {
@@ -2358,7 +2360,8 @@ body.sidebar-closed .sidebar {
   position: relative;
   flex: 1 1 auto;
   min-height: 0;
-  overflow: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
 }
 
 .obs-hero-wrap {
