@@ -696,8 +696,12 @@
             rg.style.setProperty("--fx-delay", "0.9s");
             svg.appendChild(rg);
           }
-          appendArrowGroup(svg, ax - 3, 34, ax - 22, 34, "fx-arrow-grp fx-sym-arrow", 1.15);
-          appendArrowGroup(svg, ax + 3, 34, ax + 22, 34, "fx-arrow-grp fx-sym-arrow", 1.15);
+          const cy = typeof overlay.arrowY === "number" ? overlay.arrowY : 50;
+          const centerDot = svgEl("circle", { cx: ax, cy: cy, r: 1.25, class: "fx-vertex-dot" });
+          centerDot.style.setProperty("--fx-delay", "0.95s");
+          svg.appendChild(centerDot);
+          appendArrowGroup(svg, ax - 3.5, cy, ax - 23, cy, "fx-arrow-grp fx-sym-arrow", 1.15);
+          appendArrowGroup(svg, ax + 3.5, cy, ax + 23, cy, "fx-arrow-grp fx-sym-arrow", 1.15);
         } else if (overlay.type === "asymmetry-balance") {
           (overlay.diagonals || []).forEach(function (ln, i) {
             const dl = svgEl("line", {

@@ -556,10 +556,10 @@ window.COURSE_CONFIG = {
           {
             startTime: 25.5,
             src: "assets/images/pd_06_boilly_turk_bahcesi.webp",
-            caption: "Louis-Léopold Boilly (Lui Leopold Buayi), *Türk Bahçesine Giriş*, yak. 1810–1812, J. Paul Getty Müzesi, Los Angeles",
+            caption: "Louis-Léopold Boilly (Lui Leopold Buayi), *Türk Bahçesine Giriş*, yak. 1810–1812, J. Paul Getty Müzesi, Los\u00A0Angeles",
             title: "Türk Bahçesine Giriş (yak. 1810–1812)",
             artist: "Louis-Léopold Boilly",
-            credit: "Louis-Léopold Boilly (Lui Leopold Buayi), Türk Bahçesine Giriş, yak. 1810–1812, J. Paul Getty Müzesi, Los Angeles",
+            credit: "Louis-Léopold Boilly (Lui Leopold Buayi), Türk Bahçesine Giriş, yak. 1810–1812, J. Paul Getty Müzesi, Los\u00A0Angeles",
             timedHighlights: [
               {
                 start: 27.1,
