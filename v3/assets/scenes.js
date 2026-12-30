@@ -1270,6 +1270,7 @@
     if (sourceUrl || creditText) {
       const markerWrap = document.createElement("div");
       markerWrap.className = "info-marker-wrap";
+      markerWrap.setAttribute("aria-hidden", "true");
 
       const label = document.createElement("div");
       label.className = "info-marker-label" + (sourceUrl ? " is-link" : "");
@@ -1284,8 +1285,8 @@
         link.href = sourceUrl;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
+        link.tabIndex = -1;
         link.textContent = sourceUrl;
-        link.setAttribute("aria-label", "Görselin orijinal kaynak bağlantısını yeni sekmede aç: " + sourceUrl + " (Erişim Tarihi 25.12.2026)");
         link.addEventListener("click", function (e) {
           e.stopPropagation();
           if (ctx && ctx.pauseForExternalLink) ctx.pauseForExternalLink();
@@ -1303,17 +1304,13 @@
       const infoBtn = document.createElement("button");
       infoBtn.type = "button";
       infoBtn.className = "info-marker-btn";
+      infoBtn.tabIndex = -1;
       infoBtn.textContent = "i";
-      infoBtn.setAttribute("aria-label", sourceUrl ? "Görsel kaynak bağlantısı" : "Görsel künye ve kaynak bilgisi");
-      infoBtn.setAttribute("aria-expanded", "false");
+      infoBtn.setAttribute("aria-hidden", "true");
       infoBtn.addEventListener("click", function (e) {
         e.stopPropagation();
         const open = markerWrap.classList.toggle("is-open");
-        infoBtn.setAttribute("aria-expanded", String(open));
         label.setAttribute("aria-hidden", String(!open));
-        if (open && ctx && ctx.announce) {
-          ctx.announce(sourceUrl ? ("Kaynak bağlantısı: " + sourceUrl + " (Erişim Tarihi 25.12.2026)") : ("Kaynak bilgisi: " + creditText));
-        }
       });
 
       markerWrap.appendChild(label);
@@ -1370,14 +1367,29 @@
     video.preload = "auto";
     video.disablePictureInPicture = true;
     video.controls = false;
-    video.setAttribute("aria-label", "12. Sınıf Görsel Sanatlar, Çok Figürlü Kompozisyon Çizimi giriş videosu");
+    video.setAttribute("aria-hidden", "true");
+
+    const srHeading = document.createElement("h2");
+    srHeading.className = "sr-only";
+    srHeading.tabIndex = -1;
+    srHeading.textContent = (d.title || "Çok Figürlü Kompozisyon Çizimi");
 
     const srDesc = document.createElement("p");
     srDesc.className = "sr-only";
-    srDesc.textContent = "12. Sınıf Görsel Sanatlar dersi Çok Figürlü Kompozisyon Çizimi giriş jenerik videosu oynatılıyor. Video tamamlandığında Öğrenecekleriniz sahnesine otomatik geçiş yapılır.";
+    srDesc.textContent = "12. Sınıf Görsel Sanatlar dersi Çok Figürlü Kompozisyon Çizimi giriş videosu oynatılıyor. Video tamamlandığında Öğrenecekleriniz sayfasına otomatik geçiş yapılır.";
 
-    wrap.appendChild(video);
+    const skipIntroBtn = document.createElement("button");
+    skipIntroBtn.type = "button";
+    skipIntroBtn.className = "sr-only sr-only-focusable intro-skip-btn";
+    skipIntroBtn.textContent = "Öğrenecekleriniz sayfasına geç";
+    skipIntroBtn.addEventListener("click", function () {
+      if (ctx && ctx.advanceSlide) ctx.advanceSlide();
+    });
+
+    wrap.appendChild(srHeading);
     wrap.appendChild(srDesc);
+    wrap.appendChild(skipIntroBtn);
+    wrap.appendChild(video);
     host.appendChild(wrap);
 
     if (ctx && ctx.registerMediaElement) {
@@ -1818,7 +1830,6 @@
           feedback.hidden = false;
           feedback.className = "quiz-feedback is-ok";
           feedback.textContent = q.feedbackCorrect;
-          if (ctx.announce) ctx.announce(q.feedbackCorrect);
           ctx.playSfx("correct");
           const r = chosenBtn.getBoundingClientRect();
           ctx.spawnParticles(r.left + r.width / 2, r.top + r.height / 2, "#1e6b66", 12);
@@ -1847,7 +1858,6 @@
           feedback.hidden = false;
           feedback.className = "quiz-feedback is-err";
           feedback.textContent = q.feedbackWrong;
-          if (ctx.announce) ctx.announce(q.feedbackWrong);
           ctx.playSfx("wrong");
         }
       });
@@ -2099,7 +2109,7 @@
         card.style.setProperty("--delay", 100 + qi * 90 + "ms");
         card.innerHTML =
           '<div class="reflect-q"><span></span><span aria-hidden="true">+</span></div>' +
-          '<div class="reflect-tip" hidden></div>';
+          '<div class="reflect-tip" hidden aria-live="polite"></div>';
         card.querySelector(".reflect-q span:first-child").textContent = item.q;
         card.querySelector(".reflect-tip").textContent = item.tip;
         card.addEventListener("click", function () {
@@ -2107,7 +2117,6 @@
           card.setAttribute("aria-expanded", String(open));
           card.querySelector(".reflect-tip").hidden = !open;
           card.querySelector(".reflect-q span:last-child").textContent = open ? "−" : "+";
-          if (open && ctx.announce) ctx.announce(item.tip);
         });
         qRow.appendChild(card);
       });
@@ -2368,6 +2377,8 @@
         hubWrap.hidden = true;
         topicWrap.hidden = false;
         topicTitleEl.textContent = t.title;
+        topicTitleEl.tabIndex = -1;
+        try { topicTitleEl.focus({ preventScroll: true }); } catch (_) {}
 
         const segEnd = typeof t.endTime === "number" ? t.endTime : (slide.duration || 85);
         if (ctx.setSegmentWindow) {
@@ -2386,7 +2397,6 @@
         if (shouldSeekAndPlay && ctx.seekTo) {
           ctx.seekTo(targetSec);
         }
-        if (ctx.announce) ctx.announce(t.title + " bölümü açıldı.");
       }
 
       function showMenu(shouldPause) {
@@ -2399,7 +2409,7 @@
         if (shouldPause && ctx.pause) ctx.pause();
         if (ctx.setSegmentWindow) ctx.setSegmentWindow(0, introEnd);
         if (ctx.seekOnly) ctx.seekOnly(introEnd);
-        if (ctx.announce) ctx.announce("Kompozisyon ilkeleri başlıklarına dönüldü.");
+        if (ctx.announce) ctx.announce((slide.bannerTitle || "Başlıklar") + " bölümüne dönüldü.");
       }
 
       return {
@@ -2594,21 +2604,20 @@
     stageBox.querySelector(".park-bg-img").alt = getAltText(d.emptyBg, null, "Boş park meydanı");
     stageBox.querySelector(".park-complete-img").alt = getAltText(d.completeBg, null, "Tamamlanmış çok figürlü park kompozisyonu");
 
-    // (i) credit marker on canvas
+    // (i) credit marker on canvas (visual only — hidden from screen readers)
     const markerWrap = document.createElement("div");
     markerWrap.className = "info-marker-wrap";
+    markerWrap.setAttribute("aria-hidden", "true");
     markerWrap.style.zIndex = "18";
     markerWrap.innerHTML =
       '<div class="info-marker-label" aria-hidden="true">' + d.credit + '</div>' +
-      '<button type="button" class="info-marker-btn" aria-label="Görsel künye ve kaynak bilgisi" aria-expanded="false">i</button>';
+      '<button type="button" class="info-marker-btn" tabindex="-1" aria-hidden="true">i</button>';
     const parkInfoBtn = markerWrap.querySelector("button");
     const parkInfoLbl = markerWrap.querySelector(".info-marker-label");
     parkInfoBtn.addEventListener("click", function (e) {
       e.stopPropagation();
       const open = markerWrap.classList.toggle("is-open");
-      parkInfoBtn.setAttribute("aria-expanded", String(open));
       parkInfoLbl.setAttribute("aria-hidden", String(!open));
-      if (open && ctx.announce) ctx.announce("Kaynak bilgisi: " + d.credit);
     });
     stageBox.appendChild(markerWrap);
 
@@ -2727,7 +2736,6 @@
         congratsLayer.classList.add("is-visible");
         try { congratsBtn.focus(); } catch (_) {}
       });
-      if (ctx.announce) ctx.announce("Tebrikler! Etkinlik tamamlandı. Devam etmek için Devam et düğmesine basınız.");
     }
     congratsBtn.addEventListener("click", function () {
       hideCongratsLayer();
@@ -3400,9 +3408,7 @@
           if (!completedOnce && Object.keys(answers).length >= d.statements.length) {
             completedOnce = true;
             ctx.markSlideComplete(slide.id);
-            if (ctx.announce) ctx.announce("Tüm öz değerlendirme maddeleri işaretlendi. İleri düğmesi etkinleşti.");
-          } else if (ctx.announce) {
-            ctx.announce(colName + " seçildi.");
+            if (ctx.announce) ctx.announce("Tüm öz değerlendirme maddeleri işaretlendi.");
           }
         });
         radios.appendChild(rb);
@@ -3518,7 +3524,7 @@
     part1.setAttribute("role", "region");
     part1.setAttribute("aria-label", "Tebrikler, etkinliği tamamladınız");
     part1.innerHTML =
-      '<h2 class="congrats-p1-title"></h2>' +
+      '<h2 class="congrats-p1-title" tabindex="-1"></h2>' +
       '<div class="congrats-p1-check" aria-hidden="true">' +
         '<svg viewBox="0 0 450 450" class="congrats-p1-check-svg">' +
           '<circle cx="225" cy="225" r="203" fill="none" stroke="#042869" stroke-width="26" />' +

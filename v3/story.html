@@ -11,69 +11,16 @@
   <link rel="stylesheet" href="assets/player.css" />
 </head>
 <body class="cs-player sidebar-open">
-  <a href="#slide-container" class="skip-link">İçeriğe atla</a>
-  <div id="a11y-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
   <div id="frame" class="player-frame">
-    <button
-      id="sidebar-backdrop"
-      class="sidebar-backdrop"
-      type="button"
-      aria-label="Kapat"
-      tabindex="-1"
-    ></button>
-
-    <!-- LEFT SIDEBAR (Articulate Storyline Modern Light — 12. Sınıf Pine-Teal Theme) -->
-    <aside id="sidebar" class="sidebar" aria-label="Yan Çubuk">
-      <div class="sidebar-inner">
-        <div id="tabs" class="sidebar-tabs" role="tablist">
-          <button
-            id="outline-tab"
-            class="sidebar-tab is-active"
-            type="button"
-            role="tab"
-            aria-selected="true"
-            aria-controls="outline-panel"
-          >
-            <span>MENÜ</span>
-          </button>
-        </div>
-
-        <div id="outline-panel" class="sidebar-panel" role="tabpanel" aria-labelledby="outline-tab">
-          <div id="outline-content" class="outline-content" role="tree" aria-label="MENÜ"></div>
-        </div>
-      </div>
-      <div class="sidebar-edge-shadow" aria-hidden="true"></div>
-    </aside>
-
-    <!-- PRIMARY AREA -->
+    <!-- PRIMARY AREA (DOM First for Screen Readers: Slide Content -> Playback Controls -> Top Bar -> Sidebar Menu) -->
     <div id="primary-area" class="primary-area">
-      <header id="top-bar" class="top-bar">
-        <button
-          id="hamburger"
-          class="cs-btn hamburger-btn"
-          type="button"
-          aria-label="Yan Çubuğu Aç/Kapat"
-          aria-expanded="true"
-          aria-controls="sidebar"
-          data-tooltip="Yan Çubuğu Aç/Kapat"
-        >
-          <svg class="cs-icon" width="18" height="12" viewBox="0 0 18 12" aria-hidden="true">
-            <rect x="0" y="0" width="18" height="2" rx="0.5"></rect>
-            <rect x="0" y="5" width="18" height="2" rx="0.5"></rect>
-            <rect x="0" y="10" width="18" height="2" rx="0.5"></rect>
-          </svg>
-        </button>
-
-        <h1 id="course-title" class="presentation-title">Çok Figürlü Kompozisyon Çizimi</h1>
-      </header>
-
       <!-- 16:9 SLIDE STAGE -->
       <main id="slide-container" class="slide-container" tabindex="-1" aria-label="Eğitim Sahnesi">
         <div id="slide-window" class="slide-window">
           <div id="slide-stage" class="slide-stage"></div>
 
           <!-- Closed Captions Bar -->
-          <div id="caption-overlay" class="caption-overlay" hidden aria-live="polite">
+          <div id="caption-overlay" class="caption-overlay" hidden>
             <span id="caption-text" class="caption-text"></span>
           </div>
         </div>
@@ -237,7 +184,49 @@
           </button>
         </div>
       </footer>
+
+      <header id="top-bar" class="top-bar">
+        <button
+          id="hamburger"
+          class="cs-btn hamburger-btn"
+          type="button"
+          aria-label="Menüyü Aç/Kapat"
+          aria-expanded="true"
+          aria-controls="sidebar"
+          data-tooltip="Menüyü Aç/Kapat"
+        >
+          <svg class="cs-icon" width="18" height="12" viewBox="0 0 18 12" aria-hidden="true">
+            <rect x="0" y="0" width="18" height="2" rx="0.5"></rect>
+            <rect x="0" y="5" width="18" height="2" rx="0.5"></rect>
+            <rect x="0" y="10" width="18" height="2" rx="0.5"></rect>
+          </svg>
+        </button>
+
+        <h1 id="course-title" class="presentation-title">Çok Figürlü Kompozisyon Çizimi</h1>
+      </header>
     </div>
+
+    <button
+      id="sidebar-backdrop"
+      class="sidebar-backdrop"
+      type="button"
+      aria-label="Menüyü Kapat"
+      tabindex="-1"
+    ></button>
+
+    <!-- LEFT SIDEBAR (Visually Left via CSS order:-1; DOM Last for Screen Readers) -->
+    <aside id="sidebar" class="sidebar" aria-label="Menü">
+      <div class="sidebar-inner">
+        <div id="tabs" class="sidebar-tabs">
+          <h2 id="outline-tab" class="sidebar-tab is-active">MENÜ</h2>
+        </div>
+
+        <div id="outline-panel" class="sidebar-panel">
+          <nav id="outline-content" class="outline-content" aria-label="Menü"></nav>
+        </div>
+      </div>
+      <div class="sidebar-edge-shadow" aria-hidden="true"></div>
+    </aside>
 
     <!-- Image Lightbox Modal (for inspecting artworks up close) -->
     <div id="lightbox-modal" class="lightbox-modal" hidden role="dialog" aria-modal="true" aria-label="Görsel İnceleme">
@@ -254,11 +243,13 @@
     </button>
 
     <!-- Articulate Storyline Unified Launch Overlay (Full-Viewport Black + Course Title + 125px Play Circle) -->
-    <div id="start-overlay" class="start-overlay" hidden role="dialog" aria-modal="true" aria-label="Çok Figürlü Kompozisyon Çizimi">
+    <div id="start-overlay" class="start-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="start-overlay-heading" aria-describedby="start-overlay-desc">
       <div class="start-overlay-course-title">
         <h1 id="start-overlay-heading" class="start-overlay-heading">Çok Figürlü Kompozisyon Çizimi</h1>
+        <p id="start-overlay-desc" class="sr-only">12. Sınıf Görsel Sanatlar etkileşimli içeriği. Başlamak için Kursu Başlat düğmesine basınız.</p>
       </div>
-      <button id="start-overlay-btn" class="start-overlay-btn" type="button" aria-label="İçeriği Başlat">
+      <button id="start-overlay-btn" class="start-overlay-btn" type="button" aria-label="Kursu Başlat">
+        <span class="sr-only">Kursu Başlat</span>
         <svg class="start-overlay-play-svg" width="125" height="125" viewBox="0 0 125 125" fill="none" aria-hidden="true">
           <circle class="start-overlay-circle" opacity="0.8" cx="62.5" cy="62.5" r="61.5" fill="black" stroke="white" stroke-width="2"></circle>
           <path class="start-overlay-tri" fill="white" d="M51.8745 83.6249C52.6245 83.9999 53.3745 84.1249 54.1245 84.1249C54.9995 84.1249 55.9995 83.8749 56.7495 83.2499L81.9995 65.9999C83.2495 65.1249 83.9995 63.6249 83.9995 62.1249C83.9995 60.6249 83.2495 59.1249 81.8745 58.2499L56.6245 41.4999C55.1245 40.4999 53.3745 40.4999 51.7495 41.2499C50.2495 42.1249 49.2495 43.6249 49.2495 45.3749V79.3749C49.3745 81.2499 50.2495 82.8749 51.8745 83.6249Z"></path>
@@ -267,6 +258,7 @@
     </div>
   </div>
 
+  <div id="a11y-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
   <audio id="narration-audio" preload="auto"></audio>
   <script src="course-config.js"></script>
   <script src="assets/scorm-api.js"></script>

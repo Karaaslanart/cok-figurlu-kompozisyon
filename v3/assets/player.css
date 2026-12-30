@@ -76,6 +76,7 @@ button {
 }
 
 .sidebar {
+  order: -1;
   position: relative;
   flex: 0 0 var(--cs-sidebar-width);
   width: var(--cs-sidebar-width);
@@ -344,6 +345,7 @@ body.sidebar-closed .sidebar {
    ========================================================================== */
 
 .primary-area {
+  order: 0;
   flex: 1 1 auto;
   min-width: 0;
   height: 100%;
@@ -353,6 +355,7 @@ body.sidebar-closed .sidebar {
 }
 
 .top-bar {
+  order: -1;
   position: relative;
   flex: 0 0 var(--cs-bar-height);
   height: var(--cs-bar-height);
@@ -375,6 +378,7 @@ body.sidebar-closed .sidebar {
 }
 
 .slide-container {
+  order: 0;
   flex: 1 1 auto;
   min-height: 0;
   display: flex;
@@ -451,6 +455,7 @@ body.sidebar-closed .sidebar {
 
 /* Bottom Bar */
 .bottom-bar {
+  order: 1;
   position: relative;
   flex: 0 0 var(--cs-bar-height);
   height: var(--cs-bar-height);
@@ -4588,10 +4593,12 @@ video,
 
 .sr-only {
   position: absolute !important;
+  top: 0;
+  left: 0;
   width: 1px !important;
   height: 1px !important;
   padding: 0 !important;
-  margin: -1px !important;
+  margin: 0 !important;
   overflow: hidden !important;
   clip: rect(0, 0, 0, 0) !important;
   white-space: nowrap !important;
@@ -4624,6 +4631,7 @@ video,
 .cs-btn:focus-visible,
 .seekbar:focus-visible,
 .outline-item-btn:focus-visible,
+.outline-item-row:focus-visible,
 .outline-scene-btn:focus-visible,
 .outline-group-btn:focus-visible,
 .sidebar-tab:focus-visible,
@@ -4642,6 +4650,35 @@ video,
 .lightbox-close:focus-visible {
   outline: 3px solid #0f766e !important;
   outline-offset: 2px !important;
+}
+
+.sr-only-focusable:focus,
+.sr-only-focusable:focus-visible {
+  position: absolute !important;
+  top: 16px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: auto !important;
+  height: auto !important;
+  clip: auto !important;
+  clip-path: none !important;
+  overflow: visible !important;
+  white-space: nowrap !important;
+  padding: 10px 18px !important;
+  border-radius: 999px;
+  background: #00393d;
+  color: #ffffff;
+  border: 2px solid #ffffff !important;
+  font-size: 15px;
+  font-weight: 700;
+  z-index: 40;
+  cursor: pointer;
+}
+
+.stage-banner-title:focus,
+.hub-topic-title:focus,
+.congrats-p1-title:focus {
+  outline: none;
 }
 
 .park-drop-zone:focus-visible {

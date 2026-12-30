@@ -42,6 +42,7 @@
   const dom = {
     body: document.body,
     courseTitle: document.getElementById("course-title"),
+    sidebar: document.getElementById("sidebar"),
     sidebarBackdrop: document.getElementById("sidebar-backdrop"),
     outlineTab: document.getElementById("outline-tab"),
     searchTab: document.getElementById("search-tab"),
@@ -51,6 +52,7 @@
     searchResults: document.getElementById("search-results"),
     outlineContent: document.getElementById("outline-content"),
     hamburger: document.getElementById("hamburger"),
+    slideContainer: document.getElementById("slide-container"),
     slideStage: document.getElementById("slide-stage"),
     captionOverlay: document.getElementById("caption-overlay"),
     captionText: document.getElementById("caption-text"),
@@ -462,12 +464,17 @@
     }
   });
 
+  let announceClearTimer = null;
   function announce(msg) {
     if (!dom.announcer || !msg) return;
     dom.announcer.textContent = "";
     if (announceTimer) clearTimeout(announceTimer);
+    if (announceClearTimer) clearTimeout(announceClearTimer);
     announceTimer = setTimeout(function () {
       dom.announcer.textContent = String(msg);
+      announceClearTimer = setTimeout(function () {
+        if (dom.announcer) dom.announcer.textContent = "";
+      }, 2200);
     }, 35);
   }
   const nativeVolumeReadOnly = (function () {
@@ -613,7 +620,7 @@
     rootBtn.type = "button";
     rootBtn.className = "outline-scene-btn";
     rootBtn.setAttribute("aria-expanded", String(state.rootExpanded));
-    rootBtn.innerHTML = '<span class="outline-scene-caret">' + CARET_SVG + '</span><span class="outline-item-label"></span>';
+    rootBtn.innerHTML = '<span class="outline-scene-caret" aria-hidden="true">' + CARET_SVG + '</span><span class="outline-item-label"></span>';
     rootBtn.querySelector(".outline-item-label").textContent = config.sceneTitle;
 
     const rootList = document.createElement("ul");
@@ -638,7 +645,7 @@
           gBtn.type = "button";
           gBtn.className = "outline-group-btn";
           gBtn.setAttribute("aria-expanded", String(Boolean(state.groupExpanded[slide.group])));
-          gBtn.innerHTML = '<span class="outline-scene-caret">' + CARET_SVG + '</span><span class="outline-item-label"></span>';
+          gBtn.innerHTML = '<span class="outline-scene-caret" aria-hidden="true">' + CARET_SVG + '</span><span class="outline-item-label"></span>';
           gBtn.querySelector(".outline-item-label").textContent = gCfg ? gCfg.title : slide.group;
 
           const subUl = document.createElement("ul");
@@ -681,10 +688,12 @@
 
     const chk = document.createElement("span");
     chk.className = "outline-visited-icon";
+    chk.setAttribute("aria-hidden", "true");
     chk.innerHTML = CHECKMARK_SVG;
 
     const lck = document.createElement("span");
     lck.className = "outline-lock-icon";
+    lck.setAttribute("aria-hidden", "true");
     lck.innerHTML = LOCK_SVG;
     lck.hidden = true;
 
@@ -719,12 +728,11 @@
       row.classList.toggle("is-selected", selected);
       row.classList.toggle("is-viewed", viewed);
       row.classList.toggle("is-locked", locked);
-      row.setAttribute("aria-selected", String(selected));
       row.setAttribute("aria-disabled", String(locked));
       if (selected) row.setAttribute("aria-current", "page");
       else row.removeAttribute("aria-current");
-      const statusText = locked ? "Kilitli" : (viewed ? "Tamamlandı" : "Tamamlanmadı");
-      row.setAttribute("aria-label", slide.pageNumber + ". " + slide.menuTitle + " — " + statusText);
+      const statusSuffix = locked ? ", Kilitli" : (viewed ? ", Tamamlandı" : "");
+      row.setAttribute("aria-label", slide.menuTitle + statusSuffix);
       const lk = row.querySelector(".outline-lock-icon");
       if (lk) lk.hidden = !locked;
     });
@@ -780,6 +788,12 @@
     dom.body.classList.toggle("sidebar-open", open);
     dom.body.classList.toggle("sidebar-closed", !open);
     dom.hamburger.setAttribute("aria-expanded", String(open));
+    const overlayVisible = Boolean(dom.startOverlay && !dom.startOverlay.hidden);
+    if (dom.sidebar) {
+      const hiddenFromA11y = !open || overlayVisible;
+      dom.sidebar.setAttribute("aria-hidden", String(hiddenFromA11y));
+      dom.sidebar.inert = hiddenFromA11y;
+    }
   }
 
   function syncViewportHeight() {
@@ -842,8 +856,8 @@
       bWrap.className = "stage-banner-wrap";
       bWrap.innerHTML =
         '<img class="stage-banner-img" src="assets/ui/BANNER-SANDARTLAMA-12.webp" alt="" aria-hidden="true" loading="eager" decoding="sync" />' +
-        '<h2 class="stage-banner-title' + (slide.bannerTitle.length > 28 ? " is-long" : "") + '"></h2>' +
-        '<span class="stage-page-badge"></span>';
+        '<h2 class="stage-banner-title' + (slide.bannerTitle.length > 28 ? " is-long" : "") + '" tabindex="-1"></h2>' +
+        '<span class="stage-page-badge" aria-hidden="true"></span>';
       bWrap.querySelector(".stage-banner-title").textContent = slide.bannerTitle;
       bWrap.querySelector(".stage-page-badge").textContent = String(slide.pageNumber);
       dom.slideStage.appendChild(bWrap);
@@ -915,7 +929,7 @@
       prevBtn.type = "button";
       prevBtn.id = "stage-prev-btn";
       prevBtn.className = "stage-nav-btn stage-nav-prev";
-      prevBtn.setAttribute("aria-label", "Önceki sahne");
+      prevBtn.setAttribute("aria-label", "Geri");
       prevBtn.title = "Geri";
       prevBtn.innerHTML = '<img src="assets/ui/buton12_geri.webp" alt="" aria-hidden="true" draggable="false" loading="eager" decoding="sync" />';
       prevBtn.addEventListener("click", previousSlide);
@@ -927,7 +941,7 @@
       nextBtn.type = "button";
       nextBtn.id = "stage-next-btn";
       nextBtn.className = "stage-nav-btn stage-nav-next";
-      nextBtn.setAttribute("aria-label", "Sonraki sahne");
+      nextBtn.setAttribute("aria-label", "İleri");
       nextBtn.title = "İleri";
       nextBtn.innerHTML = '<img src="assets/ui/buton12_ileri.webp" alt="" aria-hidden="true" draggable="false" loading="eager" decoding="sync" />';
       nextBtn.addEventListener("click", advanceSlide);
@@ -998,9 +1012,21 @@
     if (opts.autoPlay !== false && config.autoPlay) startPlayback();
     else pausePlayback();
 
-    announce("Sahne " + target.pageNumber + " / " + config.slides.length + ": " + target.menuTitle);
+    if (!opts.suppressFocus && !(dom.startOverlay && !dom.startOverlay.hidden)) {
+      focusActiveSlideHeading();
+    }
     scheduleSlidePreload(clamped);
     syncToScorm();
+  }
+
+  function focusActiveSlideHeading() {
+    const h2 = dom.slideStage && dom.slideStage.querySelector("h2[tabindex='-1'], h2");
+    if (h2) {
+      if (!h2.hasAttribute("tabindex")) h2.setAttribute("tabindex", "-1");
+      try { h2.focus({ preventScroll: true }); } catch (_) { try { h2.focus(); } catch (__) {} }
+    } else if (dom.slideContainer) {
+      try { dom.slideContainer.focus({ preventScroll: true }); } catch (_) { try { dom.slideContainer.focus(); } catch (__) {} }
+    }
   }
 
   /* ========================================================================
@@ -1010,21 +1036,38 @@
   function showStartOverlay() {
     if (dom.startOverlay) {
       dom.startOverlay.hidden = false;
-      if (dom.sidebar) dom.sidebar.setAttribute("aria-hidden", "true");
+      if (dom.sidebar) {
+        dom.sidebar.setAttribute("aria-hidden", "true");
+        dom.sidebar.inert = true;
+      }
       const primary = document.getElementById("primary-area");
-      if (primary) primary.setAttribute("aria-hidden", "true");
+      if (primary) {
+        primary.setAttribute("aria-hidden", "true");
+        primary.inert = true;
+      }
       if (dom.startOverlayBtn) {
         setTimeout(function () { try { dom.startOverlayBtn.focus(); } catch (_) {} }, 50);
       }
     }
   }
 
-  function hideStartOverlay() {
+  function hideStartOverlay(focusSlide) {
     if (dom.startOverlay) {
+      const wasOpen = !dom.startOverlay.hidden;
       dom.startOverlay.hidden = true;
-      if (dom.sidebar) dom.sidebar.removeAttribute("aria-hidden");
       const primary = document.getElementById("primary-area");
-      if (primary) primary.removeAttribute("aria-hidden");
+      if (primary) {
+        primary.removeAttribute("aria-hidden");
+        primary.inert = false;
+      }
+      if (dom.sidebar) {
+        const closed = !state.sidebarOpen;
+        dom.sidebar.setAttribute("aria-hidden", String(closed));
+        dom.sidebar.inert = closed;
+      }
+      if (wasOpen && focusSlide !== false) {
+        setTimeout(focusActiveSlideHeading, 40);
+      }
     }
   }
 
