@@ -997,11 +997,13 @@ window.COURSE_CONFIG = {
         { start: 26.8, end: 30.0, text: "ana figür ya da grup, diğerlerine göre daha büyük," },
         { start: 30.0, end: 32.5, text: "daha önde ve daha net çizilerek vurgulanır." },
         { start: 32.5, end: 36.3, text: "İzleyicinin bakışını ilk çeken bu yere odak noktası denir." },
-        { start: 36.9, end: 43.2, text: "Hareket: İyi kurulmuş bir kompozisyonda izleyicinin bakışı belirli bir yol izler." },
+        { start: 36.9, end: 40.5, text: "Hareket: İyi kurulmuş bir kompozisyonda izleyicinin bakışı" },
+        { start: 40.5, end: 43.2, text: "yüzey üzerinde belirli bir yol izler." },
         { start: 43.2, end: 46.8, text: "Figürlerin duruşu, bakış yönü ve aralarındaki iletişim" },
         { start: 46.8, end: 50.2, text: "bu akışı yönlendirerek hareket duygusu kazandırır." },
-        { start: 50.5, end: 55.2, text: "Sanatçılar figürleri üçgen, dairesel ya da çapraz" },
-        { start: 55.2, end: 59.8, text: "geometrik düzenlerde gruplayarak kuruluşu destekler." },
+        { start: 50.5, end: 54.0, text: "Sanatçılar çoğu zaman figürleri üçgen, dairesel ya da çapraz" },
+        { start: 54.0, end: 57.2, text: "gibi geometrik bir düzen içinde gruplayarak" },
+        { start: 57.2, end: 59.8, text: "kompozisyonun kuruluşunu destekler." },
         { start: 60.5, end: 64.6, text: "Ritim: Figürlerin ve aralarındaki boşlukların belirli bir düzen" },
         { start: 64.6, end: 68.8, text: "ve tekrarla yerleşmesi kompozisyona ritim duygusu kazandırır." },
         { start: 70.6, end: 75.4, text: "Birlik: Tüm parçaların tek bir bütün olarak algılanmasıdır." },
@@ -1533,7 +1535,8 @@ window.COURSE_CONFIG = {
         { start: 121.0, end: 125.5, text: "derinlik etkisini güçlendirebilirsiniz." },
         { start: 125.5, end: 133.2, text: "Son olarak çalışmanıza uzaktan bakıp denge, vurgu, ritim, oran-orantı ve bütünlük açısından değerlendiriniz." },
         { start: 133.2, end: 140.8, text: "Gerekli düzenlemeleri yaparak çizgi ve ton değerlerini son hâline getiriniz." },
-        { start: 140.8, end: 148.62, text: "Böylece figür, nesne ve mekân ilişkilerini bir bütün hâlinde yansıtan kompozisyonu tamamlamış olursunuz." }
+        { start: 140.5, end: 144.8, text: "Böylece figür, nesne ve mekân ilişkilerini bir bütün hâlinde yansıtan" },
+        { start: 144.8, end: 148.62, text: "çok figürlü kompozisyonu tamamlamış olursunuz." }
       ],
       data: {
         steps: [
