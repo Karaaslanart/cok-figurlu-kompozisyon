@@ -79,6 +79,12 @@
     speedBtn: document.getElementById("playback-speed"),
     speedPopover: document.getElementById("speed-popover"),
     speedOptions: document.getElementById("speed-options"),
+    settingsWrapper: document.getElementById("settings-wrapper"),
+    settingsBtn: document.getElementById("settings-toggle"),
+    settingsPopover: document.getElementById("settings-popover"),
+    settingZoomFit: document.getElementById("setting-zoom-fit"),
+    settingA11yText: document.getElementById("setting-a11y-text"),
+    settingShortcuts: document.getElementById("setting-shortcuts"),
     fullscreenBtn: document.getElementById("full-screen-toggle"),
     iconFsEnter: document.getElementById("icon-fs-enter"),
     iconFsExit: document.getElementById("icon-fs-exit"),
@@ -99,7 +105,7 @@
     completedActivities: new Set(),
     rootExpanded: true,
     groupExpanded: { ak1: true, ak2: true },
-    sidebarOpen: window.innerWidth > 600,
+    sidebarOpen: false,
     isPlaying: false,
     audioUnlocked: false,
     audioHasError: false,
@@ -114,7 +120,11 @@
     captionsEnabled: false,
     playbackRate: 1,
     volumePopoverOpen: false,
-    speedPopoverOpen: false
+    speedPopoverOpen: false,
+    settingsPopoverOpen: false,
+    zoomToFit: false,
+    accessibleText: true,
+    keyboardShortcuts: true
   };
 
   let activeSceneController = null;
@@ -808,8 +818,7 @@
     syncViewportHeight();
     const isPhone = window.innerWidth <= 600;
     dom.body.classList.toggle("floating-sidebar", isPhone);
-    if (isPhone && !wasPhone) setSidebarOpen(false);
-    else if (!isPhone && wasPhone) setSidebarOpen(true);
+    if (isPhone && !wasPhone && state.sidebarOpen) setSidebarOpen(false);
     else setSidebarOpen(state.sidebarOpen);
     wasPhone = isPhone;
   }
@@ -857,9 +866,9 @@
       bWrap.innerHTML =
         '<img class="stage-banner-img" src="assets/ui/BANNER-SANDARTLAMA-12.webp" alt="" aria-hidden="true" loading="eager" decoding="sync" />' +
         '<h2 class="stage-banner-title' + (slide.bannerTitle.length > 28 ? " is-long" : "") + '" tabindex="-1"></h2>' +
-        '<span class="stage-page-badge" aria-hidden="true"></span>';
+        '<span class="stage-page-badge"><span class="sr-only">Sayfa </span><span class="stage-page-num"></span></span>';
       bWrap.querySelector(".stage-banner-title").textContent = slide.bannerTitle;
-      bWrap.querySelector(".stage-page-badge").textContent = String(slide.pageNumber);
+      bWrap.querySelector(".stage-page-num").textContent = String(slide.pageNumber);
       dom.slideStage.appendChild(bWrap);
     }
 
@@ -1664,6 +1673,34 @@
     }
   }
 
+  function updateSettingsUI() {
+    dom.body.classList.toggle("zoom-to-fit-on", Boolean(state.zoomToFit));
+    dom.body.classList.toggle("accessible-text-on", Boolean(state.accessibleText));
+    if (dom.settingZoomFit) {
+      dom.settingZoomFit.classList.toggle("is-on", Boolean(state.zoomToFit));
+      dom.settingZoomFit.setAttribute("aria-checked", String(Boolean(state.zoomToFit)));
+    }
+    if (dom.settingA11yText) {
+      dom.settingA11yText.classList.toggle("is-on", Boolean(state.accessibleText));
+      dom.settingA11yText.setAttribute("aria-checked", String(Boolean(state.accessibleText)));
+    }
+    if (dom.settingShortcuts) {
+      dom.settingShortcuts.classList.toggle("is-on", Boolean(state.keyboardShortcuts));
+      dom.settingShortcuts.setAttribute("aria-checked", String(Boolean(state.keyboardShortcuts)));
+    }
+  }
+
+  function setSettingsPopover(open) {
+    if (!dom.settingsPopover || !dom.settingsBtn) return;
+    state.settingsPopoverOpen = Boolean(open);
+    dom.settingsPopover.hidden = !state.settingsPopoverOpen;
+    dom.settingsBtn.classList.toggle("is-open", state.settingsPopoverOpen);
+    dom.settingsBtn.setAttribute("aria-expanded", String(state.settingsPopoverOpen));
+    if (state.settingsPopoverOpen && dom.settingZoomFit) {
+      setTimeout(function () { try { dom.settingZoomFit.focus(); } catch (_) {} }, 20);
+    }
+  }
+
   function updateFullscreenUI() {
     const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
     setSvgVisible(dom.iconFsEnter, !isFs);
@@ -1722,6 +1759,9 @@
       m: state.muted ? 1 : 0,
       cc: state.captionsEnabled ? 1 : 0,
       spd: state.playbackRate,
+      ztf: state.zoomToFit ? 1 : 0,
+      atx: state.accessibleText ? 1 : 0,
+      kbs: state.keyboardShortcuts ? 1 : 0,
       done: isCompleted ? 1 : 0
     };
 
@@ -1743,8 +1783,12 @@
       dom.captionsBtn.setAttribute("aria-pressed", "true");
     }
     if (typeof saved.spd === "number") state.playbackRate = saved.spd;
+    if (typeof saved.ztf === "number") state.zoomToFit = saved.ztf === 1;
+    if (typeof saved.atx === "number") state.accessibleText = saved.atx === 1;
+    if (typeof saved.kbs === "number") state.keyboardShortcuts = saved.kbs === 1;
     updateVolumeUI();
     updateSpeedUI();
+    updateSettingsUI();
   }
 
   function boot() {
@@ -1764,6 +1808,7 @@
     initSeekbarEvents();
     initVolumeEvents();
     updateVolumeUI();
+    updateSettingsUI();
     updateFullscreenUI();
     syncResponsiveMode();
 
@@ -1775,9 +1820,43 @@
     dom.fullscreenBtn.addEventListener("click", toggleFullscreen);
     dom.speedBtn.addEventListener("click", function (e) {
       e.stopPropagation();
-      if (!state.speedPopoverOpen) setVolumePopover(false);
+      if (!state.speedPopoverOpen) {
+        setVolumePopover(false);
+        setSettingsPopover(false);
+      }
       setSpeedPopover(!state.speedPopoverOpen);
     });
+    if (dom.settingsBtn) {
+      dom.settingsBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (!state.settingsPopoverOpen) {
+          setVolumePopover(false);
+          setSpeedPopover(false);
+        }
+        setSettingsPopover(!state.settingsPopoverOpen);
+      });
+    }
+    if (dom.settingZoomFit) {
+      dom.settingZoomFit.addEventListener("click", function () {
+        state.zoomToFit = !state.zoomToFit;
+        updateSettingsUI();
+        syncToScorm();
+      });
+    }
+    if (dom.settingA11yText) {
+      dom.settingA11yText.addEventListener("click", function () {
+        state.accessibleText = !state.accessibleText;
+        updateSettingsUI();
+        syncToScorm();
+      });
+    }
+    if (dom.settingShortcuts) {
+      dom.settingShortcuts.addEventListener("click", function () {
+        state.keyboardShortcuts = !state.keyboardShortcuts;
+        updateSettingsUI();
+        syncToScorm();
+      });
+    }
     dom.lightboxClose.addEventListener("click", closeLightbox);
     dom.lightboxModal.addEventListener("click", function (e) { if (e.target === dom.lightboxModal) closeLightbox(); });
     dom.audioUnlockPill.addEventListener("click", function () {
@@ -1815,6 +1894,7 @@
       }
       if (state.speedPopoverOpen && !dom.speedWrapper.contains(e.target)) setSpeedPopover(false);
       if (state.volumePopoverOpen && !dom.volumeWrapper.contains(e.target)) setVolumePopover(false);
+      if (state.settingsPopoverOpen && dom.settingsWrapper && !dom.settingsWrapper.contains(e.target)) setSettingsPopover(false);
     });
     document.addEventListener("visibilitychange", function () {
       if (document.hidden) {
@@ -1846,13 +1926,17 @@
       if (e.key === "Escape") {
         const hadSpeed = state.speedPopoverOpen;
         const hadVol = state.volumePopoverOpen;
+        const hadSettings = state.settingsPopoverOpen;
         closeLightbox();
         setSpeedPopover(false);
         setVolumePopover(false);
+        setSettingsPopover(false);
         if (hadSpeed) try { dom.speedBtn.focus(); } catch (_) {}
         else if (hadVol) try { dom.volumeBtn.focus(); } catch (_) {}
+        else if (hadSettings && dom.settingsBtn) try { dom.settingsBtn.focus(); } catch (_) {}
         return;
       }
+      if (!state.keyboardShortcuts) return;
       if (e.ctrlKey && e.altKey) {
         const k = e.key.toLowerCase();
         if (k === "p") { e.preventDefault(); togglePlayPause(); }

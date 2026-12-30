@@ -2252,16 +2252,20 @@
       grid.setAttribute("role", "group");
       grid.setAttribute("aria-label", slide.bannerTitle || "Kompozisyon İlkeleri");
 
+      function getHubBtnAriaLabel(tab, done) {
+        return (done ? "Tıklandı, " : "Tıklayınız, ") + tab.title + " ilkesi";
+      }
+
       const hubBtns = tabs.map(function (t, idx) {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "hub-principle-btn";
         btn.style.setProperty("--delay", (60 + idx * 75) + "ms");
-        btn.setAttribute("aria-label", t.title + " ilkesini incele");
+        btn.setAttribute("aria-label", getHubBtnAriaLabel(t, false));
         btn.innerHTML =
           '<span class="hub-btn-icon" aria-hidden="true">' + (PRINCIPLE_ICONS[t.icon] || "") + "</span>" +
           '<span class="hub-btn-title"></span>' +
-          '<img class="hub-btn-check" src="assets/ui/12_secenek_DOGRU_100.webp" alt="İncelendi" hidden />';
+          '<img class="hub-btn-check" src="assets/ui/12_secenek_DOGRU_100.webp" alt="" aria-hidden="true" hidden />';
         btn.querySelector(".hub-btn-title").textContent = t.title;
         btn.addEventListener("click", function () {
           if (!hubUnlocked) return;
@@ -2329,6 +2333,7 @@
         tabs.forEach(function (t, i) {
           const done = Boolean(visitedTopics[t.id]);
           hubBtns[i].classList.toggle("is-visited", done);
+          hubBtns[i].setAttribute("aria-label", getHubBtnAriaLabel(t, done));
           const chk = hubBtns[i].querySelector(".hub-btn-check");
           if (chk) chk.hidden = !done;
         });
@@ -2400,6 +2405,7 @@
       }
 
       function showMenu(shouldPause) {
+        const prevIdx = activeIdx;
         viewMode = "menu";
         activeIdx = -1;
         activePhaseIdx = -1;
@@ -2410,6 +2416,10 @@
         if (ctx.setSegmentWindow) ctx.setSegmentWindow(0, introEnd);
         if (ctx.seekOnly) ctx.seekOnly(introEnd);
         if (ctx.announce) ctx.announce((slide.bannerTitle || "Başlıklar") + " bölümüne dönüldü.");
+        const targetBtn = (prevIdx >= 0 && hubBtns[prevIdx]) ? hubBtns[prevIdx] : hubBtns[0];
+        if (targetBtn && !targetBtn.disabled) {
+          setTimeout(function () { try { targetBtn.focus({ preventScroll: true }); } catch (_) {} }, 30);
+        }
       }
 
       return {
@@ -2625,6 +2635,22 @@
     function getZoneBaseLabel(piece) {
       return piece.zoneLabel || (piece.category + " hedef alanı");
     }
+    function getZoneAriaLabel(piece) {
+      if (placed[piece.id]) {
+        return "Eşleşti, " + getZoneBaseLabel(piece) + " (" + piece.label + ")";
+      }
+      return "Eşleştir, " + getZoneBaseLabel(piece);
+    }
+    function getPieceBaseLabel(piece) {
+      const cat = String(piece.category || "").replace(/\s*•\s*/g, " ").trim();
+      return piece.label + "-" + cat + " (" + getAltText(piece.src, null, piece.label) + ")";
+    }
+    function getPieceAriaLabel(piece) {
+      const base = getPieceBaseLabel(piece);
+      if (placed[piece.id]) return "Eşleşti, " + base;
+      if (selectedPieceId === piece.id) return "Seçildi, " + base;
+      return "Seçim yap, " + base;
+    }
     d.pieces.forEach(function (piece) {
       const z = document.createElement("div");
       z.className = "park-drop-zone";
@@ -2636,7 +2662,7 @@
       z.style.zIndex = String(piece.target.zIndex);
       z.setAttribute("role", "button");
       z.setAttribute("tabindex", "0");
-      z.setAttribute("aria-label", getZoneBaseLabel(piece) + " — Boş");
+      z.setAttribute("aria-label", getZoneAriaLabel(piece));
 
       function activateZone() {
         if (!interactionUnlocked || placed[piece.id]) return;
@@ -2814,7 +2840,8 @@
         selectedPieceId = null;
         const z = zoneEls[draggedId];
         z.classList.add("is-placed");
-        z.setAttribute("aria-label", getZoneBaseLabel(piece) + " — Yerleştirildi: " + piece.label);
+        z.setAttribute("aria-label", getZoneAriaLabel(piece));
+        z.setAttribute("aria-disabled", "true");
         z.setAttribute("tabindex", "-1");
         z.innerHTML = '<img class="park-placed-sprite" src="' + piece.src + '" alt="" />' ;
         z.querySelector("img").alt = getAltText(piece.src, null, piece.label);
@@ -2860,8 +2887,10 @@
       selectedPieceId = selectedPieceId === piece.id ? null : piece.id;
       gridSlot.querySelectorAll(".park-piece-card").forEach(function (c) {
         const isSel = c.dataset.pieceId === selectedPieceId;
+        const pObj = d.pieces.find(function (item) { return item.id === c.dataset.pieceId; });
         c.classList.toggle("is-selected", isSel);
         c.setAttribute("aria-pressed", String(isSel));
+        if (pObj) c.setAttribute("aria-label", getPieceAriaLabel(pObj));
       });
       if (selectedPieceId) {
         setStatus(piece.label + " seçildi — yerleştirmek istediğiniz hedef alana tıklayın veya Tab tuşuyla hedef alana gidip Enter tuşuna basın.", "");
@@ -2892,7 +2921,15 @@
 
         function begin(ev) {
           dragging = true;
-          selectedPieceId = null;
+          if (selectedPieceId) {
+            selectedPieceId = null;
+            gridSlot.querySelectorAll(".park-piece-card").forEach(function (c) {
+              const pObj = d.pieces.find(function (item) { return item.id === c.dataset.pieceId; });
+              c.classList.remove("is-selected");
+              c.setAttribute("aria-pressed", "false");
+              if (pObj) c.setAttribute("aria-label", getPieceAriaLabel(pObj));
+            });
+          }
           card.classList.add("is-dragging");
           ghost = document.createElement("div");
           ghost.className = "park-drag-ghost";
@@ -2955,28 +2992,43 @@
     function renderPalette(animate) {
       counterSpan.textContent = "Parçalar (" + placedCount() + "/" + d.pieces.length + ")";
       const rem = d.pieces.filter(function (p) { return !placed[p.id]; });
+      const doneList = d.pieces.filter(function (p) { return Boolean(placed[p.id]); });
       gridSlot.innerHTML = "";
 
-      if (rem.length === 0) {
-        return;
+      if (rem.length > 0) {
+        const grid = document.createElement("div");
+        grid.className = "park-pieces-grid";
+        rem.forEach(function (p) {
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "park-piece-card" + (selectedPieceId === p.id ? " is-selected" : "");
+          card.dataset.pieceId = p.id;
+          card.setAttribute("aria-pressed", String(selectedPieceId === p.id));
+          card.setAttribute("aria-label", getPieceAriaLabel(p));
+          card.innerHTML =
+            '<img class="park-piece-thumb" src="' + p.src + '" alt="" aria-hidden="true" />' +
+            '<span class="park-piece-name">' + p.label + '</span>';
+          attachDrag(card, p);
+          grid.appendChild(card);
+        });
+        gridSlot.appendChild(grid);
       }
 
-      const grid = document.createElement("div");
-      grid.className = "park-pieces-grid";
-      rem.forEach(function (p, i) {
-        const card = document.createElement("button");
-        card.type = "button";
-        card.className = "park-piece-card";
-        card.dataset.pieceId = p.id;
-        card.setAttribute("aria-pressed", String(selectedPieceId === p.id));
-        card.setAttribute("aria-label", p.label + " — " + p.category + " (" + getAltText(p.src, null, p.label) + ")");
-        card.innerHTML =
-          '<img class="park-piece-thumb" src="' + p.src + '" alt="" aria-hidden="true" />' +
-          '<span class="park-piece-name">' + p.label + '</span>';
-        attachDrag(card, p);
-        grid.appendChild(card);
-      });
-      gridSlot.appendChild(grid);
+      if (doneList.length > 0) {
+        const matchedSrWrap = document.createElement("div");
+        matchedSrWrap.className = "sr-only park-matched-sr-list";
+        doneList.forEach(function (p) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "sr-only";
+          btn.tabIndex = -1;
+          btn.setAttribute("aria-disabled", "true");
+          btn.textContent = getPieceAriaLabel(p);
+          matchedSrWrap.appendChild(btn);
+        });
+        gridSlot.appendChild(matchedSrWrap);
+      }
+
       syncInteractionLock();
     }
 
@@ -2991,8 +3043,9 @@
       d.pieces.forEach(function (p) {
         const z = zoneEls[p.id];
         z.classList.remove("is-placed");
+        z.removeAttribute("aria-disabled");
         z.setAttribute("tabindex", interactionUnlocked ? "0" : "-1");
-        z.setAttribute("aria-label", getZoneBaseLabel(p) + " — Boş");
+        z.setAttribute("aria-label", getZoneAriaLabel(p));
         z.innerHTML = "";
       });
       renderPalette(true);
@@ -3364,6 +3417,7 @@
 
     const headRow = document.createElement("div");
     headRow.className = "eval-head-row";
+    headRow.setAttribute("aria-hidden", "true");
     const colHead = document.createElement("div");
     colHead.className = "eval-col-headers";
     d.columns.forEach(function (c) {
@@ -3387,7 +3441,6 @@
       const radios = document.createElement("div");
       radios.className = "eval-radios";
       radios.setAttribute("role", "radiogroup");
-      radios.setAttribute("aria-label", stmt);
 
       const rowBtns = d.columns.map(function (colName, cIdx) {
         const rb = document.createElement("button");
@@ -3395,7 +3448,7 @@
         rb.className = "eval-radio-btn";
         rb.setAttribute("role", "radio");
         rb.setAttribute("aria-checked", "false");
-        rb.setAttribute("aria-label", stmt + " — " + colName);
+        rb.setAttribute("aria-label", colName);
         rb.innerHTML = '<span class="eval-radio-dot" aria-hidden="true"></span>';
         rb.addEventListener("click", function () {
           answers[rIdx] = cIdx;
@@ -3489,7 +3542,11 @@
       msg.textContent = d.incompleteMsg;
       footer.appendChild(msg);
       wrap.appendChild(footer);
-    } else {
+    }
+
+    body.appendChild(wrap);
+
+    if (allDone) {
       const finishBtn = createImgButton("assets/ui/buton12_etkinligi_bitir.webp", "Etkinliği Bitir", function () {
         ctx.goToSlideById("s15");
       });
@@ -3497,7 +3554,6 @@
       body.appendChild(finishBtn);
     }
 
-    body.appendChild(wrap);
     host.appendChild(body);
     return {};
   }
