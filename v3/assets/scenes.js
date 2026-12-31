@@ -2590,6 +2590,11 @@
     const body = document.createElement("div");
     body.className = "scene-body park-scene-body";
 
+    const sceneDescEl = document.createElement("p");
+    sceneDescEl.className = "sr-only park-scene-desc";
+    sceneDescEl.textContent = getAltText(d.emptyBg, null, "Boş park meydanı");
+    body.appendChild(sceneDescEl);
+
     if (d.subtitle) {
       const subHeading = document.createElement("h3");
       subHeading.className = "park-subtitle";
@@ -2609,10 +2614,8 @@
     stageBox.setAttribute("role", "region");
     stageBox.setAttribute("aria-label", "Park kompozisyonu yerleştirme alanı");
     stageBox.innerHTML =
-      '<img class="park-bg-img" src="' + d.emptyBg + '" alt="" />' +
+      '<img class="park-bg-img" src="' + d.emptyBg + '" alt="" aria-hidden="true" />' +
       '<img class="park-complete-img" src="' + d.completeBg + '" alt="" aria-hidden="true" />';
-    stageBox.querySelector(".park-bg-img").alt = getAltText(d.emptyBg, null, "Boş park meydanı");
-    stageBox.querySelector(".park-complete-img").alt = getAltText(d.completeBg, null, "Tamamlanmış çok figürlü park kompozisyonu");
 
     // (i) credit marker on canvas (visual only — hidden from screen readers)
     const markerWrap = document.createElement("div");
@@ -2843,15 +2846,13 @@
         z.setAttribute("aria-label", getZoneAriaLabel(piece));
         z.setAttribute("aria-disabled", "true");
         z.setAttribute("tabindex", "-1");
-        z.innerHTML = '<img class="park-placed-sprite" src="' + piece.src + '" alt="" />' ;
-        z.querySelector("img").alt = getAltText(piece.src, null, piece.label);
+        z.innerHTML = '<img class="park-placed-sprite" src="' + piece.src + '" alt="" aria-hidden="true" />';
         ctx.spawnParticles(dropX, dropY, "#1e6b66", 14);
 
         const doneAll = placedCount() >= d.pieces.length;
         if (doneAll) {
           stageBox.classList.add("is-completed");
-          const compImg = stageBox.querySelector(".park-complete-img");
-          if (compImg) compImg.removeAttribute("aria-hidden");
+          sceneDescEl.textContent = getAltText(d.completeBg, null, "Tamamlanmış çok figürlü park kompozisyonu");
           ctx.playSfx("complete");
           ctx.spawnParticles(dropX, dropY, "#1e6b66", 24);
           ctx.markSlideComplete(slide.id);
@@ -3038,8 +3039,7 @@
       Object.keys(placed).forEach(function (k) { delete placed[k]; });
       selectedPieceId = null;
       stageBox.classList.remove("is-completed");
-      const compImg = stageBox.querySelector(".park-complete-img");
-      if (compImg) compImg.setAttribute("aria-hidden", "true");
+      sceneDescEl.textContent = getAltText(d.emptyBg, null, "Boş park meydanı");
       d.pieces.forEach(function (p) {
         const z = zoneEls[p.id];
         z.classList.remove("is-placed");
