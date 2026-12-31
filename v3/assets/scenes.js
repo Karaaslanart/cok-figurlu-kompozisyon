@@ -2713,8 +2713,8 @@
     palCol.appendChild(palHead);
     palCol.appendChild(gridSlot);
 
-    wrap.appendChild(canvasCol);
     wrap.appendChild(palCol);
+    wrap.appendChild(canvasCol);
     body.appendChild(wrap);
     host.appendChild(body);
 
@@ -3532,8 +3532,6 @@
       grid.appendChild(pill);
     });
 
-    wrap.appendChild(grid);
-
     if (!allDone) {
       const footer = document.createElement("div");
       footer.className = "dash-footer";
@@ -3544,6 +3542,7 @@
       wrap.appendChild(footer);
     }
 
+    wrap.appendChild(grid);
     body.appendChild(wrap);
 
     if (allDone) {
